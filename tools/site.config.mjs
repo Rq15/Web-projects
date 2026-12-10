@@ -1,0 +1,229 @@
+// Zentrale Einstellungen und Inhalte. Nach jeder Änderung: node tools/build.mjs
+
+export const SITE = {
+  name: 'VITAKT',
+  claim: 'Marketing & Content, das gefunden wird',
+  description: 'VITAKT ist die Werbeagentur für Marketing und Content, das gefunden wird: auf Social Media, bei Google und in KI-Antworten.',
+  // PLATZHALTER: echte Domain eintragen (ohne Schrägstrich am Ende)
+  domain: 'https://www.deine-domain.de',
+  // PLATZHALTER: echte Adresse eintragen
+  email: 'hallo@deine-domain.de',
+  // Optional: Adresse eines Formular-Dienstes. Leer = Formular öffnet das Mailprogramm.
+  formEndpoint: '',
+  // PLATZHALTER: Name und Text für den Abschnitt "Dein Ansprechpartner"
+  owner: { name: '', role: 'Gründer & dein Ansprechpartner', photo: '' },
+  // PLATZHALTER: Profil-Adressen eintragen, leere Einträge werden ausgeblendet
+  social: { Instagram: '#', TikTok: '#', LinkedIn: '#', YouTube: '#' },
+  // false = alle als Platzhalter markierten Blöcke (Arbeiten, Kundenstimmen) verschwinden
+  showPlaceholders: true,
+};
+
+// Videos: Datei nach media/ legen und hier bei src eintragen, z. B. 'media/reel-01.mp4'
+export const REELS = [
+  { title: 'Produkt in 15 Sekunden', tag: 'Reel · 9:16', src: '', poster: '' },
+  { title: 'Hinter den Kulissen', tag: 'TikTok · 9:16', src: '', poster: '' },
+  { title: 'Kundenfrage, kurze Antwort', tag: 'Short · 9:16', src: '', poster: '' },
+  { title: 'Vorher und nachher', tag: 'Reel · 9:16', src: '', poster: '' },
+  { title: 'Kampagnenfilm', tag: 'Anzeige · 9:16', src: '', poster: '' },
+];
+
+export const SERVICES = [
+  {
+    slug: 'social-media', num: '01', name: 'Social Media',
+    teaser: 'Planung, Produktion und Veröffentlichung für Instagram, TikTok, LinkedIn und YouTube, jeden Monat im selben Rhythmus.',
+    h1: 'Social Media, das <em>im Takt</em> bleibt',
+    lead: 'Wir planen, produzieren und veröffentlichen deine Inhalte für Instagram, TikTok, LinkedIn und YouTube. Du gibst frei, wir halten den Rhythmus.',
+    items: [
+      ['Kanal- und Themenplan', 'Welche Plattform zu deinem Angebot passt und worüber du dort sprichst.'],
+      ['Redaktionskalender', 'Vier Wochen im Voraus geplant, damit kein Beitrag in letzter Minute entsteht.'],
+      ['Posts, Karussells, Kurzvideos', 'Fertig produziert, im Look deiner Marke, mit Text und Untertiteln.'],
+      ['Veröffentlichung und Community', 'Wir stellen ein und beantworten Kommentare und Nachrichten nach deinen Vorgaben.'],
+      ['Monatsbericht', 'Reichweite, Interaktionen und Anfragen auf einer Seite, dazu der Plan für den nächsten Monat.'],
+    ],
+    faq: [
+      ['Welche Kanäle brauche ich?', 'Meist reichen zwei. Wir wählen danach aus, wo deine Kunden ohnehin unterwegs sind und welches Format dein Angebot am besten zeigt.'],
+      ['Wie viel Zeit kostet mich das?', 'Ein Gespräch zum Start und danach eine Freigaberunde pro Monat. Wer selbst vor die Kamera möchte, plant zusätzlich einen Drehtermin ein.'],
+      ['Ab wann sehe ich Ergebnisse?', 'Organische Reichweite baut sich über mehrere Monate auf. Schneller geht es mit bezahlten Anzeigen, die wir auf Wunsch parallel schalten.'],
+    ],
+  },
+  {
+    slug: 'content-video', num: '02', name: 'Content & Video',
+    teaser: 'Kurzvideos, Fotos und Texte, gebaut für die ersten Sekunden. Mit echter Kamera oder mit KI produziert.',
+    h1: 'Videos, die in den ersten <em>Sekunden</em> überzeugen',
+    lead: 'Wir entwickeln Idee, Skript und Schnitt für Reels, TikToks und Shorts. Gedreht wird mit Kamera oder mit KI, je nachdem, was dein Produkt am besten zeigt.',
+    items: [
+      ['Idee und Hook-Varianten', 'Zu jedem Video mehrere Einstiege, damit wir testen können, welcher die Zuschauer hält.'],
+      ['Skript mit festem Aufbau', 'Hook, Versprechen, Inhalt, Handlungsaufruf. Jede Sekunde hat eine Aufgabe.'],
+      ['Dreh oder KI-Produktion', 'Aufnahmen vor Ort, Bildschirmaufnahmen oder KI-generierte Szenen.'],
+      ['Schnitt mit Untertiteln', 'Hochformat 9:16 für Social Media, auf Wunsch zusätzlich 16:9 für Webseite und YouTube.'],
+      ['Varianten zum Testen', 'Gleiches Video, andere ersten Sekunden. Die bessere Version bekommt das Budget.'],
+    ],
+    builder: true,
+    faq: [
+      ['Echte Aufnahmen oder KI?', 'Beides hat seinen Platz. Menschen und echte Orte drehen wir, Produktwelten und Szenen, die ein Dreh nicht hergibt, entstehen mit KI.'],
+      ['Wie lang sollte ein Video sein?', 'Kurzvideos bleiben meist unter einer Minute. Auswertungen des Videoanbieters Wistia zeigen, dass viele Zuschauer um die 60-Sekunden-Marke abspringen.'],
+      ['Kann ich die Videos auch für Anzeigen nutzen?', 'Ja. Wir liefern die Dateien so, dass sie organisch und als Anzeige laufen können.'],
+    ],
+  },
+  {
+    slug: 'sichtbarkeit-google-ki', num: '03', name: 'Google & KI-Sichtbarkeit',
+    teaser: 'Damit dein Unternehmen auftaucht, wenn jemand googelt oder ChatGPT, Gemini und Perplexity nach einer Empfehlung fragt.',
+    h1: 'Gefunden werden: bei Google und in <em>KI-Antworten</em>',
+    lead: 'Immer mehr Menschen fragen einen KI-Assistenten statt eine Suchmaschine. Wir sorgen dafür, dass dein Unternehmen an beiden Stellen genannt wird.',
+    items: [
+      ['Bestandsaufnahme', 'Wo du heute auftauchst: Google-Suche, Google Maps, ChatGPT, Gemini, Perplexity.'],
+      ['Eine Seite je Leistung', 'Jedes Angebot bekommt eine eigene Seite mit genug Text, um dafür gefunden zu werden.'],
+      ['Texte, die Fragen beantworten', 'Die Antwort steht am Anfang des Abschnitts, die Erklärung danach.'],
+      ['Strukturierte Daten', 'Maschinenlesbare Angaben zu Unternehmen, Leistungen und häufigen Fragen.'],
+      ['Unternehmensprofil und Bewertungen', 'Gepflegter Google-Eintrag, einheitliche Angaben in Verzeichnissen, ein Ablauf für neue Bewertungen.'],
+    ],
+    faq: [
+      ['Ist KI-Optimierung etwas anderes als Suchmaschinenoptimierung?', 'Im Kern nicht. Laut Google muss eine Seite indexiert und in der normalen Suche auffindbar sein, damit sie in den KI-Antworten verlinkt werden kann.'],
+      ['Brauche ich eine llms.txt-Datei?', 'Bisher spricht wenig dafür. Eine Ahrefs-Auswertung von 137.000 Webseiten fand bei 97 Prozent dieser Dateien keinen einzigen Zugriff.'],
+      ['Wie messt ihr, ob es wirkt?', 'Über die Suchanfragen in der Google Search Console und über feste Testfragen an die KI-Assistenten, die wir jeden Monat stellen und dokumentieren.'],
+    ],
+  },
+  {
+    slug: 'kampagnen', num: '04', name: 'Kampagnen & Anzeigen',
+    teaser: 'Von der Idee über Video und Landingpage bis zur Auswertung: eine Kampagne für ein Produkt, ein Angebot oder einen Start.',
+    h1: 'Kampagnen von der Idee bis zur <em>Auswertung</em>',
+    lead: 'Für ein Produkt, ein Angebot oder eine Eröffnung bauen wir alles aus einer Hand: Leitidee, Videos, Landingpage und Anzeigen auf Meta, Google und TikTok.',
+    items: [
+      ['Kampagnenidee und Leitvideo', 'Ein Gedanke, der sich durch alle Formate zieht.'],
+      ['Landingpage mit einem Ziel', 'Eine Seite, eine Handlung. Der Text passt zur Anzeige, über die der Besucher kommt.'],
+      ['Anzeigen', 'Aufgesetzt und betreut auf Meta, Google und TikTok.'],
+      ['Messung', 'Jeder Link ist markiert, damit klar ist, welches Video welche Anfrage gebracht hat.'],
+      ['Auswertung', 'Nach der Laufzeit ein Bericht mit dem, was wir in der nächsten Runde ändern.'],
+    ],
+    faq: [
+      ['Wie viel Budget brauche ich?', 'Das hängt vom Ziel ab. Vor dem Start legen wir gemeinsam ein Tagesbudget fest und einen Punkt, an dem wir eine Anzeige abschalten.'],
+      ['Brauche ich eine eigene Landingpage?', 'Ja. Besucher aus einer Anzeige sollen genau das wiederfinden, was die Anzeige versprochen hat, und nur eine Sache tun können.'],
+      ['Kann ich nur ein einzelnes Video buchen?', 'Ja. Viele starten mit einem Video und einer Anzeige und bauen aus, wenn die Zahlen stimmen.'],
+    ],
+  },
+];
+
+export const PACKAGES = [
+  {
+    name: 'Sichtbarkeits-Check', kind: 'Einmalig',
+    text: 'Wir prüfen, wo dein Unternehmen heute auftaucht, und sagen dir, was als Erstes zu tun ist.',
+    points: ['Analyse von Google, KI-Assistenten und Social Media', 'Maßnahmenplan nach Aufwand und Wirkung sortiert', 'Gespräch zu den Ergebnissen'],
+    cta: 'Check anfragen',
+  },
+  {
+    name: 'Content im Takt', kind: 'Monatlich', featured: true,
+    text: 'Dein laufender Auftritt: geplant, produziert und veröffentlicht, mit einem Bericht am Monatsende.',
+    points: ['Redaktionsplan für vier Wochen', 'Kurzvideos und Beiträge im Look deiner Marke', 'Veröffentlichung und Community', 'Monatsbericht mit nächsten Schritten'],
+    cta: 'Takt starten',
+  },
+  {
+    name: 'Kampagne', kind: 'Projekt',
+    text: 'Für ein Produkt, ein Angebot oder einen Start: alles von der Idee bis zur Auswertung.',
+    points: ['Leitidee und Kampagnenvideos', 'Landingpage mit einem Ziel', 'Anzeigen auf Meta, Google, TikTok', 'Auswertung nach der Laufzeit'],
+    cta: 'Kampagne planen',
+  },
+];
+
+export const FAQ = [
+  ['Für welche Unternehmen arbeitet VITAKT?', 'Für alle, die ein Produkt, eine Dienstleistung oder sich selbst als Arbeitgeber bekannt machen wollen. Die Branche ist zweitrangig; wichtig ist, dass es ein klares Angebot gibt.'],
+  ['Was kostet die Zusammenarbeit?', 'Das hängt vom Umfang ab. Nach dem ersten Gespräch bekommst du ein Angebot mit festem Preis, bevor irgendetwas startet.'],
+  ['Wie läuft der Start ab?', 'Ein Gespräch, danach ein Plan mit Themen, Formaten und Kennzahlen. Wenn du zustimmst, beginnt die Produktion.'],
+  ['Arbeitet ihr mit KI?', 'Ja, bei Recherche, Bild und Video. Jede Veröffentlichung wird vorher von einem Menschen geprüft und von dir freigegeben.'],
+  ['Was bedeutet „gefunden werden in KI-Antworten“?', 'Assistenten wie ChatGPT, Gemini oder Perplexity nennen bei Empfehlungen Unternehmen, über die sie im Netz klare, übereinstimmende Informationen finden. Wir bauen diese Informationen auf.'],
+  ['Wie sehe ich, ob es wirkt?', 'Jeden Monat bekommst du einen Bericht mit Reichweite, Anfragen und Fundstellen in Suche und KI-Antworten.'],
+];
+
+export const ARTICLES = [
+  {
+    slug: 'ratgeber-ki-antworten',
+    title: 'Wie dein Unternehmen in KI-Antworten auftaucht',
+    desc: 'Was ChatGPT, Gemini und Perplexity brauchen, um ein Unternehmen zu nennen, und welche fünf Schritte du selbst gehen kannst.',
+    minutes: 4,
+    body: `
+<p class="lead">Kurz gesagt: KI-Assistenten nennen Unternehmen, über die sie im Netz klare und übereinstimmende Informationen finden. Die Grundlage dafür ist dieselbe wie für Google.</p>
+<h2>Was Google dazu sagt</h2>
+<p>Google hat 2026 klargestellt, dass für die KI-Antworten in der Suche dieselben Regeln gelten wie für die normale Suche. Eine Seite muss indexiert und auffindbar sein, damit sie dort verlinkt werden kann. Ein eigenes Markup für KI gibt es nicht.</p>
+<h2>Fünf Schritte</h2>
+<ol>
+<li><strong>Eine Seite je Leistung.</strong> Ein Assistent kann nur zitieren, was irgendwo steht. Eine einzelne Startseite mit sechs Stichworten reicht dafür nicht.</li>
+<li><strong>Antwort zuerst.</strong> Stell die Frage als Überschrift und beantworte sie im ersten Satz darunter. Die Erklärung folgt danach.</li>
+<li><strong>Gleiche Angaben überall.</strong> Name, Adresse, Leistungen und Öffnungszeiten sollten auf Webseite, Google-Unternehmensprofil und in Verzeichnissen übereinstimmen.</li>
+<li><strong>Crawler nicht aussperren.</strong> Prüfe in der Datei robots.txt, ob die Zugriffe von Suchmaschinen und KI-Diensten erlaubt sind.</li>
+<li><strong>Erwähnungen sammeln.</strong> Bewertungen, Branchenverzeichnisse und Berichte auf anderen Seiten zeigen, dass es dich gibt und was andere über dich sagen.</li>
+</ol>
+<h2>Was du dir sparen kannst</h2>
+<p>Eine llms.txt-Datei wird oft empfohlen. Eine Ahrefs-Auswertung von 137.000 Webseiten fand allerdings bei 97 Prozent dieser Dateien keinen einzigen Zugriff.</p>
+<h2>Wie du es prüfst</h2>
+<p>Schreib fünf Fragen auf, die ein Kunde stellen würde, etwa „Wer macht in [Ort] gute [Leistung]?“. Stell sie einmal im Monat mehreren Assistenten und notiere, ob und wie du genannt wirst. Eine Rangliste wie bei Google gibt es dort nicht; es zählt, wie häufig du vorkommst.</p>`,
+    sources: [
+      ['Wikipedia: Generative engine optimization', 'https://en.wikipedia.org/wiki/Generative_engine_optimization'],
+      ['WordStream: Google AI search guidelines', 'https://wordstream.com/blog/google-ai-search-guidelines'],
+      ['DEV: What AI Overviews mean for your small business website in 2026', 'https://dev.to/rverwey/what-ai-overviews-mean-for-your-small-business-website-in-2026-49d7'],
+    ],
+  },
+  {
+    slug: 'ratgeber-hook',
+    title: 'Die ersten drei Sekunden: So baust du einen Hook',
+    desc: 'Der Aufbau eines Kurzvideos von der ersten Sekunde bis zum Handlungsaufruf, mit vier Einstiegen zum Ausprobieren.',
+    minutes: 3,
+    body: `
+<p class="lead">Kurz gesagt: Ob jemand ein Kurzvideo ansieht, entscheidet sich nach zwei bis drei Sekunden. Deshalb beginnt die Arbeit am Video mit dem ersten Satz und dem ersten Bild.</p>
+<h2>Der Aufbau</h2>
+<ol>
+<li><strong>Sekunde 0 bis 3: Hook.</strong> Ein Bild oder Satz, der eine Frage im Kopf auslöst.</li>
+<li><strong>Sekunde 3 bis 5: Versprechen.</strong> Was der Zuschauer bekommt, wenn er dranbleibt.</li>
+<li><strong>Mitte: Inhalt.</strong> Ein Gedanke pro Video. Alles Weitere wird ein eigenes Video.</li>
+<li><strong>Ende: Handlungsaufruf.</strong> Eine einzige Bitte: folgen, Link öffnen oder schreiben.</li>
+</ol>
+<h2>Vier Einstiege</h2>
+<ul>
+<li><strong>Offene Frage:</strong> „Warum verkauft dieses Café mittags mehr als abends?“</li>
+<li><strong>Klare Behauptung:</strong> „Diese Einstellung kostet dich jeden Tag Anfragen.“</li>
+<li><strong>Mitten in der Handlung:</strong> Das Video beginnt mit dem Ergebnis, die Erklärung kommt danach.</li>
+<li><strong>Bruch mit der Erwartung:</strong> ein Bild oder Ton, den man an dieser Stelle nicht erwartet.</li>
+</ul>
+<h2>Testen statt raten</h2>
+<p>Belastbare Zahlen dazu, welcher Einstieg am besten hält, sind dünn; die meisten Angaben stammen von Werkzeug-Anbietern. Verlässlicher ist der eigene Test: dasselbe Video mit zwei verschiedenen Anfängen veröffentlichen und nach einer Woche vergleichen, wie viele Zuschauer nach drei Sekunden noch dabei waren.</p>`,
+    sources: [
+      ['Sendible: Video Hook Ideas', 'https://www.sendible.com/insights/video-hook-ideas'],
+      ['Opus: YouTube Shorts Hook Formulas', 'https://www.opus.pro/blog/youtube-shorts-hook-formulas'],
+      ['Clutch: What makes viewers watch', 'https://clutch.co/resources/what-makes-viewers-watch'],
+    ],
+  },
+  {
+    slug: 'ratgeber-landingpage',
+    title: 'Eine Kampagne, eine Seite, ein Ziel',
+    desc: 'Warum eine Kampagne ihre eigene Landingpage braucht und was auf dieser Seite stehen muss.',
+    minutes: 3,
+    body: `
+<p class="lead">Kurz gesagt: Wer über ein Video oder eine Anzeige kommt, soll auf einer Seite landen, die genau dieses Versprechen fortsetzt und nur eine Handlung anbietet.</p>
+<h2>Eine Handlung</h2>
+<p>Jeder zusätzliche Knopf gibt dem Besucher einen Grund, etwas anderes zu tun. Eine Kampagnenseite hat deshalb ein Ziel: anfragen, buchen oder kaufen. Menü und Nebenwege bleiben weg.</p>
+<h2>Dieselbe Botschaft wie in der Anzeige</h2>
+<p>Überschrift und Bild der Seite sollten zu dem passen, was der Besucher gerade im Video gesehen hat. Weicht die Seite ab, wirkt das wie ein falscher Link.</p>
+<h2>Video oben, Text daneben</h2>
+<p>Ein Video im Kopf der Seite zieht Aufmerksamkeit, doch längst nicht jeder drückt auf Abspielen, und viele schauen ohne Ton. Die Überschrift muss das Angebot deshalb auch ohne Video erklären. Für die Länge gilt: Auswertungen von Wistia zeigen, dass viele Zuschauer um die 60-Sekunden-Marke abspringen.</p>
+<h2>Der Aufruf gehört auch ins Video</h2>
+<p>Der Handlungsaufruf steht auf der Seite und kommt im Video selbst vor, entweder dauerhaft eingeblendet oder am Ende.</p>
+<p>Eine fertige Vorlage dafür liegt dieser Webseite bei: <a href="kampagne-vorlage.html">Kampagnen-Vorlage ansehen</a>.</p>`,
+    sources: [
+      ['HubSpot: Landing page best practices', 'https://blog.hubspot.com/marketing/landing-page-best-practices'],
+      ['Unbounce: The benefits of using video on landing pages', 'https://unbounce.com/landing-page-articles/the-benefits-of-using-video-on-landing-pages/'],
+      ['Search Engine Journal: Landing page video best practices', 'https://www.searchenginejournal.com/landing-page-video-best-practices/281515/'],
+    ],
+  },
+];
+
+// Sichtbarkeits-Check: Fragen mit Tipp, falls die Antwort nicht "Ja" ist
+export const CHECK = [
+  ['Google', 'Hat dein Unternehmen ein vollständig ausgefülltes Google-Unternehmensprofil?', 'Lege das Profil an oder ergänze Leistungen, Öffnungszeiten und Fotos.'],
+  ['Google', 'Kommen regelmäßig neue Bewertungen dazu, und antwortest du darauf?', 'Bitte nach jedem abgeschlossenen Auftrag um eine Bewertung und beantworte jede.'],
+  ['Google', 'Gibt es auf deiner Webseite für jede Leistung eine eigene Seite?', 'Gib jedem Angebot eine eigene Seite mit mindestens ein paar Absätzen Text.'],
+  ['Google', 'Lädt deine Webseite auf dem Handy schnell und ist gut bedienbar?', 'Prüfe die Seite mit dem kostenlosen Werkzeug PageSpeed Insights von Google.'],
+  ['KI', 'Beantwortet deine Webseite die häufigsten Kundenfragen in klaren Sätzen?', 'Sammle die zehn häufigsten Fragen und beantworte jede in zwei bis drei Sätzen.'],
+  ['KI', 'Stimmen Name, Adresse und Leistungen überall im Netz überein?', 'Gleiche Webseite, Google-Profil und Verzeichnisse miteinander ab.'],
+  ['KI', 'Wird dein Unternehmen auf anderen Webseiten erwähnt?', 'Trage dich in Branchenverzeichnisse ein und biete lokalen Medien oder Partnern Beiträge an.'],
+  ['Content', 'Veröffentlichst du mindestens einmal pro Woche auf Social Media?', 'Lege einen festen Tag fest und plane vier Wochen im Voraus.'],
+  ['Content', 'Nutzt du Kurzvideos wie Reels, TikToks oder Shorts?', 'Starte mit einem Video pro Woche zu einer Kundenfrage.'],
+  ['Content', 'Prüfst du jeden Monat, welche Inhalte Anfragen gebracht haben?', 'Notiere monatlich Reichweite, Anfragen und die drei besten Beiträge.'],
+];

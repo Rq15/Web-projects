@@ -1,0 +1,5 @@
+# Suchmaschinen und KI-Dienste dürfen alles lesen
+User-agent: *
+Allow: /
+
+Sitemap: https://www.deine-domain.de/sitemap.xml

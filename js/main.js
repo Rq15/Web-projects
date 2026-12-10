@@ -8,35 +8,38 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const nf = new Intl.NumberFormat('de-DE');
+  const EMAIL = document.body.dataset.email || '';
+  const ENDPOINT = document.body.dataset.endpoint || '';
+  const PULSE = '<svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg>';
 
   /* ---------- Motion-Schalter ---------- */
   const motionListeners = [];
   const isStill = () => root.classList.contains('still');
   const toggle = $('.motion-toggle');
-  if (reduced) {
-    root.classList.add('still');
-    toggle.hidden = true;
+  if (reduced) root.classList.add('still');
+  if (toggle) {
+    toggle.hidden = reduced;
+    toggle.addEventListener('click', () => {
+      const still = root.classList.toggle('still');
+      toggle.setAttribute('aria-pressed', String(!still));
+      motionListeners.forEach((fn) => fn(!still));
+    });
   }
-  toggle.addEventListener('click', () => {
-    const still = root.classList.toggle('still');
-    toggle.setAttribute('aria-pressed', String(!still));
-    motionListeners.forEach((fn) => fn(!still));
-  });
 
-  /* ---------- Preloader ---------- */
+  /* ---------- Preloader (nur Startseite) ---------- */
   const loader = $('.loader');
-  const count = $('.loader__count');
   const finishLoading = () => {
-    loader.classList.add('is-done');
+    loader?.classList.add('is-done');
     document.body.classList.add('is-loaded');
   };
-  if (reduced) {
+  // Wer per Anker (#kontakt) oder mit reduzierter Bewegung kommt, sieht keinen Ladebildschirm
+  if (!loader || reduced || location.hash) {
     finishLoading();
   } else {
+    const count = $('.loader__count');
     const start = performance.now();
-    const duration = 1300;
     const tick = (now) => {
-      const p = Math.min((now - start) / duration, 1);
+      const p = Math.min((now - start) / 1300, 1);
       count.textContent = Math.round((1 - Math.pow(1 - p, 3)) * 100);
       if (p < 1) requestAnimationFrame(tick);
       else setTimeout(finishLoading, 150);
@@ -44,7 +47,14 @@
     requestAnimationFrame(tick);
   }
 
-  $('#year').textContent = new Date().getFullYear();
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- Menü schließt nach Auswahl ---------- */
+  const menu = $('#menu');
+  menu?.addEventListener('click', (e) => {
+    if (e.target.closest('a') && menu.matches(':popover-open')) menu.hidePopover();
+  });
 
   /* ---------- Scroll-Fortschritt: Fallback ohne scroll()-Timeline ---------- */
   if (!CSS.supports('animation-timeline', 'scroll()')) {
@@ -57,7 +67,7 @@
     update();
   }
 
-  /* ---------- Manifest in Wörter zerlegen ---------- */
+  /* ---------- Text in Wörter zerlegen ---------- */
   $$('[data-split]').forEach((el) => {
     const words = el.textContent.trim().split(/\s+/);
     el.setAttribute('aria-label', words.join(' '));
@@ -65,16 +75,12 @@
   });
 
   /* ---------- Einblenden + Zähler ---------- */
-  const runCounter = (el) => {
-    const target = parseFloat(el.dataset.count);
-    const decimals = parseInt(el.dataset.decimals || '0', 10);
-    const prefix = el.dataset.prefix || '';
-    const suffix = el.dataset.suffix || '';
+  const countTo = (el, target, { decimals = 0, prefix = '', suffix = '', duration = 1800 } = {}) => {
     const fmt = (v) => prefix + v.toLocaleString('de-DE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
-    if (reduced) { el.textContent = fmt(target); return; }
+    if (reduced || target === 0) { el.textContent = fmt(target); return; }
     const start = performance.now();
     const tick = (now) => {
-      const p = Math.min((now - start) / 1800, 1);
+      const p = Math.min((now - start) / duration, 1);
       el.textContent = fmt(target * (1 - Math.pow(1 - p, 4)));
       if (p < 1) requestAnimationFrame(tick);
     };
@@ -85,10 +91,12 @@
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add('in');
-      $$('[data-count]', entry.target).forEach(runCounter);
+      $$('[data-count]', entry.target).forEach((el) => countTo(el, parseFloat(el.dataset.count), {
+        decimals: parseInt(el.dataset.decimals || '0', 10), prefix: el.dataset.prefix, suffix: el.dataset.suffix,
+      }));
       io.unobserve(entry.target);
     }
-  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   $$('[data-reveal]').forEach((el) => io.observe(el));
 
   /* ---------- Cursor + magnetische Elemente ---------- */
@@ -111,7 +119,7 @@
       if (!raf) raf = requestAnimationFrame(loop);
 
       const labelled = e.target.closest('[data-cursor]');
-      const interactive = e.target.closest('a, button');
+      const interactive = e.target.closest('a, button, summary, label');
       cursor.classList.toggle('has-label', !!labelled);
       cursor.classList.toggle('is-hover', !labelled && !!interactive);
       if (labelled) label.textContent = labelled.dataset.cursor;
@@ -137,28 +145,14 @@
   }
 
   /* ---------- Hero-Canvas: Netzwerk mit Herzschlag ---------- */
-  (() => {
-    const canvas = $('.hero__canvas');
+  const canvas = $('.hero__canvas');
+  if (canvas) {
     const ctx = canvas.getContext('2d');
     const hero = canvas.parentElement;
     const LINK = 140;
     const mouse = { x: -9999, y: -9999 };
     let w = 0, h = 0, nodes = [], visible = true, raf = 0, last = 0, beatClock = 0;
     const rings = [];
-
-    const resize = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      w = hero.clientWidth; h = hero.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.max(28, Math.min(120, Math.round((w * h) / 13000)));
-      nodes = Array.from({ length: n }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-        r: 1 + Math.random() * 1.8, glow: 0,
-      }));
-      draw(0);
-    };
 
     const draw = (dt) => {
       ctx.clearRect(0, 0, w, h);
@@ -233,6 +227,20 @@
       }
     };
 
+    const resize = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = hero.clientWidth; h = hero.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.max(28, Math.min(120, Math.round((w * h) / 13000)));
+      nodes = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: 1 + Math.random() * 1.8, glow: 0,
+      }));
+      draw(0);
+    };
+
     const frame = (now) => {
       const dt = Math.min(now - last, 50);
       last = now;
@@ -260,18 +268,16 @@
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(hero);
     document.addEventListener('visibilitychange', sync);
     motionListeners.push(sync);
-  })();
+  }
 
   /* ---------- Boost ---------- */
-  (() => {
-    const btn = $('.boost__btn');
+  const boostBtn = $('.boost__btn');
+  if (boostBtn) {
     const value = $('.boost__value');
     const level = $('.boost__level');
     const bar = $('.boost__bar span');
     const GOAL = 1000000;
-    const LEVELS = [
-      [0, 'Warm-up'], [20000, 'Sichtbar'], [120000, 'Im Gespräch'], [400000, 'Trending'], [GOAL, 'Viral'],
-    ];
+    const LEVELS = [[0, 'Warm-up'], [20000, 'Sichtbar'], [120000, 'Im Gespräch'], [400000, 'Trending'], [GOAL, 'Viral']];
     const SYMBOLS = ['♥', '+1', '↗', '★', '♥'];
     let reach = 0, shown = 0, clicks = 0, raf = 0;
 
@@ -299,9 +305,9 @@
       }
     };
 
-    btn.addEventListener('click', (e) => {
+    boostBtn.addEventListener('click', (e) => {
       clicks++;
-      // Jeder Klick wirkt stärker als der letzte: Reichweite wächst exponentiell
+      // Jeder Klick wirkt stärker als der letzte
       reach = Math.min(GOAL, Math.round(reach * 1.5 + 900 + Math.random() * 1500 * clicks));
       const idx = LEVELS.reduce((acc, [min], i) => (reach >= min ? i : acc), 0);
       if (level.dataset.level !== String(idx)) {
@@ -312,12 +318,148 @@
       if (reduced) { value.textContent = nf.format(reach); return; }
       if (!raf) raf = requestAnimationFrame(render);
       if (!isStill()) {
-        const r = btn.getBoundingClientRect();
+        const r = boostBtn.getBoundingClientRect();
         // Tastatur-Klicks haben keine Koordinaten
-        const x = e.clientX || r.left + r.width / 2;
-        const y = e.clientY || r.top + r.height / 2;
-        burst(x, y);
+        burst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
       }
     });
-  })();
+  }
+
+  /* ---------- Videoplayer ---------- */
+  const player = $('#player');
+  if (player) {
+    const stage = $('.player__stage', player);
+    document.addEventListener('click', (e) => {
+      const reel = e.target.closest('.reel');
+      if (!reel) return;
+      const { src, title } = reel.dataset;
+      if (src) {
+        const video = document.createElement('video');
+        Object.assign(video, { src, controls: true, playsInline: true, autoplay: true });
+        video.setAttribute('aria-label', title);
+        stage.replaceChildren(video);
+      } else {
+        stage.innerHTML = `<div class="player__empty">${PULSE}<strong></strong><p>Hier läuft bald das Video. Der Platz ist reserviert.</p></div>`;
+        $('strong', stage).textContent = title;
+      }
+      player.showModal();
+    });
+    // Video stoppen, sobald der Dialog schließt (auch per Esc oder Klick daneben)
+    player.addEventListener('close', () => stage.replaceChildren());
+    // Fallback für Browser ohne closedby: Klick auf den Hintergrund schließt
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      player.addEventListener('click', (e) => { if (e.target === player) player.close(); });
+    }
+  }
+
+  /* ---------- Angebots-Knöpfe füllen das Thema im Formular vor ---------- */
+  $$('[data-topic]').forEach((a) => a.addEventListener('click', () => {
+    const msg = $('#f-msg');
+    if (msg && !msg.value) msg.value = `Interesse an: ${a.dataset.topic}\n\n`;
+  }));
+
+  /* ---------- Kontaktformular ---------- */
+  $$('form.form').forEach((form) => {
+    const status = $('.form__status', form);
+    const say = (text, error) => {
+      status.textContent = text;
+      status.toggleAttribute('data-error', !!error);
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields = $$('[required]', form);
+      fields.forEach((f) => f.setAttribute('aria-invalid', String(!f.checkValidity())));
+      const bad = fields.find((f) => !f.checkValidity());
+      if (bad) { say('Bitte fülle die markierten Felder aus.', true); bad.focus(); return; }
+
+      const data = Object.fromEntries(new FormData(form));
+      if (ENDPOINT) {
+        say('Wird gesendet …');
+        try {
+          const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+          if (!res.ok) throw new Error(res.status);
+          form.reset();
+          say('Danke! Deine Anfrage ist angekommen.');
+        } catch {
+          say(`Das Senden hat nicht geklappt. Schreib bitte direkt an ${EMAIL}.`, true);
+        }
+        return;
+      }
+      // Ohne Formular-Dienst: fertige E-Mail im Mailprogramm öffnen
+      const body = `Name: ${data.name}\nUnternehmen: ${data.company || '–'}\nE-Mail: ${data.email}\nThema: ${data.topic}\n\n${data.message}`;
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Anfrage: ' + data.topic)}&body=${encodeURIComponent(body)}`;
+      say(`Dein Mailprogramm öffnet sich mit der fertigen Nachricht. Falls nicht: ${EMAIL}`);
+    });
+    form.addEventListener('input', (e) => {
+      if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.setAttribute('aria-invalid', 'false');
+    });
+  });
+
+  /* ---------- Sichtbarkeits-Check ---------- */
+  const check = $('.check__form');
+  if (check) {
+    const result = $('.check__result');
+    const status = $('.form__status', check);
+    check.addEventListener('change', (e) => e.target.closest('.q')?.removeAttribute('data-missing'));
+    check.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const questions = $$('.q', check);
+      const answers = questions.map((q) => $('input:checked', q));
+      const firstMissing = answers.indexOf(null);
+      questions.forEach((q, i) => q.toggleAttribute('data-missing', !answers[i]));
+      if (firstMissing > -1) {
+        status.textContent = 'Bitte beantworte alle zehn Fragen.';
+        status.setAttribute('data-error', '');
+        $('input', questions[firstMissing]).focus();
+        return;
+      }
+      status.textContent = '';
+
+      const cats = {};
+      const tips = [];
+      let total = 0;
+      questions.forEach((q, i) => {
+        const v = Number(answers[i].value);
+        total += v;
+        const c = (cats[q.dataset.cat] ||= { got: 0, max: 0 });
+        c.got += v; c.max += 2;
+        if (v < 2) tips.push({ v, tip: q.dataset.tip });
+      });
+      const score = Math.round((total / (questions.length * 2)) * 100);
+      tips.sort((a, b) => a.v - b.v);
+
+      const verdict = score >= 80 ? 'Starke Basis. Jetzt geht es um Reichweite.'
+        : score >= 50 ? 'Solide, mit klaren Lücken.'
+        : 'Hier liegt viel Sichtbarkeit brach.';
+      $('.check__verdict', result).textContent = verdict;
+      $('.check__cats', result).innerHTML = Object.entries(cats)
+        .map(([name, c]) => `<div><strong>${Math.round((c.got / c.max) * 100)} %</strong><span>${name}</span></div>`).join('');
+      const list = $('.check__tips', result);
+      list.replaceChildren(...(tips.length ? tips.slice(0, 3) : [{ tip: 'Alles Wichtige ist erledigt. Der nächste Hebel sind bezahlte Kampagnen und mehr Videoformate.' }])
+        .map(({ tip }) => Object.assign(document.createElement('li'), { textContent: tip })));
+      $('.check__mail', result).href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Sichtbarkeits-Check: ${score} von 100`)}&body=${encodeURIComponent(`Mein Ergebnis im Sichtbarkeits-Check: ${score} von 100.\n\nIch möchte darüber sprechen.\n\nUnternehmen:\nWebseite:\n`)}`;
+
+      result.hidden = false;
+      $('.boost__bar span', result).style.transform = `scaleX(${score / 100})`;
+      countTo($('output', result), score, { duration: 1400 });
+      result.focus({ preventScroll: true });
+      result.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  /* ---------- Teilen (Kampagnenseiten) ---------- */
+  const copyBtn = $('[data-copy-link]');
+  if (copyBtn) {
+    const status = $('.share .form__status');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        status.textContent = 'Link kopiert.';
+      } catch {
+        status.textContent = location.href;
+      }
+    });
+    const wa = $('[data-share="whatsapp"]');
+    if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(document.title + ' ' + location.href)}`;
+  }
 })();

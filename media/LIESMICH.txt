@@ -1,0 +1,3 @@
+Videos und Vorschaubilder hier ablegen, z. B. reel-01.mp4 und reel-01.jpg.
+Danach in tools/site.config.mjs bei REELS unter src und poster eintragen und
+"node tools/build.mjs" ausführen. Format: MP4 (H.264), Hochformat 9:16.
