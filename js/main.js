@@ -1,4 +1,4 @@
-/* PULS — Interaktionen. Keine Abhängigkeiten. */
+/* VITAKT — Interaktionen. Keine Abhängigkeiten. */
 (() => {
   'use strict';
 
