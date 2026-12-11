@@ -671,3 +671,8 @@ h1 .ph, h2 .ph, h3 .ph, blockquote .ph { font-weight: inherit; letter-spacing: i
 .btn .ph { color: inherit; border-color: currentColor; background: none; }
 .contact__title { overflow-wrap: anywhere; hyphens: auto; }
 .check__result { scroll-margin-top: 6rem; }
+
+.reel--trailer { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); max-height: 80svh; }
+.reel--trailer .reel__play { width: clamp(3.5rem, 7vw, 6rem); height: clamp(3.5rem, 7vw, 6rem); font-size: clamp(1rem, 2vw, 1.6rem); inset: 50% auto auto 50%; translate: -50% -50%; }
+.reel--trailer .reel__meta strong { font-size: clamp(1.4rem, 3vw, 2.6rem); letter-spacing: -.04em; }
+@media (hover: hover) { .reel--trailer:hover { translate: 0 0; } }

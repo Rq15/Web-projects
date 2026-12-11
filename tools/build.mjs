@@ -2,7 +2,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, REELS, SERVICES, PACKAGES, FAQ, ARTICLES, CHECK } from './site.config.mjs';
+import { SITE, TRAILER, REELS, SERVICES, PACKAGES, FAQ, ARTICLES, CHECK } from './site.config.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -191,16 +191,16 @@ const home = `
     <section class="hero">
       <canvas class="hero__canvas" aria-hidden="true"></canvas>
       <div class="hero__inner">
-        <p class="hero__eyebrow"><span class="live-dot"></span>${esc(SITE.claim)}</p>
+        <p class="hero__eyebrow"><span class="live-dot"></span>Werbung, die man zu Ende schaut</p>
         <h1 class="hero__title" aria-label="Marken mit Puls.">
           <span class="line"><span>Marken</span></span>
           <span class="line"><span>mit <em>Puls.</em></span></span>
         </h1>
         <div class="hero__bottom">
-          <p class="hero__lead">Wir machen Marken sichtbar, lebendig und messbar erfolgreich&nbsp;– auf jedem Feed, bei Google und in KI-Antworten.</p>
+          <p class="hero__lead">Wir drehen Werbung im Kinoformat: Kurzfilme, die unterhalten, bevor sie verkaufen. Und wir sorgen dafür, dass sie gefunden werden&nbsp;– auf jedem Feed, bei Google und in KI-Antworten.</p>
           <div class="hero__cta">
             <a class="btn" href="#kontakt" data-magnetic data-cursor="Los">Projekt starten <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost" href="check.html" data-magnetic>Gratis-Check</a>
+            <a class="btn btn--ghost" href="#showreel" data-magnetic>Trailer ansehen</a>
           </div>
         </div>
       </div>
@@ -210,13 +210,13 @@ const home = `
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        ${'<span>Social Media</span><i>✦</i><span class="outline">Video</span><i>✦</i><span>Google</span><i>✦</i><span class="outline">KI-Antworten</span><i>✦</i><span>Kampagnen</span><i>✦</i><span class="outline">Reichweite</span><i>✦</i>'.repeat(2)}
+        ${'<span>Kino</span><i>✦</i><span class="outline">Anime</span><i>✦</i><span>Fotoreal</span><i>✦</i><span class="outline">8-Bit</span><i>✦</i><span>Cartoon</span><i>✦</i><span class="outline">Sci-Fi</span><i>✦</i>'.repeat(2)}
       </div>
     </div>
 
     <section class="manifest" id="manifest">
       <p class="label" data-reveal>(Haltung)</p>
-      <p class="manifest__text" data-split>Aufmerksamkeit ist knapp. Wer sie haben will, braucht eine Idee, die hängen bleibt, Inhalte in festem Takt und Zahlen, die zeigen, was davon wirkt.</p>
+      <p class="manifest__text" data-split>Auf Werbung wartet niemand. Deshalb bauen wir Filme, die unterhalten, bevor sie verkaufen: Monster in der Innenstadt, Samurai im Duell, eine Katze im Salto. Am Ende steht dein Produkt, und der Zuschauer ist noch da.</p>
     </section>
 
     <section class="services" id="leistungen">
@@ -234,9 +234,14 @@ const home = `
     <section class="showreel" id="showreel">
       <div class="section-head">
         <p class="label" data-reveal>(Showreel)</p>
-        <h2 data-reveal>Videos, die den Daumen <em>stoppen</em>.</h2>
-        <p data-reveal>Kurzvideos für Produkte, Dienstleistungen und ganze Kampagnen. Tippe ein Video an, um es abzuspielen.</p>
+        <h2 data-reveal>Fühlt sich an wie <em>Kino</em>. Ist Werbung.</h2>
+        <p data-reveal>Jeder Film wechselt Welt und Stil, bis das Produkt auftaucht. Der Trailer zeigt, was für Schuhe, Katzenfutter oder IT-Dienste möglich ist.</p>
       </div>
+      <button class="reel reel--wide reel--trailer" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}" data-cursor="Play" data-reveal>
+        ${TRAILER.poster ? `<img src="${esc(TRAILER.poster)}" alt="" loading="lazy">` : `<span class="reel__art">${PULSE}</span>`}
+        <span class="reel__play" aria-hidden="true">▶</span>
+        <span class="reel__meta"><small>${esc(TRAILER.tag)}</small><strong>${esc(TRAILER.title)}</strong></span>
+      </button>
       <div class="reels" tabindex="0" role="group" aria-label="Videos">${reelCards()}
       </div>
       <a class="link-arrow" href="content-video.html" data-reveal>So entstehen unsere Videos <span aria-hidden="true">↗</span></a>

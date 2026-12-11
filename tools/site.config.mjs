@@ -3,7 +3,7 @@
 export const SITE = {
   name: 'VITAKT',
   claim: 'Marketing & Content, das gefunden wird',
-  description: 'VITAKT ist die Werbeagentur für Marketing und Content, das gefunden wird: auf Social Media, bei Google und in KI-Antworten.',
+  description: 'VITAKT dreht Werbung im Kinoformat, die man zu Ende schaut, und sorgt dafür, dass sie gefunden wird: auf Social Media, bei Google und in KI-Antworten.',
   // PLATZHALTER: echte Domain eintragen (ohne Schrägstrich am Ende)
   domain: 'https://www.deine-domain.de',
   // PLATZHALTER: echte Adresse eintragen
@@ -17,6 +17,9 @@ export const SITE = {
   // false = alle als Platzhalter markierten Blöcke (Arbeiten, Kundenstimmen) verschwinden
   showPlaceholders: true,
 };
+
+// Der Agentur-Trailer oben im Showreel (Querformat 16:9)
+export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Trailer · 16:9 · ca. 55 Sekunden', src: '', poster: '' };
 
 // Videos: Datei nach media/ legen und hier bei src eintragen, z. B. 'media/reel-01.mp4'
 export const REELS = [
@@ -48,7 +51,7 @@ export const SERVICES = [
   },
   {
     slug: 'content-video', num: '02', name: 'Content & Video',
-    teaser: 'Kurzvideos, Fotos und Texte, gebaut für die ersten Sekunden. Mit echter Kamera oder mit KI produziert.',
+    teaser: 'Werbefilme im Kino-Look, die Welt und Stil wechseln, bis dein Produkt auftaucht. Mit KI oder echter Kamera produziert.',
     h1: 'Videos, die in den ersten <em>Sekunden</em> überzeugen',
     lead: 'Wir entwickeln Idee, Skript und Schnitt für Reels, TikToks und Shorts. Gedreht wird mit Kamera oder mit KI, je nachdem, was dein Produkt am besten zeigt.',
     items: [

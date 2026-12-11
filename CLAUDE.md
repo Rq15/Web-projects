@@ -18,6 +18,15 @@ spricht als „wir“.
   Freigabe abwarten.
 - Rechtliche Hinweise nur, wenn ausdrücklich gefragt.
 
+## Kreative Richtung
+
+VITAKT steht für Werbung, die sich wie Unterhaltung anfühlt: Kurzfilme im
+Blockbuster-Look, die Welt und Stil wechseln (fotoreal, Anime, Cartoon, 8-Bit,
+Sci-Fi), bis am Ende das Produkt auftaucht. Leitsatz: „Werbung, die man zu Ende
+schaut“. Eigene Figuren und Welten verwenden, keine bekannten Marken oder
+Charaktere. Geplant ist ein Agentur-Trailer (16:9, ca. 55 s) für den Platz
+`TRAILER` in `tools/site.config.mjs`.
+
 ## Stand
 
 Fertig: Startseite, vier Leistungsseiten, Ratgeber mit drei Artikeln,
