@@ -19,7 +19,7 @@ export const SITE = {
 };
 
 // Der Agentur-Trailer oben im Showreel (Querformat 16:9)
-export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Trailer · 16:9 · ca. 55 Sekunden', src: '', poster: '' };
+export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Trailer · 16:9 · 52 Sekunden', src: 'media/vitakt-trailer.mp4', poster: 'media/vitakt-trailer-poster.jpg' };
 
 // Videos: Datei nach media/ legen und hier bei src eintragen, z. B. 'media/reel-01.mp4'
 export const REELS = [
