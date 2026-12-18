@@ -26,26 +26,152 @@
     });
   }
 
-  /* ---------- Preloader (nur Startseite) ---------- */
+  /* ---------- Preloader (nur Startseite): Kanalwechsel durch die Welten, dann Vorhang auf ---------- */
   const loader = $('.loader');
   const finishLoading = () => {
-    loader?.classList.add('is-done');
     document.body.classList.add('is-loaded');
+    if (!loader) return;
+    loader.classList.add('is-opening');
+    setTimeout(() => loader.classList.add('is-done'), 1400);
   };
   // Wer per Anker (#kontakt) oder mit reduzierter Bewegung kommt, sieht keinen Ladebildschirm
   if (!loader || reduced || location.hash) {
-    finishLoading();
+    loader?.classList.add('is-opening', 'is-done');
+    document.body.classList.add('is-loaded');
   } else {
     const count = $('.loader__count');
+    const words = $$('.loader__worlds span');
+    const DURATION = 1700;
     const start = performance.now();
+    let shown = -1;
     const tick = (now) => {
-      const p = Math.min((now - start) / 1300, 1);
+      const p = Math.min((now - start) / DURATION, 1);
       count.textContent = Math.round((1 - Math.pow(1 - p, 3)) * 100);
+      const idx = Math.min(words.length - 1, Math.floor(p * words.length));
+      if (idx !== shown) {
+        words[shown]?.classList.remove('is-on');
+        words[idx].classList.add('is-on');
+        shown = idx;
+        // kurzer Bildstörungs-Ruck bei jedem Weltwechsel
+        loader.style.setProperty('--gx', String((Math.random() - 0.5) * 24));
+        loader.setAttribute('data-glitch', '');
+        setTimeout(() => loader.removeAttribute('data-glitch'), 90);
+      }
       if (p < 1) requestAnimationFrame(tick);
-      else setTimeout(finishLoading, 150);
+      else setTimeout(finishLoading, 380);
     };
     requestAnimationFrame(tick);
   }
+
+  /* ---------- Filmkorn: einmal erzeugt, per CSS bewegt ---------- */
+  const grain = $('.grain');
+  if (grain) {
+    const g = document.createElement('canvas');
+    g.width = g.height = 160;
+    const gctx = g.getContext('2d');
+    const img = gctx.createImageData(160, 160);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = Math.random() * 255;
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+      img.data[i + 3] = 255;
+    }
+    gctx.putImageData(img, 0, 0);
+    grain.style.backgroundImage = `url(${g.toDataURL()})`;
+  }
+
+  /* ---------- Lebendiger Hintergrund (WebGL): fließender Nebel in Markenfarben ---------- */
+  const mood = { target: [0.776, 1, 0.239], current: [0.776, 1, 0.239] };
+  const hexToRgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
+  const setMood = (hex) => { mood.target = hexToRgb(hex); };
+  const atmos = $('.atmos');
+  const gl = atmos && atmos.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  let pulseAtmos = () => {};
+  if (gl) {
+    const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const FS = `precision mediump float;
+uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform vec3 uMood;uniform float uScroll;uniform float uBeat;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes;vec2 q=uv;q.x*=uRes.x/uRes.y;
+  float t=uTime*.035;
+  vec2 m=uMouse;m.x*=uRes.x/uRes.y;
+  vec2 w=vec2(fbm(q*1.4+vec2(t,-uScroll*.6)),fbm(q*1.4+vec2(-t*.8,t+uScroll*.4)+4.2));
+  float f=fbm(q*1.1+w*1.8+vec2(0.,uScroll*.9));
+  float d=length(q-m);
+  float glow=exp(-d*d*5.5);
+  vec3 base=vec3(.035);
+  vec3 hot=vec3(1.,.30,.18);
+  vec3 col=base;
+  col+=uMood*smoothstep(.45,.95,f)*.20;
+  col+=hot*smoothstep(.62,1.,fbm(q*2.2-w+t*2.))*.07;
+  col+=uMood*glow*(.10+.08*f);
+  float ring=abs(length(q-vec2(.72*uRes.x/uRes.y,.6))-uBeat*1.6);
+  col+=uMood*smoothstep(.06,0.,ring)*(1.-uBeat)*.10;
+  float vig=smoothstep(1.25,.2,length(uv-.5));
+  col*=mix(.55,1.,vig);
+  gl_FragColor=vec4(col,1.);
+}`;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      const U = (k) => gl.getUniformLocation(prog, k);
+      const uRes = U('uRes'), uTime = U('uTime'), uMouse = U('uMouse'), uMood = U('uMood'), uScroll = U('uScroll'), uBeat = U('uBeat');
+      const SCALE = 0.4; // Nebel braucht keine volle Auflösung
+      const pointer = { x: 0.7, y: 0.6, tx: 0.7, ty: 0.6 };
+      let beat = 1, raf = 0, t0 = performance.now(), lastT = t0;
+      const resize = () => {
+        atmos.width = Math.max(1, Math.round(innerWidth * SCALE));
+        atmos.height = Math.max(1, Math.round(innerHeight * SCALE));
+        gl.viewport(0, 0, atmos.width, atmos.height);
+        gl.uniform2f(uRes, atmos.width, atmos.height);
+      };
+      const render = (now) => {
+        const dt = Math.min(now - lastT, 50); lastT = now;
+        pointer.x += (pointer.tx - pointer.x) * 0.05; pointer.y += (pointer.ty - pointer.y) * 0.05;
+        for (let i = 0; i < 3; i++) mood.current[i] += (mood.target[i] - mood.current[i]) * 0.04;
+        beat = Math.min(1, beat + dt / 1800);
+        gl.uniform1f(uTime, (now - t0) / 1000);
+        gl.uniform2f(uMouse, pointer.x, pointer.y);
+        gl.uniform3fv(uMood, mood.current);
+        gl.uniform1f(uScroll, scrollY / innerHeight);
+        gl.uniform1f(uBeat, beat);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+      const frame = (now) => { render(now); raf = requestAnimationFrame(frame); };
+      const sync = () => {
+        const run = !isStill() && !document.hidden;
+        if (run && !raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); }
+        else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; render(performance.now()); }
+      };
+      addEventListener('pointermove', (e) => { pointer.tx = e.clientX / innerWidth; pointer.ty = 1 - e.clientY / innerHeight; }, { passive: true });
+      addEventListener('resize', resize);
+      addEventListener('scroll', () => { if (!raf) render(performance.now()); }, { passive: true });
+      document.addEventListener('visibilitychange', sync);
+      motionListeners.push(sync);
+      pulseAtmos = () => { beat = 0; };
+      resize();
+      render(performance.now());
+      atmos.classList.add('is-ready');
+      sync();
+    }
+  }
+
+  // Abschnitte mit data-mood färben den Hintergrund, solange sie im Bild sind
+  const moodIo = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting && e.target.dataset.mood) setMood(e.target.dataset.mood);
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  $$('[data-mood]:not(.world)').forEach((el) => moodIo.observe(el));
 
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
@@ -154,8 +280,43 @@
     let w = 0, h = 0, nodes = [], visible = true, raf = 0, last = 0, beatClock = 0;
     const rings = [];
 
+    const par = { x: 0, y: 0 };
+    let gridZ = 0;
+    // Perspektiv-Gitter am Boden: läuft auf den Betrachter zu, kippt mit der Maus, leuchtet beim Herzschlag
+    const drawFloor = (dt) => {
+      const horizon = h * 0.6 + par.y * 18;
+      const vx = w * 0.5 + par.x * w * 0.12;
+      gridZ = (gridZ + dt * 0.00035) % 1;
+      const beatGlow = rings.length ? Math.max(0, 1 - rings[0].r / (w * 0.6)) : 0;
+      const grad = ctx.createLinearGradient(0, horizon, 0, h);
+      grad.addColorStop(0, 'rgba(198,255,61,0)');
+      grad.addColorStop(1, `rgba(198,255,61,${0.16 + beatGlow * 0.25})`);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = -14; i <= 14; i++) {
+        ctx.moveTo(vx + i * 6, horizon);
+        ctx.lineTo(vx + i * w * 0.16, h);
+      }
+      for (let i = 0; i < 14; i++) {
+        const z = (i + gridZ) / 14;
+        const y = horizon + (h - horizon) * z * z;
+        ctx.moveTo(0, y); ctx.lineTo(w, y);
+      }
+      ctx.stroke();
+      // Horizont-Glühen
+      const hg = ctx.createLinearGradient(0, horizon - 60, 0, horizon + 4);
+      hg.addColorStop(0, 'rgba(198,255,61,0)');
+      hg.addColorStop(1, `rgba(198,255,61,${0.07 + beatGlow * 0.12})`);
+      ctx.fillStyle = hg;
+      ctx.fillRect(0, horizon - 60, w, 64);
+    };
+
     const draw = (dt) => {
       ctx.clearRect(0, 0, w, h);
+      par.x += (((mouse.x > -999 ? mouse.x / w : 0.5) - 0.5) - par.x) * 0.04;
+      par.y += (((mouse.y > -999 ? mouse.y / h : 0.5) - 0.5) - par.y) * 0.04;
+      drawFloor(dt);
 
       // Herzschlag: zwei Wellen kurz hintereinander
       beatClock += dt;
@@ -163,6 +324,7 @@
         beatClock = 0;
         const ox = w * 0.72, oy = h * 0.4;
         rings.push({ x: ox, y: oy, r: 0, a: 1 }, { x: ox, y: oy, r: -90, a: 0.7 });
+        pulseAtmos();
       }
       for (let i = rings.length - 1; i >= 0; i--) {
         const ring = rings[i];
@@ -270,6 +432,63 @@
     motionListeners.push(sync);
   }
 
+  /* ---------- Welten: beim Scrollen springt die Seite von Werbung zu Werbung ---------- */
+  const worlds = $('.worlds');
+  if (worlds) {
+    const items = $$('.world', worlds);
+    const dots = $$('.worlds__dots li', worlds);
+    const watch = $('.worlds__watch', worlds);
+    let active = -1, inView = false;
+    const playActive = () => items.forEach((it, i) => {
+      const v = $('video', it);
+      if (i === active && inView && !isStill()) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    });
+    const show = (i) => {
+      if (i === active) return;
+      const first = active === -1;
+      active = i;
+      items.forEach((it, k) => it.classList.toggle('is-active', k === i));
+      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+      watch.dataset.start = items[i].dataset.start;
+      if (inView) setMood(items[i].dataset.mood);
+      // die nächste Welt schon vorladen
+      const next = items[i + 1] && $('video', items[i + 1]);
+      if (next && next.preload === 'none') next.preload = 'metadata';
+      if (!first && !isStill()) {
+        worlds.classList.remove('is-switching');
+        void worlds.offsetWidth;
+        worlds.classList.add('is-switching');
+        pulseAtmos();
+      }
+      playActive();
+    };
+    const update = () => {
+      const r = worlds.getBoundingClientRect();
+      const span = r.height - innerHeight;
+      const p = Math.min(Math.max(-r.top / span, 0), 0.9999) * items.length;
+      const i = Math.floor(p);
+      show(i);
+      items[i].style.setProperty('--local', (p - i).toFixed(3));
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView && active > -1) setMood(items[active].dataset.mood);
+      playActive();
+    }, { threshold: 0.25 }).observe(worlds);
+    motionListeners.push(playActive);
+    // "Werbung überspringen" springt eine Welt weiter
+    $('.worlds__skip', worlds).addEventListener('click', () => {
+      const r = worlds.getBoundingClientRect();
+      const step = (r.height - innerHeight) / items.length;
+      const target = scrollY + r.top + step * Math.min(active + 1, items.length - 1) + step * 0.15;
+      if (active >= items.length - 1) scrollTo({ top: scrollY + r.bottom - innerHeight + 2, behavior: reduced ? 'auto' : 'smooth' });
+      else scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
+    });
+    update();
+  }
+
   /* ---------- Boost ---------- */
   const boostBtn = $('.boost__btn');
   if (boostBtn) {
@@ -330,12 +549,14 @@
   if (player) {
     const stage = $('.player__stage', player);
     document.addEventListener('click', (e) => {
-      const reel = e.target.closest('.reel');
+      const reel = e.target.closest('.reel, .worlds__watch');
       if (!reel) return;
       const { src, title } = reel.dataset;
       if (src) {
         const video = document.createElement('video');
         Object.assign(video, { src, controls: true, playsInline: true, autoplay: true });
+        const at = parseFloat(reel.dataset.start || '0');
+        if (at) video.addEventListener('loadedmetadata', () => { video.currentTime = at; }, { once: true });
         video.setAttribute('aria-label', title);
         stage.replaceChildren(video);
       } else {

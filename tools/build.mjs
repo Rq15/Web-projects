@@ -2,7 +2,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, TRAILER, REELS, SERVICES, PACKAGES, FAQ, ARTICLES, CHECK } from './site.config.mjs';
+import { SITE, TRAILER, WORLDS, REELS, SERVICES, PACKAGES, FAQ, ARTICLES, CHECK } from './site.config.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -73,9 +73,18 @@ const layout = ({ file, title, desc, body, home = false, noindex = false, ld = [
 </head>
 <body class="${cls}"${home ? '' : ' data-page'} data-email="${SITE.email}" data-endpoint="${SITE.formEndpoint}">
 ${home ? `  <div class="loader" aria-hidden="true">
-    <svg class="loader__pulse" viewBox="0 0 300 60" fill="none"><path pathLength="1" d="M0 30h90l12-22 18 44 14-34 8 12h158"/></svg>
-    <span class="loader__count">0</span>
+    <div class="loader__panel loader__panel--top"></div>
+    <div class="loader__panel loader__panel--bottom"></div>
+    <div class="loader__worlds">${['Fotoreal', 'Anime', 'Cartoon', '8-Bit', 'Sci-Fi', 'Dein Produkt'].map((w) => `<span>${w}</span>`).join('')}</div>
+    <div class="loader__core">
+      <svg class="loader__pulse" viewBox="0 0 300 60" fill="none"><path pathLength="1" d="M0 30h90l12-22 18 44 14-34 8 12h158"/></svg>
+      <span class="loader__count">0</span>
+      <span class="loader__label">Welt wird geladen</span>
+    </div>
+    <div class="loader__seam"></div>
   </div>` : ''}
+  <canvas class="atmos" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
   <div class="progress"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
 ${bare ? '' : nav(home)}
@@ -129,7 +138,7 @@ const reelCards = () => REELS.map((r, i) => `
         </button>`).join('');
 
 const contactForm = (heading = 'Bereit für mehr <em>Puls</em>?') => `
-    <section class="contact" id="kontakt">
+    <section class="contact" id="kontakt" data-mood="#c6ff3d">
       <div class="contact__intro">
         <p class="label" data-reveal>(Kontakt)</p>
         <h2 class="contact__title" data-reveal>${heading}</h2>
@@ -188,7 +197,7 @@ const placeholders = SITE.showPlaceholders ? `
     </section>` : '';
 
 const home = `
-    <section class="hero">
+    <section class="hero" data-mood="#c6ff3d">
       <canvas class="hero__canvas" aria-hidden="true"></canvas>
       <div class="hero__inner">
         <p class="hero__eyebrow"><span class="live-dot"></span>Werbung, die man zu Ende schaut</p>
@@ -219,7 +228,29 @@ const home = `
       <p class="manifest__text" data-split>Auf Werbung wartet niemand. Deshalb bauen wir Filme, die unterhalten, bevor sie verkaufen: Monster in der Innenstadt, Samurai im Duell, eine Katze im Salto. Am Ende steht dein Produkt, und der Zuschauer ist noch da.</p>
     </section>
 
-    <section class="services" id="leistungen">
+    <section class="worlds" id="welten" style="--n:${WORLDS.length}" aria-label="Welten aus dem Trailer">
+      <div class="worlds__sticky">
+        <div class="worlds__stage">
+          ${WORLDS.map((w, i) => `<figure class="world${i ? '' : ' is-active'}" data-mood="${w.mood}" data-start="${w.start}">
+            <video muted loop playsinline preload="${i ? 'none' : 'metadata'}" poster="media/welt-${w.clip}-breit.jpg" aria-hidden="true">
+              <source media="(max-aspect-ratio: 4/5)" src="media/welt-${w.clip}.mp4" type="video/mp4">
+              <source src="media/welt-${w.clip}-breit.mp4" type="video/mp4">
+            </video>
+            <figcaption><small><b>${esc(w.style)}</b> Werbung für · ${esc(w.branch)}</small><strong>${esc(w.line)}</strong></figcaption>
+          </figure>`).join('\n          ')}
+        </div>
+        <div class="worlds__flash" aria-hidden="true"></div>
+        <div class="worlds__hud">
+          <p class="label">(Welten)</p>
+          <h2>Ein Klick. <em>Neue Welt.</em></h2>
+        </div>
+        <button class="worlds__skip" type="button" data-cursor="Klick">Werbung überspringen <span aria-hidden="true">▶</span></button>
+        <ol class="worlds__dots" aria-hidden="true">${WORLDS.map((w) => `<li>${esc(w.style)}</li>`).join('')}</ol>
+        <button class="worlds__watch" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}">Ganzen Trailer mit Ton ansehen <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section class="services" id="leistungen" data-mood="#c6ff3d">
       <div class="section-head">
         <p class="label" data-reveal>(Leistungen)</p>
         <h2 data-reveal>Vier Wege zu mehr <em>Sichtbarkeit</em>.</h2>
@@ -231,7 +262,7 @@ const home = `
       </ul>
     </section>
 
-    <section class="showreel" id="showreel">
+    <section class="showreel" id="showreel" data-mood="#ff4d2e">
       <div class="section-head">
         <p class="label" data-reveal>(Showreel)</p>
         <h2 data-reveal>Fühlt sich an wie <em>Kino</em>. Ist Werbung.</h2>
@@ -247,7 +278,7 @@ const home = `
       <a class="link-arrow" href="content-video.html" data-reveal>So entstehen unsere Videos <span aria-hidden="true">↗</span></a>
     </section>
 
-    <section class="packages" id="angebote">
+    <section class="packages" id="angebote" data-mood="#9b6bff">
       <div class="section-head">
         <p class="label" data-reveal>(Angebote)</p>
         <h2 data-reveal>Drei Arten, mit uns zu <em>starten</em>.</h2>
@@ -300,7 +331,7 @@ const home = `
       </ol>
     </section>
 
-    <section class="boost" id="boost">
+    <section class="boost" id="boost" data-mood="#ff4d2e">
       <div class="boost__copy">
         <p class="label" data-reveal>(Probier's aus)</p>
         <h2 data-reveal>Wie fühlt sich <em>Reichweite</em> an?</h2>
