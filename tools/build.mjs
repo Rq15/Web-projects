@@ -131,7 +131,7 @@ const faqBlock = (items, id = 'faq') => `
 
 const reelCards = () => REELS.map((r, i) => `
         <button class="reel" type="button" data-src="${esc(r.src)}" data-title="${esc(r.title)}" data-cursor="Play">
-          ${r.poster ? `<img src="${esc(r.poster)}" alt="" loading="lazy">` : `<span class="reel__art" style="--i:${i}">${PULSE}</span>`}
+          ${r.src ? `<video src="${esc(r.preview || r.src)}" poster="${esc(r.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>` : r.poster ? `<img src="${esc(r.poster)}" alt="" loading="lazy">` : `<span class="reel__art" style="--i:${i}">${PULSE}</span>`}
           <span class="reel__num">${String(i + 1).padStart(2, '0')}</span>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>${esc(r.tag)}</small><strong>${esc(r.title)}</strong></span>
@@ -231,35 +231,6 @@ const home = `
         <li data-reveal><span>02</span>Fühlt sich nicht an wie Werbung.</li>
         <li data-reveal><span>03</span>Dein Budget wird gesehen. Nicht verbrannt.</li>
       </ol>
-    </section>
-
-    <section class="glow" id="vorher-nachher" data-mood="#ff4d2e" aria-label="Vom Handyfoto zum Kinospot">
-      <div class="glow__sticky">
-        <div class="glow__stage">
-          <picture class="glow__layer glow__before">
-            <source media="(max-aspect-ratio: 4/5)" srcset="media/glutwerk-handy-hoch.jpg">
-            <img src="media/glutwerk-handy-quer.jpg" alt="Handyfoto einer Chili-Soße auf einer Küchenplatte" loading="lazy">
-          </picture>
-          <picture class="glow__layer glow__after">
-            <source media="(max-aspect-ratio: 4/5)" srcset="media/glutwerk-kampagne-hoch.jpg">
-            <img src="media/glutwerk-kampagne-quer.jpg" alt="Kampagnenbild derselben Soße mit explodierenden Chilis" loading="lazy">
-          </picture>
-          <video class="glow__layer glow__film" muted loop playsinline preload="none" poster="media/glutwerk-kampagne-quer.jpg" aria-hidden="true">
-            <source src="media/glutwerk-kinospot.mp4" type="video/mp4">
-          </video>
-          <span class="glow__edge" aria-hidden="true"></span>
-        </div>
-        <div class="glow__copy">
-          <p class="label">Vorher. Nachher. Kino.</p>
-          <ol class="glow__steps">
-            <li class="is-on"><span>01</span>Das schickst du uns.</li>
-            <li><span>02</span>Das machen wir daraus.</li>
-            <li><span>03</span>Und das sieht deine Kundschaft.</li>
-          </ol>
-          <a class="btn glow__cta" href="#kontakt" data-topic="Produktvideo" data-magnetic>Mein Produkt einreichen <span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="glow__note">Beispiel mit unserer Demo-Marke GLUTWERK. Bild und Film: KI-generiert.</p>
-      </div>
     </section>
 
     <section class="services" id="leistungen" data-mood="#ff4d2e">

@@ -23,7 +23,7 @@ export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Trailer · 16:9 
 
 // Videos: Datei nach media/ legen und hier bei src eintragen, z. B. 'media/reel-01.mp4'
 export const REELS = [
-  { title: 'Produkt in 15 Sekunden', tag: 'Reel · 9:16', src: '', poster: '' },
+  { title: 'GLUTWERK: Chili-Soße im Kinolook', tag: 'Produktspot · Demo-Marke', src: 'media/glutwerk-kinospot.mp4', preview: 'media/glutwerk-reel.mp4', poster: 'media/glutwerk-kampagne-hoch.jpg' },
   { title: 'Hinter den Kulissen', tag: 'TikTok · 9:16', src: '', poster: '' },
   { title: 'Kundenfrage, kurze Antwort', tag: 'Short · 9:16', src: '', poster: '' },
   { title: 'Vorher und nachher', tag: 'Reel · 9:16', src: '', poster: '' },
