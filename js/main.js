@@ -451,6 +451,47 @@ void main(){
     motionListeners.push(sync);
   }
 
+  /* ---------- Vom Handyfoto zum Kinospot: Scrollen wischt vom Handyfoto zum Kampagnenbild, dann läuft der Film ---------- */
+  const glow = $('.glow');
+  if (glow) {
+    const steps = $$('.glow__steps li', glow);
+    const film = $('.glow__film', glow);
+    const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+    const ease = (t) => t * t * (3 - 2 * t);
+    let step = -1, inView = false;
+    const syncFilm = () => {
+      const run = inView && step === 2 && !isStill();
+      if (run) { if (film.preload === 'none') film.preload = 'auto'; film.play().catch(() => {}); } else film.pause();
+    };
+    const update = () => {
+      const r = glow.getBoundingClientRect();
+      const p = clamp01(-r.top / (r.height - innerHeight));
+      const wipe = ease(clamp01((p - 0.2) / 0.28));
+      const film01 = ease(clamp01((p - 0.6) / 0.1));
+      glow.style.setProperty('--p1', clamp01(p / 0.48).toFixed(3));
+      glow.style.setProperty('--p2', clamp01((p - 0.2) / 0.5).toFixed(3));
+      glow.style.setProperty('--wipe', (1 - wipe).toFixed(4));
+      glow.style.setProperty('--edge', (wipe > 0.01 && wipe < 0.99 ? 1 : 0).toString());
+      glow.style.setProperty('--film', film01.toFixed(3));
+      glow.style.setProperty('--cta', ease(clamp01((p - 0.7) / 0.1)).toFixed(3));
+      glow.classList.toggle('is-final', p > 0.72);
+      const s = p < 0.3 ? 0 : p < 0.62 ? 1 : 2;
+      if (s !== step) {
+        step = s;
+        steps.forEach((li, i) => li.classList.toggle('is-on', i === s));
+        if (s === 2) pulseAtmos();
+        syncFilm();
+      }
+      // den Film vorladen, sobald der Abschnitt näher kommt
+      if (p > 0.3 && film.preload === 'none') film.preload = 'auto';
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; syncFilm(); }).observe(glow);
+    motionListeners.push(syncFilm);
+    update();
+  }
+
   /* ---------- Boost ---------- */
   const boostBtn = $('.boost__btn');
   if (boostBtn) {
