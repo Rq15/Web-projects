@@ -21,17 +21,6 @@ export const SITE = {
 // Der Agentur-Trailer oben im Showreel (Querformat 16:9)
 export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Trailer · 16:9 · 52 Sekunden', src: 'media/vitakt-trailer.mp4', poster: 'media/vitakt-trailer-poster.jpg' };
 
-// Welten: scrollende Kapitel auf der Startseite. Szenen aus dem Trailer, je Welt ein
-// Querformat-Clip (wide) und ein Hochformat-Clip (tall, für Handys). start = Sekunde im Trailer.
-// mood färbt den lebendigen Hintergrund, solange die Welt läuft.
-export const WORLDS = [
-  { style: 'Fotoreal', branch: 'deine Bäckerei', line: 'Zu gut zum Weglaufen.', clip: 'baeckerei', start: 8, mood: '#ffb347' },
-  { style: 'Anime', branch: 'deinen Friseursalon', line: 'Ein Schnitt. Sitzt.', clip: 'friseur', start: 14, mood: '#ff3d5a' },
-  { style: 'Action', branch: 'dein Sportgeschäft', line: 'Halt, wo keiner ist.', clip: 'sport', start: 20, mood: '#c6ff3d' },
-  { style: 'Cartoon', branch: 'deinen Handwerksbetrieb', line: 'Alle rennen raus. Wir rein.', clip: 'handwerk', start: 28, mood: '#3de0ff' },
-  { style: 'Sci-Fi', branch: 'deinen Juwelier', line: 'Hol ihr die Sterne vom Himmel.', clip: 'juwelier', start: 34, mood: '#9b6bff' },
-];
-
 // Videos: Datei nach media/ legen und hier bei src eintragen, z. B. 'media/reel-01.mp4'
 export const REELS = [
   { title: 'Produkt in 15 Sekunden', tag: 'Reel · 9:16', src: '', poster: '' },

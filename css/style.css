@@ -50,11 +50,16 @@ h2 {
 }
 
 .label {
-  font-size: .8rem;
-  letter-spacing: .12em;
+  display: inline-flex; align-items: center; gap: .7em;
+  font-size: clamp(.8rem, 1vw, .95rem);
+  font-weight: 700;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
 }
+.label::before { content: ""; width: 2.2em; height: 2px; background: currentColor; }
+.card .label::before, .case .label::before { display: none; }
+.card .label, .case .label { color: var(--muted); font-weight: 400; }
 
 section { padding: clamp(4.5rem, 10vw, 9rem) var(--pad); position: relative; }
 .section-head { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 6vw, 5rem); max-width: 70rem; }
@@ -240,10 +245,17 @@ section { padding: clamp(4.5rem, 10vw, 9rem) var(--pad); position: relative; }
 /* ---------- Manifest ---------- */
 .manifest { display: grid; gap: 2rem; }
 .manifest__text {
-  font-size: clamp(1.7rem, 4.6vw, 4.5rem);
-  line-height: 1.08; letter-spacing: -.035em; font-weight: 700;
-  max-width: 22em;
+  font-size: clamp(3rem, 10vw, 10rem);
+  line-height: .9; letter-spacing: -.06em; font-weight: 900; text-transform: uppercase;
+  max-width: 11em; text-wrap: balance;
 }
+.manifest__points { display: grid; border-top: 1px solid var(--line); margin-top: 1rem; }
+.manifest__points li {
+  display: flex; align-items: baseline; gap: clamp(1rem, 3vw, 3rem);
+  padding-block: clamp(1rem, 2.2vw, 1.8rem); border-bottom: 1px solid var(--line);
+  font-size: clamp(1.5rem, 4vw, 3.8rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.05;
+}
+.manifest__points span { font-size: .9rem; font-weight: 700; letter-spacing: .1em; color: var(--accent); font-variant-numeric: tabular-nums; }
 
 /* ---------- Leistungen ---------- */
 .services__list { border-top: 1px solid var(--line); }
@@ -722,55 +734,3 @@ h1 .ph, h2 .ph, h3 .ph, blockquote .ph { font-weight: inherit; letter-spacing: i
 html:not(.still) .grain { animation: grain .9s steps(6) infinite; }
 @keyframes grain { 0% { translate: 0 0; } 20% { translate: -3% 2%; } 40% { translate: 2% -3%; } 60% { translate: -1% 3%; } 80% { translate: 3% 1%; } 100% { translate: 0 0; } }
 
-.worlds { padding: 0; height: calc((var(--n) + .6) * 100svh); }
-.worlds__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
-.worlds__stage { position: absolute; inset: 0; }
-.world { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
-.world.is-active { opacity: 1; visibility: visible; transition: opacity .35s; }
-.world video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; scale: calc(1.12 - var(--local, 0) * .1); }
-.world::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(0, 0, 0, .75)), linear-gradient(to top, rgba(0, 0, 0, .8), transparent 45%); }
-.world figcaption {
-  position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(5.5rem, 12vh, 8rem); z-index: 1;
-  display: grid; gap: .6rem; justify-items: start;
-}
-.world figcaption small { display: flex; gap: .8em; align-items: center; font-size: clamp(.75rem, 1.2vw, .95rem); letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
-.world figcaption small b { padding: .35em .8em; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
-.world figcaption strong {
-  font-size: clamp(2.4rem, 8.5vw, 9rem); line-height: .9; letter-spacing: -.05em; font-weight: 900; text-transform: uppercase;
-  max-width: 12em; text-wrap: balance; text-shadow: 0 6px 40px rgba(0, 0, 0, .5);
-}
-.world.is-active figcaption strong { animation: slam .7s var(--ease) both; }
-.world.is-active figcaption small { animation: slam .7s .08s var(--ease) both; }
-@keyframes slam { from { opacity: 0; translate: 0 .4em; scale: 1.06; filter: blur(8px); } to { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); } }
-
-.worlds__flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #fff; opacity: 0; }
-.worlds.is-switching .worlds__flash { animation: flash .38s ease-out; }
-.worlds.is-switching .worlds__stage { animation: glitch .38s steps(3); }
-@keyframes flash { 0% { opacity: .95; } 100% { opacity: 0; } }
-@keyframes glitch {
-  0% { translate: -14px 0; filter: hue-rotate(60deg) saturate(2); clip-path: inset(10% 0 55% 0); }
-  50% { translate: 10px 0; filter: hue-rotate(-40deg); clip-path: inset(45% 0 12% 0); }
-  100% { translate: 0 0; filter: none; clip-path: inset(0); }
-}
-.worlds__hud { position: absolute; left: var(--pad); top: clamp(5.5rem, 12vh, 8rem); z-index: 2; display: grid; gap: .8rem; }
-.worlds__hud h2 { font-size: clamp(1.8rem, 4vw, 3.6rem); }
-.worlds__skip {
-  position: absolute; right: var(--pad); top: clamp(5.5rem, 12vh, 8rem); z-index: 2;
-  padding: .8em 1.3em; border: 1px solid rgba(255, 255, 255, .55); background: rgba(0, 0, 0, .45); backdrop-filter: blur(6px);
-  font-size: clamp(.75rem, 1vw, .9rem); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-  transition: background-color .2s, color .2s;
-}
-.worlds__skip:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.worlds__dots { position: absolute; right: var(--pad); bottom: clamp(5.5rem, 12vh, 8rem); z-index: 2; display: grid; gap: .5rem; justify-items: end; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .45); }
-.worlds__dots li { display: flex; align-items: center; gap: .6em; transition: color .3s; }
-.worlds__dots li::after { content: ""; width: 1.6rem; height: 2px; background: currentColor; transition: width .4s var(--ease); }
-.worlds__dots li.is-on { color: var(--accent); }
-.worlds__dots li.is-on::after { width: 3.2rem; }
-.worlds__watch { position: absolute; left: var(--pad); bottom: clamp(1.5rem, 4vh, 2.5rem); z-index: 2; font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: .2em; }
-.worlds__watch:hover { color: var(--accent); }
-@media (max-width: 700px) {
-  .worlds__dots { display: none; }
-  .worlds__skip { top: auto; bottom: clamp(1.25rem, 4vh, 2rem); }
-  .worlds__watch { display: none; }
-  .world figcaption { bottom: 5rem; }
-}

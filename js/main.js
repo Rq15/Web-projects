@@ -80,7 +80,7 @@
   }
 
   /* ---------- Lebendiger Hintergrund (WebGL): fließender Nebel in Markenfarben ---------- */
-  const mood = { target: [0.776, 1, 0.239], current: [0.776, 1, 0.239] };
+  const mood = { target: [1, 0.30, 0.18], current: [1, 0.30, 0.18] };
   const hexToRgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
   const setMood = (hex) => { mood.target = hexToRgb(hex); };
   const atmos = $('.atmos');
@@ -88,30 +88,45 @@
   let pulseAtmos = () => {};
   if (gl) {
     const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    const FS = `precision mediump float;
+    const FS = `precision highp float;
 uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform vec3 uMood;uniform float uScroll;uniform float uBeat;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float h(float n){return fract(sin(n*91.345)*47453.5453);}
+// Lichtstreifen, die aus einem Fluchtpunkt auf den Betrachter zufliegen
+float streaks(vec2 p,float bins,float t,float seed){
+  float a=atan(p.y,p.x)/6.2831853+.5;
+  float r=length(p);
+  float cell=a*bins;float id=floor(cell);
+  float rnd=h(id+seed);
+  if(rnd<.45)return 0.;
+  float z=fract(rnd*13.7+t*(.06+rnd*.10));
+  float head=z*z*2.2;
+  float len=.03+z*z*.9;
+  float body=smoothstep(head-len,head,r)*step(r,head);
+  float w=abs(fract(cell)-.5);
+  float thin=smoothstep(.18+z*.12,0.,w);
+  return body*thin*smoothstep(0.,.25,z)*(.4+.6*rnd);
+}
 void main(){
-  vec2 uv=gl_FragCoord.xy/uRes;vec2 q=uv;q.x*=uRes.x/uRes.y;
-  float t=uTime*.035;
-  vec2 m=uMouse;m.x*=uRes.x/uRes.y;
-  vec2 w=vec2(fbm(q*1.4+vec2(t,-uScroll*.6)),fbm(q*1.4+vec2(-t*.8,t+uScroll*.4)+4.2));
-  float f=fbm(q*1.1+w*1.8+vec2(0.,uScroll*.9));
-  float d=length(q-m);
-  float glow=exp(-d*d*5.5);
-  vec3 base=vec3(.035);
-  vec3 hot=vec3(1.,.30,.18);
-  vec3 col=base;
-  col+=uMood*smoothstep(.45,.95,f)*.20;
-  col+=hot*smoothstep(.62,1.,fbm(q*2.2-w+t*2.))*.07;
-  col+=uMood*glow*(.10+.08*f);
-  float ring=abs(length(q-vec2(.72*uRes.x/uRes.y,.6))-uBeat*1.6);
-  col+=uMood*smoothstep(.06,0.,ring)*(1.-uBeat)*.10;
-  float vig=smoothstep(1.25,.2,length(uv-.5));
-  col*=mix(.55,1.,vig);
+  vec2 uv=gl_FragCoord.xy/uRes;float asp=uRes.x/uRes.y;
+  vec2 c=vec2(.5+(uMouse.x-.5)*.18,.5+(uMouse.y-.5)*.12);
+  vec2 p=(uv-c);p.x*=asp;
+  float t=uTime;
+  vec3 col=vec3(.02,.015,.02);
+  // klare Farbflächen statt Nebel
+  vec2 q=uv;q.x*=asp;
+  float g1=exp(-pow(length(q-vec2(asp*.85,.95)),2.)*2.2);
+  float g2=exp(-pow(length(q-vec2(asp*.1,.05)),2.)*2.8);
+  vec3 deep=uMood*.55+vec3(.25,0.,.35)*.45;
+  col+=uMood*g1*.42+deep*g2*.30;
+  // Streifen in zwei Tiefen
+  float s=streaks(p,140.,t,0.)+streaks(p*1.6,90.,t*.7,7.)*.6;
+  col+=mix(vec3(1.),uMood,.55)*s*.55;
+  // Herzschlag-Ring aus dem Fluchtpunkt
+  float ring=abs(length(p)-uBeat*1.5);
+  col+=uMood*smoothstep(.012,0.,ring)*(1.-uBeat)*.55;
+  col+=uMood*exp(-dot(p,p)*14.)*.10*(1.-uBeat*.6);
+  float vig=smoothstep(1.3,.25,length(uv-.5));
+  col*=mix(.6,1.,vig);
   gl_FragColor=vec4(col,1.);
 }`;
     const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
@@ -126,10 +141,10 @@ void main(){
       gl.enableVertexAttribArray(0);
       gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       const U = (k) => gl.getUniformLocation(prog, k);
-      const uRes = U('uRes'), uTime = U('uTime'), uMouse = U('uMouse'), uMood = U('uMood'), uScroll = U('uScroll'), uBeat = U('uBeat');
-      const SCALE = 0.4; // Nebel braucht keine volle Auflösung
+            const uRes = U('uRes'), uTime = U('uTime'), uMouse = U('uMouse'), uMood = U('uMood'), uScroll = U('uScroll'), uBeat = U('uBeat');
+      const SCALE = Math.min(1, 1.25 / (devicePixelRatio || 1)); // scharfe Linien, aber nicht in voller Retina-Auflösung
       const pointer = { x: 0.7, y: 0.6, tx: 0.7, ty: 0.6 };
-      let beat = 1, raf = 0, t0 = performance.now(), lastT = t0;
+      let beat = 1, speed = 0, flight = 0, lastY = scrollY, raf = 0, t0 = performance.now(), lastT = t0;
       const resize = () => {
         atmos.width = Math.max(1, Math.round(innerWidth * SCALE));
         atmos.height = Math.max(1, Math.round(innerHeight * SCALE));
@@ -141,7 +156,11 @@ void main(){
         pointer.x += (pointer.tx - pointer.x) * 0.05; pointer.y += (pointer.ty - pointer.y) * 0.05;
         for (let i = 0; i < 3; i++) mood.current[i] += (mood.target[i] - mood.current[i]) * 0.04;
         beat = Math.min(1, beat + dt / 1800);
-        gl.uniform1f(uTime, (now - t0) / 1000);
+        // Scrollen beschleunigt den Flug
+        speed += (Math.min(Math.abs(scrollY - lastY) / Math.max(dt, 1), 6) - speed) * 0.08;
+        lastY = scrollY;
+        flight += (dt / 1000) * (1 + speed * 1.5);
+        gl.uniform1f(uTime, flight);
         gl.uniform2f(uMouse, pointer.x, pointer.y);
         gl.uniform3fv(uMood, mood.current);
         gl.uniform1f(uScroll, scrollY / innerHeight);
@@ -171,7 +190,7 @@ void main(){
   const moodIo = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting && e.target.dataset.mood) setMood(e.target.dataset.mood);
   }, { rootMargin: '-45% 0px -45% 0px' });
-  $$('[data-mood]:not(.world)').forEach((el) => moodIo.observe(el));
+  $$('[data-mood]').forEach((el) => moodIo.observe(el));
 
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
@@ -289,8 +308,8 @@ void main(){
       gridZ = (gridZ + dt * 0.00035) % 1;
       const beatGlow = rings.length ? Math.max(0, 1 - rings[0].r / (w * 0.6)) : 0;
       const grad = ctx.createLinearGradient(0, horizon, 0, h);
-      grad.addColorStop(0, 'rgba(198,255,61,0)');
-      grad.addColorStop(1, `rgba(198,255,61,${0.16 + beatGlow * 0.25})`);
+      grad.addColorStop(0, 'rgba(255,77,46,0)');
+      grad.addColorStop(1, `rgba(255,90,60,${0.22 + beatGlow * 0.3})`);
       ctx.strokeStyle = grad;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -306,8 +325,8 @@ void main(){
       ctx.stroke();
       // Horizont-Glühen
       const hg = ctx.createLinearGradient(0, horizon - 60, 0, horizon + 4);
-      hg.addColorStop(0, 'rgba(198,255,61,0)');
-      hg.addColorStop(1, `rgba(198,255,61,${0.07 + beatGlow * 0.12})`);
+      hg.addColorStop(0, 'rgba(255,77,46,0)');
+      hg.addColorStop(1, `rgba(255,77,46,${0.10 + beatGlow * 0.15})`);
       ctx.fillStyle = hg;
       ctx.fillRect(0, horizon - 60, w, 64);
     };
@@ -432,63 +451,6 @@ void main(){
     motionListeners.push(sync);
   }
 
-  /* ---------- Welten: beim Scrollen springt die Seite von Werbung zu Werbung ---------- */
-  const worlds = $('.worlds');
-  if (worlds) {
-    const items = $$('.world', worlds);
-    const dots = $$('.worlds__dots li', worlds);
-    const watch = $('.worlds__watch', worlds);
-    let active = -1, inView = false;
-    const playActive = () => items.forEach((it, i) => {
-      const v = $('video', it);
-      if (i === active && inView && !isStill()) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
-    });
-    const show = (i) => {
-      if (i === active) return;
-      const first = active === -1;
-      active = i;
-      items.forEach((it, k) => it.classList.toggle('is-active', k === i));
-      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
-      watch.dataset.start = items[i].dataset.start;
-      if (inView) setMood(items[i].dataset.mood);
-      // die nächste Welt schon vorladen
-      const next = items[i + 1] && $('video', items[i + 1]);
-      if (next && next.preload === 'none') next.preload = 'metadata';
-      if (!first && !isStill()) {
-        worlds.classList.remove('is-switching');
-        void worlds.offsetWidth;
-        worlds.classList.add('is-switching');
-        pulseAtmos();
-      }
-      playActive();
-    };
-    const update = () => {
-      const r = worlds.getBoundingClientRect();
-      const span = r.height - innerHeight;
-      const p = Math.min(Math.max(-r.top / span, 0), 0.9999) * items.length;
-      const i = Math.floor(p);
-      show(i);
-      items[i].style.setProperty('--local', (p - i).toFixed(3));
-    };
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
-    new IntersectionObserver(([e]) => {
-      inView = e.isIntersecting;
-      if (inView && active > -1) setMood(items[active].dataset.mood);
-      playActive();
-    }, { threshold: 0.25 }).observe(worlds);
-    motionListeners.push(playActive);
-    // "Werbung überspringen" springt eine Welt weiter
-    $('.worlds__skip', worlds).addEventListener('click', () => {
-      const r = worlds.getBoundingClientRect();
-      const step = (r.height - innerHeight) / items.length;
-      const target = scrollY + r.top + step * Math.min(active + 1, items.length - 1) + step * 0.15;
-      if (active >= items.length - 1) scrollTo({ top: scrollY + r.bottom - innerHeight + 2, behavior: reduced ? 'auto' : 'smooth' });
-      else scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
-    });
-    update();
-  }
-
   /* ---------- Boost ---------- */
   const boostBtn = $('.boost__btn');
   if (boostBtn) {
@@ -549,7 +511,7 @@ void main(){
   if (player) {
     const stage = $('.player__stage', player);
     document.addEventListener('click', (e) => {
-      const reel = e.target.closest('.reel, .worlds__watch');
+      const reel = e.target.closest('.reel');
       if (!reel) return;
       const { src, title } = reel.dataset;
       if (src) {

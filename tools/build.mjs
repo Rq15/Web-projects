@@ -2,7 +2,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, TRAILER, WORLDS, REELS, SERVICES, PACKAGES, FAQ, ARTICLES, CHECK } from './site.config.mjs';
+import { SITE, TRAILER, REELS, SERVICES, PACKAGES, FAQ, ARTICLES, CHECK } from './site.config.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -121,7 +121,7 @@ const crumbLd = (trail) => ({
 const faqBlock = (items, id = 'faq') => `
     <section class="faq" aria-labelledby="${id}-h">
       <div class="section-head">
-        <p class="label" data-reveal>(Häufige Fragen)</p>
+        <p class="label" data-reveal>Häufige Fragen</p>
         <h2 id="${id}-h" data-reveal>Kurz <em>gefragt</em>.</h2>
       </div>
       <div class="faq__list">
@@ -138,9 +138,9 @@ const reelCards = () => REELS.map((r, i) => `
         </button>`).join('');
 
 const contactForm = (heading = 'Bereit für mehr <em>Puls</em>?') => `
-    <section class="contact" id="kontakt" data-mood="#c6ff3d">
+    <section class="contact" id="kontakt" data-mood="#ff4d2e">
       <div class="contact__intro">
-        <p class="label" data-reveal>(Kontakt)</p>
+        <p class="label" data-reveal>Kontakt</p>
         <h2 class="contact__title" data-reveal>${heading}</h2>
         <p data-reveal>Schreib uns, was du bewerben willst. Du bekommst eine persönliche Antwort mit einem Vorschlag für die ersten Schritte.</p>
         <a class="contact__mail" href="mailto:${SITE.email}" data-cursor="Schreib uns" data-reveal>${SITE.email} <span aria-hidden="true">↗</span></a>
@@ -180,7 +180,7 @@ const pageHero = (label, h1, lead, crumbs) => `
 const placeholders = SITE.showPlaceholders ? `
     <section class="work" id="arbeiten">
       <div class="section-head">
-        <p class="label" data-reveal>(Arbeiten)</p>
+        <p class="label" data-reveal>Arbeiten</p>
         <h2 data-reveal>Was dabei <em>herauskommt</em>.</h2>
       </div>
       <div class="work__grid">
@@ -197,7 +197,7 @@ const placeholders = SITE.showPlaceholders ? `
     </section>` : '';
 
 const home = `
-    <section class="hero" data-mood="#c6ff3d">
+    <section class="hero" data-mood="#ff4d2e">
       <canvas class="hero__canvas" aria-hidden="true"></canvas>
       <div class="hero__inner">
         <p class="hero__eyebrow"><span class="live-dot"></span>Werbung, die man zu Ende schaut</p>
@@ -224,35 +224,18 @@ const home = `
     </div>
 
     <section class="manifest" id="manifest">
-      <p class="label" data-reveal>(Haltung)</p>
-      <p class="manifest__text" data-split>Auf Werbung wartet niemand. Deshalb bauen wir Filme, die unterhalten, bevor sie verkaufen: Monster in der Innenstadt, Samurai im Duell, eine Katze im Salto. Am Ende steht dein Produkt, und der Zuschauer ist noch da.</p>
+      <p class="label" data-reveal>Haltung</p>
+      <p class="manifest__text" data-split>Werbung, auf die man Bock hat.</p>
+      <ol class="manifest__points">
+        <li data-reveal><span>01</span>Keiner klickt weg.</li>
+        <li data-reveal><span>02</span>Fühlt sich nicht an wie Werbung.</li>
+        <li data-reveal><span>03</span>Dein Budget wird gesehen. Nicht verbrannt.</li>
+      </ol>
     </section>
 
-    <section class="worlds" id="welten" style="--n:${WORLDS.length}" aria-label="Welten aus dem Trailer">
-      <div class="worlds__sticky">
-        <div class="worlds__stage">
-          ${WORLDS.map((w, i) => `<figure class="world${i ? '' : ' is-active'}" data-mood="${w.mood}" data-start="${w.start}">
-            <video muted loop playsinline preload="${i ? 'none' : 'metadata'}" poster="media/welt-${w.clip}-breit.jpg" aria-hidden="true">
-              <source media="(max-aspect-ratio: 4/5)" src="media/welt-${w.clip}.mp4" type="video/mp4">
-              <source src="media/welt-${w.clip}-breit.mp4" type="video/mp4">
-            </video>
-            <figcaption><small><b>${esc(w.style)}</b> Werbung für · ${esc(w.branch)}</small><strong>${esc(w.line)}</strong></figcaption>
-          </figure>`).join('\n          ')}
-        </div>
-        <div class="worlds__flash" aria-hidden="true"></div>
-        <div class="worlds__hud">
-          <p class="label">(Welten)</p>
-          <h2>Ein Klick. <em>Neue Welt.</em></h2>
-        </div>
-        <button class="worlds__skip" type="button" data-cursor="Klick">Werbung überspringen <span aria-hidden="true">▶</span></button>
-        <ol class="worlds__dots" aria-hidden="true">${WORLDS.map((w) => `<li>${esc(w.style)}</li>`).join('')}</ol>
-        <button class="worlds__watch" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}">Ganzen Trailer mit Ton ansehen <span aria-hidden="true">↗</span></button>
-      </div>
-    </section>
-
-    <section class="services" id="leistungen" data-mood="#c6ff3d">
+    <section class="services" id="leistungen" data-mood="#ff4d2e">
       <div class="section-head">
-        <p class="label" data-reveal>(Leistungen)</p>
+        <p class="label" data-reveal>Leistungen</p>
         <h2 data-reveal>Vier Wege zu mehr <em>Sichtbarkeit</em>.</h2>
       </div>
       <ul class="services__list">
@@ -262,9 +245,9 @@ const home = `
       </ul>
     </section>
 
-    <section class="showreel" id="showreel" data-mood="#ff4d2e">
+    <section class="showreel" id="showreel" data-mood="#ff2e6a">
       <div class="section-head">
-        <p class="label" data-reveal>(Showreel)</p>
+        <p class="label" data-reveal>Showreel</p>
         <h2 data-reveal>Fühlt sich an wie <em>Kino</em>. Ist Werbung.</h2>
         <p data-reveal>Jeder Film wechselt Welt und Stil, bis das Produkt auftaucht. Der Trailer zeigt, was für Schuhe, Katzenfutter oder IT-Dienste möglich ist.</p>
       </div>
@@ -280,7 +263,7 @@ const home = `
 
     <section class="packages" id="angebote" data-mood="#9b6bff">
       <div class="section-head">
-        <p class="label" data-reveal>(Angebote)</p>
+        <p class="label" data-reveal>Angebote</p>
         <h2 data-reveal>Drei Arten, mit uns zu <em>starten</em>.</h2>
       </div>
       <div class="packages__grid">
@@ -297,7 +280,7 @@ const home = `
 
     <section class="stats" id="zahlen">
       <div class="section-head">
-        <p class="label" data-reveal>(Messbar)</p>
+        <p class="label" data-reveal>Messbar</p>
         <h2 data-reveal>Leistung, die man <em>messen</em> kann.</h2>
         <p data-reveal>Jede Maßnahme bekommt vor dem Start eine Kennzahl. Am Monatsende siehst du, ob sie erreicht wurde.</p>
       </div>
@@ -319,7 +302,7 @@ const home = `
 
     <section class="process" id="prozess">
       <div class="section-head">
-        <p class="label" data-reveal>(Prozess)</p>
+        <p class="label" data-reveal>Prozess</p>
         <h2 data-reveal>Vier Schläge bis zum <em>Erfolg</em>.</h2>
       </div>
       <div class="process__line" aria-hidden="true"><span></span></div>
@@ -333,7 +316,7 @@ const home = `
 
     <section class="boost" id="boost" data-mood="#ff4d2e">
       <div class="boost__copy">
-        <p class="label" data-reveal>(Probier's aus)</p>
+        <p class="label" data-reveal>Probier's aus</p>
         <h2 data-reveal>Wie fühlt sich <em>Reichweite</em> an?</h2>
         <p data-reveal>Drück den Knopf. Jeder Klick ist ein Impuls, und jeder wirkt stärker als der davor.</p>
       </div>
@@ -354,7 +337,7 @@ ${placeholders}
     <section class="about" id="ueber">
       <div class="about__photo" data-reveal>${SITE.owner.photo ? `<img src="${esc(SITE.owner.photo)}" alt="${esc(SITE.owner.name)}" loading="lazy">` : `${PULSE}<span>${ph('Porträtfoto')}</span>`}</div>
       <div class="about__copy">
-        <p class="label" data-reveal>(Dein Ansprechpartner)</p>
+        <p class="label" data-reveal>Dein Ansprechpartner</p>
         <h2 data-reveal>Eine Person, die <em>dranbleibt</em>.</h2>
         <p data-reveal>Bei ${SITE.name} sprichst du vom ersten Gespräch bis zum Monatsbericht mit demselben Menschen: dem, der deine Kampagne plant und umsetzt. Rückfragen landen direkt dort, wo die Arbeit entsteht.</p>
         <p class="about__name" data-reveal>${SITE.owner.name ? esc(SITE.owner.name) : ph('Vorname Nachname')} <small>${esc(SITE.owner.role)}</small></p>
@@ -363,7 +346,7 @@ ${placeholders}
 
     <section class="guide" id="ratgeber">
       <div class="section-head">
-        <p class="label" data-reveal>(Ratgeber)</p>
+        <p class="label" data-reveal>Ratgeber</p>
         <h2 data-reveal>Wissen zum <em>Mitnehmen</em>.</h2>
       </div>
       <div class="cards">
@@ -379,7 +362,7 @@ add({ file: 'index.html', home: true, title: `${SITE.name} – ${SITE.claim}`, d
 const builder = `
     <section class="builder">
       <div class="section-head">
-        <p class="label" data-reveal>(Video-Baukasten)</p>
+        <p class="label" data-reveal>Video-Baukasten</p>
         <h2 data-reveal>Jede Sekunde hat eine <em>Aufgabe</em>.</h2>
       </div>
       <ol class="timeline">
@@ -390,7 +373,7 @@ const builder = `
       </ol>
     </section>
     <section class="showreel">
-      <div class="section-head"><p class="label" data-reveal>(Showreel)</p><h2 data-reveal>Beispiele zum <em>Ansehen</em>.</h2></div>
+      <div class="section-head"><p class="label" data-reveal>Showreel</p><h2 data-reveal>Beispiele zum <em>Ansehen</em>.</h2></div>
       <div class="reels" tabindex="0" role="group" aria-label="Videos">${reelCards()}
       </div>
     </section>`;
@@ -402,14 +385,14 @@ for (const s of SERVICES) {
       { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.teaser, provider: { '@type': 'ProfessionalService', name: SITE.name, url: SITE.domain + '/' } }],
     body: `${pageHero(`(Leistung ${s.num})`, s.h1, esc(s.lead), [['Start', 'index.html'], [s.name]])}
     <section class="included">
-      <div class="section-head"><p class="label" data-reveal>(Enthalten)</p><h2 data-reveal>Was du <em>bekommst</em>.</h2></div>
+      <div class="section-head"><p class="label" data-reveal>Enthalten</p><h2 data-reveal>Was du <em>bekommst</em>.</h2></div>
       <ol class="included__list">
         ${s.items.map(([t, d], i) => `<li data-reveal><span>${String(i + 1).padStart(2, '0')}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('\n        ')}
       </ol>
     </section>${s.builder ? builder : ''}
 ${faqBlock(s.faq)}
     <section class="others">
-      <p class="label">(Weitere Leistungen)</p>
+      <p class="label">Weitere Leistungen</p>
       <div class="others__list">${SERVICES.filter((o) => o !== s).map((o) => `<a href="${o.slug}.html">${esc(o.name)} <span aria-hidden="true">↗</span></a>`).join('')}</div>
     </section>
 ${contactForm(`${esc(s.name)} <em>anfragen</em>`)}`,
@@ -460,7 +443,7 @@ add({
         <p class="form__status" role="status" aria-live="polite"></p>
       </form>
       <div class="check__result" hidden tabindex="-1">
-        <p class="label">(Dein Ergebnis)</p>
+        <p class="label">Dein Ergebnis</p>
         <p class="check__score"><output>0</output><small>von 100</small></p>
         <div class="boost__bar"><span></span></div>
         <h2 class="check__verdict"></h2>
@@ -500,14 +483,14 @@ add({
       </ol>
     </section>
     <section class="showreel">
-      <div class="section-head"><p class="label">(Mehr sehen)</p><h2>Die Kampagne in <em>Kurzvideos</em>.</h2></div>
+      <div class="section-head"><p class="label">Mehr sehen</p><h2>Die Kampagne in <em>Kurzvideos</em>.</h2></div>
       <div class="reels" tabindex="0" role="group" aria-label="Videos">${reelCards()}
       </div>
     </section>
     <section class="quotes quotes--solo"><figure class="quote"><blockquote>${ph('Kundenstimme oder Beleg: Zahl, Auszeichnung, Bewertung')}</blockquote><figcaption>${ph('Quelle')}</figcaption></figure></section>
 ${contactForm(`${ph('Jetzt anfragen')}`).replace('id="kontakt"', 'id="aktion"')}
     <section class="share">
-      <p class="label">(Weitersagen)</p>
+      <p class="label">Weitersagen</p>
       <div class="share__row">
         <button class="btn btn--ghost" type="button" data-copy-link>Link kopieren</button>
         <a class="btn btn--ghost" data-share="whatsapp" href="#">Per WhatsApp teilen</a>
