@@ -2,7 +2,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, TRAILER, REELS, SERVICES, PACKAGES, FAQ, ARTICLES, CHECK } from './site.config.mjs';
+import { SITE, TRAILER, REELS, SERVICES, PACKAGES, FAQ, ARTICLES, CHECK, CASES } from './site.config.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -24,10 +24,10 @@ const nav = (home) => {
       <button class="nav__menu-btn" type="button" popovertarget="menu" aria-label="Menü">Menü</button>
       <ul class="nav__links" id="menu" popover>
         <li><a href="${p}#leistungen">Leistungen</a></li>
-        <li><a href="${p}#showreel">Videos</a></li>
+        <li><a href="projekte.html">Projekte</a></li>
+        <li><a href="${p}#showreel">Showreel</a></li>
         <li><a href="${p}#angebote">Angebote</a></li>
         <li><a href="ratgeber.html">Ratgeber</a></li>
-        <li><a href="check.html">Gratis-Check</a></li>
       </ul>
     </nav>
     <div class="nav__right">
@@ -39,14 +39,17 @@ const nav = (home) => {
 
 const footer = () => `
   <footer class="footer">
-    <div class="footer__brand">
-      <a class="nav__logo" href="index.html">${PULSE}${SITE.name}</a>
-      <p>${esc(SITE.claim)}</p>
+    <div class="footer__glow" aria-hidden="true"></div>
+    <div class="footer__cols">
+      <nav aria-label="Agentur"><a href="projekte.html">Projekte</a><a href="index.html#angebote">Angebote</a><a href="index.html#prozess">Ablauf</a><a href="ratgeber.html">Ratgeber</a><a href="check.html">Gratis-Check</a><a href="index.html#kontakt">Kontakt</a></nav>
+      <nav aria-label="Leistungen">${SERVICES_ORDERED().map((s) => `<a href="${s.slug}.html">${esc(s.name)}</a>`).join('')}</nav>
+      <nav aria-label="Social Media">${Object.entries(SITE.social).filter(([, v]) => v).map(([k, v]) => `<a href="${v}" rel="me">${k}</a>`).join('')}<a href="links.html">Alle Links</a></nav>
+      <div class="footer__brand">
+        <a class="nav__logo" href="index.html">${PULSE}${SITE.name}</a>
+        <p>${esc(SITE.claim)}</p>
+      </div>
     </div>
-    <nav aria-label="Leistungen"><strong>Leistungen</strong>${SERVICES.map((s) => `<a href="${s.slug}.html">${esc(s.name)}</a>`).join('')}</nav>
-    <nav aria-label="Mehr"><strong>Mehr</strong><a href="check.html">Sichtbarkeits-Check</a><a href="ratgeber.html">Ratgeber</a><a href="links.html">Alle Links</a><a href="index.html#kontakt">Kontakt</a></nav>
-    <nav aria-label="Social Media"><strong>Folgen</strong>${Object.entries(SITE.social).filter(([, v]) => v).map(([k, v]) => `<a href="${v}" rel="me">${k}</a>`).join('')}</nav>
-    <div class="footer__legal"><span>© <span id="year">2026</span> ${SITE.name}</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <div class="footer__legal"><span>© <span id="year">2026</span> ${SITE.name} · ein Unternehmen von riadsweb</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
   </footer>`;
 
 const layout = ({ file, title, desc, body, home = false, noindex = false, ld = [], bare = false, cls = '' }) => `<!DOCTYPE html>
@@ -118,6 +121,25 @@ const crumbLd = (trail) => ({
   itemListElement: trail.map(([name, file], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url(file) })),
 });
 
+const ORDER = ['marke-design', 'websites', 'content-video', 'social-media', 'sichtbarkeit-google-ki', 'kampagnen'];
+function SERVICES_ORDERED() { return ORDER.map((slug) => SERVICES.find((s) => s.slug === slug)).filter(Boolean); }
+const areaSlug = (name) => (SERVICES.find((s) => s.name === name) || {}).slug || '';
+const slugify = (t) => t.toLowerCase().replace(/&/g, 'und').replace(/[^a-z0-9äöüß]+/g, '-').replace(/^-|-$/g, '');
+
+const caseArt = (c) => `<span class="case-art" style="--c:${c.color};--ci:${c.ink}" aria-hidden="true"><span class="case-art__mark">${esc(c.brand)}</span><span class="case-art__note">Visual folgt</span></span>`;
+const chips = (list) => `<span class="chips">${list.map((a) => `<span>${esc(a)}</span>`).join('')}</span>`;
+const caseCard = (c, cls = '') => `<a class="pcard ${cls}" href="projekt-${c.slug}.html" data-industry="${esc(slugify(c.industry))}" data-areas="${esc(c.areas.map(slugify).join(' '))}" data-cursor="Ansehen" data-reveal>
+          <span class="pcard__media">${c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy">` : caseArt(c)}</span>
+          <span class="pcard__industry">${esc(c.industry)}</span>
+          <span class="pcard__go" aria-hidden="true">↗</span>
+          <span class="pcard__body"><strong>${esc(c.brand)}</strong><span class="pcard__title">${esc(c.title)}</span>${chips(c.areas)}</span>
+        </a>`;
+const sectionHead = (label, h2, text = '', id = '') => `
+      <div class="section-head section-head--split">
+        <div><p class="label" data-reveal>${label}</p><h2${id ? ` id="${id}"` : ''} data-reveal>${h2}</h2></div>
+        ${text ? `<p data-reveal>${text}</p>` : ''}
+      </div>`;
+
 const faqBlock = (items, id = 'faq') => `
     <section class="faq" aria-labelledby="${id}-h">
       <div class="section-head">
@@ -151,7 +173,7 @@ const contactForm = (heading = 'Bereit für mehr <em>Puls</em>?') => `
         <div class="field"><label for="f-email">E-Mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-topic">Worum geht es?</label>
           <select id="f-topic" name="topic">
-            <option>Social Media</option><option>Content &amp; Video</option><option>Google &amp; KI-Sichtbarkeit</option><option>Kampagne</option><option>Noch unklar</option>
+            <option>Marke &amp; Design</option><option>Website</option><option>Social Media</option><option>Content &amp; Video</option><option>Google &amp; KI-Sichtbarkeit</option><option>Kampagne</option><option>Noch unklar</option>
           </select></div>
         <div class="field field--wide"><label for="f-msg">Was willst du bewerben? <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
         <button class="btn" type="submit" data-magnetic>Anfrage senden <span aria-hidden="true">↗</span></button>
@@ -170,32 +192,13 @@ const ctaBand = (title, text, href, label) => `
 const pageHero = (label, h1, lead, crumbs) => `
     <section class="page-hero">
       <nav class="crumbs" aria-label="Brotkrumen">${crumbs.map(([n, f], i) => (i < crumbs.length - 1 ? `<a href="${f}">${esc(n)}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${esc(n)}</span>`)).join('')}</nav>
-      <p class="label">${label}</p>
+      <p class="label">${label.replace(/^\((.*)\)$/, '$1')}</p>
       <h1>${h1}</h1>
       <p class="page-hero__lead">${lead}</p>
       ${ECG}
     </section>`;
 
 /* ---------- Startseite ---------- */
-const placeholders = SITE.showPlaceholders ? `
-    <section class="work" id="arbeiten">
-      <div class="section-head">
-        <p class="label" data-reveal>Arbeiten</p>
-        <h2 data-reveal>Was dabei <em>herauskommt</em>.</h2>
-      </div>
-      <div class="work__grid">
-        ${[1, 2, 3].map((n) => `<article class="case" data-reveal>
-          <div class="case__img">${PULSE}<span>${ph('Bild oder Video')}</span></div>
-          <p class="label">Projekt 0${n} · ${ph('Branche')}</p>
-          <h3>${ph('Kunde und Aufgabe in einem Satz')}</h3>
-          <dl><div><dt>Ausgangslage</dt><dd>${ph('Wo stand der Kunde?')}</dd></div><div><dt>Umsetzung</dt><dd>${ph('Was wurde gemacht?')}</dd></div><div><dt>Ergebnis</dt><dd>${ph('Zahl mit Zeitraum')}</dd></div></dl>
-        </article>`).join('\n        ')}
-      </div>
-      <div class="quotes">
-        ${[1, 2].map(() => `<figure class="quote" data-reveal><blockquote>${ph('Kundenstimme: zwei Sätze im Wortlaut des Kunden')}</blockquote><figcaption>${ph('Name, Funktion, Unternehmen')}</figcaption></figure>`).join('\n        ')}
-      </div>
-    </section>` : '';
-
 const home = `
     <section class="hero" data-mood="#ff4d2e">
       <canvas class="hero__canvas" aria-hidden="true"></canvas>
@@ -217,15 +220,15 @@ const home = `
       <a class="hero__scroll" href="#manifest">Scroll <span aria-hidden="true">↓</span></a>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        ${'<span>Kino</span><i>✦</i><span class="outline">Anime</span><i>✦</i><span>Fotoreal</span><i>✦</i><span class="outline">8-Bit</span><i>✦</i><span>Cartoon</span><i>✦</i><span class="outline">Sci-Fi</span><i>✦</i>'.repeat(2)}
-      </div>
-    </div>
-
     <section class="manifest" id="manifest">
-      <p class="label" data-reveal>Haltung</p>
-      <p class="manifest__text" data-split>Werbung, auf die man Bock hat.</p>
+      <div class="manifest__head">
+        <p class="label" data-reveal>Haltung</p>
+        <p class="manifest__text" data-split>Werbung, auf die man Bock hat.</p>
+      </div>
+      <div class="manifest__side">
+        <p data-reveal>Von der Marke bis zum fertigen Spot: Wir schärfen, wofür du stehst, gestalten deinen Auftritt und bringen ihn dorthin, wo deine Kunden hinschauen.</p>
+        <a class="btn btn--ghost" href="#kontakt" data-magnetic data-reveal>Let's talk <span aria-hidden="true">↗</span></a>
+      </div>
       <ol class="manifest__points">
         <li data-reveal><span>01</span>Keiner klickt weg.</li>
         <li data-reveal><span>02</span>Fühlt sich nicht an wie Werbung.</li>
@@ -233,14 +236,23 @@ const home = `
       </ol>
     </section>
 
-    <section class="services" id="leistungen" data-mood="#ff4d2e">
-      <div class="section-head">
-        <p class="label" data-reveal>Leistungen</p>
-        <h2 data-reveal>Vier Wege zu mehr <em>Sichtbarkeit</em>.</h2>
+    <section class="projects" id="projekte" data-mood="#ff4d2e">
+${sectionHead('Ausgewählte Projekte', 'Marken im <em>Mittelpunkt</em>.', 'Sechs Projekte aus sechs Branchen: vom Etikett über die Website bis zum Kinospot. Jedes zeigt, wie wir denken, gestalten und messen.')}
+      <div class="projects__feature">${caseCard(CASES[0], 'pcard--wide')}</div>
+      <div class="projects__grid">
+        ${CASES.slice(1, 3).map((c) => caseCard(c)).join('\n        ')}
       </div>
-      <ul class="services__list">
-        ${SERVICES.map((s) => `<li data-reveal><a class="service" href="${s.slug}.html" data-cursor="Mehr">
-          <span class="service__num">${s.num}</span><h3>${esc(s.name)}</h3><p>${esc(s.teaser)}</p><span class="service__arrow" aria-hidden="true">↗</span>
+      <a class="btn btn--ghost projects__all" href="projekte.html" data-magnetic>Alle Projekte <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="services" id="leistungen" data-mood="#ff4d2e">
+${sectionHead('Alles aus einer Hand', 'Unsere <em>Leistungen</em>.', 'Marke, Website, Content und Sichtbarkeit greifen ineinander. Du buchst einzeln oder alles zusammen und hast immer denselben Ansprechpartner.')}
+      <ul class="folders">
+        ${SERVICES_ORDERED().map((s) => `<li data-reveal><a class="folder" href="${s.slug}.html" style="--g:${s.glow}" data-cursor="Mehr">
+          <span class="folder__tab">${esc(s.name.split(' ')[0].toUpperCase())}</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>${esc(s.name)}</h3><p>${esc(s.short)}</p>
         </a></li>`).join('\n        ')}
       </ul>
     </section>
@@ -301,16 +313,12 @@ const home = `
     </section>
 
     <section class="process" id="prozess">
-      <div class="section-head">
-        <p class="label" data-reveal>Prozess</p>
-        <h2 data-reveal>Vier Schläge bis zum <em>Erfolg</em>.</h2>
-      </div>
-      <div class="process__line" aria-hidden="true"><span></span></div>
-      <ol class="process__steps">
-        <li data-reveal><span>01</span><h3>Zuhören</h3><p>Angebot, Markt und Zielgruppe verstehen, bevor ein einziger Beitrag entsteht.</p></li>
-        <li data-reveal><span>02</span><h3>Zuspitzen</h3><p>Eine Leitidee und ein Plan für jeden Kanal, mit Kennzahl.</p></li>
-        <li data-reveal><span>03</span><h3>Zünden</h3><p>Videos und Beiträge produzieren, veröffentlichen, Kampagnen starten.</p></li>
-        <li data-reveal><span>04</span><h3>Zulegen</h3><p>Messen und nachschärfen. Was wirkt, bekommt mehr Budget.</p></li>
+${sectionHead('Ablauf', 'Klarer Prozess, starke <em>Ergebnisse</em>.', 'Vier Schritte, feste Ansprechpartner, keine Überraschungen. Jede Maßnahme bekommt vor dem Start ein Ziel.')}
+      <ol class="rows">
+        <li data-reveal><span>01</span><h3>Zuhören</h3><p>Angebot, Markt und Zielgruppe verstehen, bevor ein einziger Beitrag entsteht.</p><small>Start</small></li>
+        <li data-reveal><span>02</span><h3>Zuspitzen</h3><p>Markenkern, Leitidee und ein Plan für jeden Kanal, mit Kennzahl.</p><small>Plan</small></li>
+        <li data-reveal><span>03</span><h3>Zünden</h3><p>Gestalten, produzieren, veröffentlichen, Kampagnen starten.</p><small>Umsetzung</small></li>
+        <li data-reveal><span>04</span><h3>Zulegen</h3><p>Messen und nachschärfen. Was wirkt, bekommt mehr Budget.</p><small>laufend</small></li>
       </ol>
     </section>
 
@@ -333,7 +341,6 @@ const home = `
       </div>
     </section>
 ${ctaBand('Wie sichtbar bist du <em>heute</em>?', 'Zehn Fragen, zwei Minuten: Der Check zeigt dir, wo du bei Google, in KI-Antworten und auf Social Media stehst.', 'check.html', 'Gratis-Check starten')}
-${placeholders}
     <section class="about" id="ueber">
       <div class="about__photo" data-reveal>${SITE.owner.photo ? `<img src="${esc(SITE.owner.photo)}" alt="${esc(SITE.owner.name)}" loading="lazy">` : `${PULSE}<span>${ph('Porträtfoto')}</span>`}</div>
       <div class="about__copy">
@@ -390,6 +397,13 @@ for (const s of SERVICES) {
         ${s.items.map(([t, d], i) => `<li data-reveal><span>${String(i + 1).padStart(2, '0')}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('\n        ')}
       </ol>
     </section>${s.builder ? builder : ''}
+${CASES.some((c) => c.areas.includes(s.name)) ? `
+    <section class="more">
+${sectionHead('Projekte', `${esc(s.name)} in der <em>Praxis</em>.`)}
+      <div class="more__grid">
+        ${CASES.filter((c) => c.areas.includes(s.name)).slice(0, 3).map((c) => caseCard(c)).join('\n        ')}
+      </div>
+    </section>` : ''}
 ${faqBlock(s.faq)}
     <section class="others">
       <p class="label">Weitere Leistungen</p>
@@ -398,6 +412,106 @@ ${faqBlock(s.faq)}
 ${contactForm(`${esc(s.name)} <em>anfragen</em>`)}`,
   });
 }
+
+/* ---------- Projekte ---------- */
+const conceptNote = 'Freies Konzeptprojekt: Die Marke ist erfunden. Es zeigt, wie wir an eine solche Aufgabe herangehen.';
+const areasAll = SERVICES_ORDERED().map((s) => s.name).filter((n) => CASES.some((c) => c.areas.includes(n)));
+const industries = [...new Set(CASES.map((c) => c.industry))];
+const nextStep = (title = 'Dein Projekt als <em>nächstes</em>?') => `
+    <section class="next">
+      <p class="label" data-reveal>Next Step</p>
+      <h2 data-reveal>${title}</h2>
+      <a class="btn" href="index.html#kontakt" data-magnetic data-reveal>Erstgespräch vereinbaren <span aria-hidden="true">↗</span></a>
+    </section>`;
+
+add({
+  file: 'projekte.html', title: `Projekte – ${SITE.name}`, desc: 'Projekte von VITAKT aus Food, Maschinenbau, Handwerk, Kosmetik, Gesundheit und E-Commerce: Marke, Design, Website, Content und Kampagnen.',
+  ld: [crumbLd([['Start', 'index.html'], ['Projekte', 'projekte.html']])],
+  body: `
+    <section class="intro" data-mood="#ff4d2e">
+      <nav class="crumbs" aria-label="Brotkrumen"><a href="index.html">Start</a><span aria-hidden="true">/</span><span aria-current="page">Projekte</span></nav>
+      <h1 class="intro__text">Strategie und Gestaltung gehören zusammen. Wir entwickeln Marken von der ersten Idee bis zum fertigen Spot. In unseren Projekten siehst du, wie aus einer Aufgabe ein Auftritt wird.</h1>
+      <a class="btn" href="index.html#kontakt" data-magnetic>Projekt anfragen <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="feature-case" data-mood="#ff2e6a">
+      <div class="feature-case__copy">
+        <p class="label">${esc(CASES[0].industry)}</p>
+        <h2>${esc(CASES[0].title)}</h2>
+        ${chips(CASES[0].areas)}
+        <a class="btn btn--ghost" href="projekt-${CASES[0].slug}.html" data-magnetic>Zum Projekt <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="feature-case__media" href="projekt-${CASES[0].slug}.html" data-cursor="Ansehen" tabindex="-1"><img src="${esc(CASES[0].cover)}" alt="" loading="lazy"><span>Featured</span></a>
+    </section>
+    <section class="paper" aria-label="Alle Projekte">
+      <div class="filters" role="group" aria-label="Projekte filtern">
+        <button type="button" class="is-on" data-filter="*">Alle <sup>${CASES.length}</sup></button>
+        ${areasAll.map((a) => `<button type="button" data-filter="area:${esc(slugify(a))}">${esc(a)} <sup>${CASES.filter((c) => c.areas.includes(a)).length}</sup></button>`).join('')}
+        <span class="filters__sep" aria-hidden="true"></span>
+        ${industries.map((i) => `<button type="button" data-filter="industry:${esc(slugify(i))}">${esc(i)}</button>`).join('')}
+      </div>
+      <div class="paper__grid">
+        ${CASES.map((c) => caseCard(c)).join('\n        ')}
+      </div>
+      <p class="paper__note">Alle hier gezeigten Projekte sind freie Konzeptprojekte mit erfundenen Marken. Echte Kundenprojekte zeigen wir, sobald die Kunden zugestimmt haben.</p>
+    </section>
+${nextStep()}`,
+});
+
+const caseMedia = (c) => {
+  if (c.images.length) {
+    return c.images.map((m) => m.video
+      ? `<figure class="cmedia" data-reveal><button class="reel reel--wide cmedia__video" type="button" data-src="${esc(m.video)}" data-title="${esc(c.brand)}" data-cursor="Play"><video src="${esc(m.video)}" poster="${esc(m.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="reel__play" aria-hidden="true">▶</span></button><figcaption>${esc(m.alt)}</figcaption></figure>`
+      : `<figure class="cmedia${m.tall ? ' cmedia--tall' : ''}${m.half ? ' cmedia--half' : ''}" data-reveal><img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join('\n          ');
+  }
+  return `<figure class="cmedia" data-reveal>${caseArt(c)}</figure>
+          <figure class="cmedia cmedia--palette" data-reveal style="--c:${c.color};--ci:${c.ink}" aria-label="Farbwelt ${esc(c.brand)}">
+            <span style="background:${c.color};color:${c.ink}"><b>Leitfarbe</b>${c.color}</span>
+            <span style="background:${c.ink};color:${c.color}"><b>Kontrast</b>${c.ink}</span>
+            <span style="background:#0a0a0a;color:#f2f0e9"><b>Basis</b>#0a0a0a</span>
+          </figure>
+          <figure class="cmedia cmedia--list" data-reveal style="--c:${c.color}"><p class="label">Lieferumfang</p><ul>${c.deliverables.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></figure>`;
+};
+
+CASES.forEach((c, idx) => {
+  const more = [1, 2, 3].map((k) => CASES[(idx + k) % CASES.length]);
+  const tl = c.tagline;
+  add({
+    file: `projekt-${c.slug}.html`, title: `${c.title} – ${SITE.name}`, desc: `${c.title}: ${c.steps[0][1]}`.slice(0, 300),
+    ld: [crumbLd([['Start', 'index.html'], ['Projekte', 'projekte.html'], [c.brand, `projekt-${c.slug}.html`]]),
+      { '@context': 'https://schema.org', '@type': 'CreativeWork', name: c.title, description: conceptNote, dateCreated: c.year, creator: { '@type': 'Organization', name: SITE.name }, keywords: c.areas.join(', ') }],
+    body: `
+    <section class="case-hero" style="--c:${c.color};--ci:${c.ink}" data-mood="${c.color}">
+      <div class="case-hero__media">${c.cover ? `<img src="${esc(c.cover)}" alt="" fetchpriority="high">` : caseArt(c)}</div>
+      <div class="case-hero__copy">
+        <nav class="crumbs" aria-label="Brotkrumen"><a href="index.html">Start</a><span aria-hidden="true">/</span><a href="projekte.html">Projekte</a><span aria-hidden="true">/</span><span aria-current="page">${esc(c.brand)}</span></nav>
+        <p class="label">${esc(c.brand)}</p>
+        <h1>${esc(c.title)}</h1>
+      </div>
+    </section>
+    <section class="case-body">
+      <aside class="case-side">
+        <p class="case-side__meta"><span>${esc(c.year)}</span><span>${esc(c.industry)}</span></p>
+        ${chips(c.areas)}
+        <p class="case-side__tagline">${tl.slice(0, -1).map((t) => `<span>${esc(t)}</span>`).join(' ')} <strong>${esc(tl[tl.length - 1])}</strong></p>
+        <div class="acc">
+          ${c.steps.map(([h, t], i) => `<details name="case"${i === 0 ? ' open' : ''}><summary>${esc(h)}</summary><p>${esc(t)}</p></details>`).join('\n          ')}
+        </div>
+        ${c.concept ? `<p class="case-side__note">${conceptNote}</p>` : ''}
+      </aside>
+      <div class="case-media">
+          ${caseMedia(c)}
+      </div>
+    </section>
+    <section class="more">
+${sectionHead('Weitere Projekte', 'Mehr <em>sehen</em>.')}
+      <div class="more__grid">
+        ${more.map((m) => caseCard(m)).join('\n        ')}
+      </div>
+      <a class="btn btn--ghost" href="projekte.html" data-magnetic>Alle Projekte <span aria-hidden="true">↗</span></a>
+    </section>
+${nextStep()}`,
+  });
+});
 
 /* ---------- Ratgeber ---------- */
 add({

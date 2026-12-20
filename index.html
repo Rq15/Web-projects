@@ -44,10 +44,10 @@
       <button class="nav__menu-btn" type="button" popovertarget="menu" aria-label="Menü">Menü</button>
       <ul class="nav__links" id="menu" popover>
         <li><a href="#leistungen">Leistungen</a></li>
-        <li><a href="#showreel">Videos</a></li>
+        <li><a href="projekte.html">Projekte</a></li>
+        <li><a href="#showreel">Showreel</a></li>
         <li><a href="#angebote">Angebote</a></li>
         <li><a href="ratgeber.html">Ratgeber</a></li>
-        <li><a href="check.html">Gratis-Check</a></li>
       </ul>
     </nav>
     <div class="nav__right">
@@ -77,15 +77,15 @@
       <a class="hero__scroll" href="#manifest">Scroll <span aria-hidden="true">↓</span></a>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Kino</span><i>✦</i><span class="outline">Anime</span><i>✦</i><span>Fotoreal</span><i>✦</i><span class="outline">8-Bit</span><i>✦</i><span>Cartoon</span><i>✦</i><span class="outline">Sci-Fi</span><i>✦</i><span>Kino</span><i>✦</i><span class="outline">Anime</span><i>✦</i><span>Fotoreal</span><i>✦</i><span class="outline">8-Bit</span><i>✦</i><span>Cartoon</span><i>✦</i><span class="outline">Sci-Fi</span><i>✦</i>
-      </div>
-    </div>
-
     <section class="manifest" id="manifest">
-      <p class="label" data-reveal>Haltung</p>
-      <p class="manifest__text" data-split>Werbung, auf die man Bock hat.</p>
+      <div class="manifest__head">
+        <p class="label" data-reveal>Haltung</p>
+        <p class="manifest__text" data-split>Werbung, auf die man Bock hat.</p>
+      </div>
+      <div class="manifest__side">
+        <p data-reveal>Von der Marke bis zum fertigen Spot: Wir schärfen, wofür du stehst, gestalten deinen Auftritt und bringen ihn dorthin, wo deine Kunden hinschauen.</p>
+        <a class="btn btn--ghost" href="#kontakt" data-magnetic data-reveal>Let's talk <span aria-hidden="true">↗</span></a>
+      </div>
       <ol class="manifest__points">
         <li data-reveal><span>01</span>Keiner klickt weg.</li>
         <li data-reveal><span>02</span>Fühlt sich nicht an wie Werbung.</li>
@@ -93,23 +93,77 @@
       </ol>
     </section>
 
-    <section class="services" id="leistungen" data-mood="#ff4d2e">
-      <div class="section-head">
-        <p class="label" data-reveal>Leistungen</p>
-        <h2 data-reveal>Vier Wege zu mehr <em>Sichtbarkeit</em>.</h2>
+    <section class="projects" id="projekte" data-mood="#ff4d2e">
+
+      <div class="section-head section-head--split">
+        <div><p class="label" data-reveal>Ausgewählte Projekte</p><h2 data-reveal>Marken im <em>Mittelpunkt</em>.</h2></div>
+        <p data-reveal>Sechs Projekte aus sechs Branchen: vom Etikett über die Website bis zum Kinospot. Jedes zeigt, wie wir denken, gestalten und messen.</p>
       </div>
-      <ul class="services__list">
-        <li data-reveal><a class="service" href="social-media.html" data-cursor="Mehr">
-          <span class="service__num">01</span><h3>Social Media</h3><p>Planung, Produktion und Veröffentlichung für Instagram, TikTok, LinkedIn und YouTube, jeden Monat im selben Rhythmus.</p><span class="service__arrow" aria-hidden="true">↗</span>
+      <div class="projects__feature"><a class="pcard pcard--wide" href="projekt-glutwerk.html" data-industry="food-und-beverage" data-areas="marke-und-design content-und-video" data-cursor="Ansehen" data-reveal>
+          <span class="pcard__media"><img src="media/projekte/glutwerk-key.jpg" alt="" loading="lazy"></span>
+          <span class="pcard__industry">Food &amp; Beverage</span>
+          <span class="pcard__go" aria-hidden="true">↗</span>
+          <span class="pcard__body"><strong>GLUTWERK</strong><span class="pcard__title">Vom Handyfoto zum Kinospot für GLUTWERK</span><span class="chips"><span>Marke &amp; Design</span><span>Content &amp; Video</span></span></span>
+        </a></div>
+      <div class="projects__grid">
+        <a class="pcard " href="projekt-mavero.html" data-industry="maschinenbau" data-areas="marke-und-design websites" data-cursor="Ansehen" data-reveal>
+          <span class="pcard__media"><span class="case-art" style="--c:#4a7dff;--ci:#eef2ff" aria-hidden="true"><span class="case-art__mark">MAVERO</span><span class="case-art__note">Visual folgt</span></span></span>
+          <span class="pcard__industry">Maschinenbau</span>
+          <span class="pcard__go" aria-hidden="true">↗</span>
+          <span class="pcard__body"><strong>MAVERO</strong><span class="pcard__title">Rebranding und Website für MAVERO Antriebstechnik</span><span class="chips"><span>Marke &amp; Design</span><span>Websites</span></span></span>
+        </a>
+        <a class="pcard " href="projekt-holzbau-lindtal.html" data-industry="handwerk-und-bau" data-areas="social-media content-und-video" data-cursor="Ansehen" data-reveal>
+          <span class="pcard__media"><span class="case-art" style="--c:#d9a066;--ci:#1d140b" aria-hidden="true"><span class="case-art__mark">Holzbau Lindtal</span><span class="case-art__note">Visual folgt</span></span></span>
+          <span class="pcard__industry">Handwerk &amp; Bau</span>
+          <span class="pcard__go" aria-hidden="true">↗</span>
+          <span class="pcard__body"><strong>Holzbau Lindtal</strong><span class="pcard__title">Recruiting über Social Media für Holzbau Lindtal</span><span class="chips"><span>Social Media</span><span>Content &amp; Video</span></span></span>
+        </a>
+      </div>
+      <a class="btn btn--ghost projects__all" href="projekte.html" data-magnetic>Alle Projekte <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="services" id="leistungen" data-mood="#ff4d2e">
+
+      <div class="section-head section-head--split">
+        <div><p class="label" data-reveal>Alles aus einer Hand</p><h2 data-reveal>Unsere <em>Leistungen</em>.</h2></div>
+        <p data-reveal>Marke, Website, Content und Sichtbarkeit greifen ineinander. Du buchst einzeln oder alles zusammen und hast immer denselben Ansprechpartner.</p>
+      </div>
+      <ul class="folders">
+        <li data-reveal><a class="folder" href="marke-design.html" style="--g:#4a7dff" data-cursor="Mehr">
+          <span class="folder__tab">MARKE</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>Marke &amp; Design</h3><p>Identität &amp; Gestaltung</p>
         </a></li>
-        <li data-reveal><a class="service" href="content-video.html" data-cursor="Mehr">
-          <span class="service__num">02</span><h3>Content &amp; Video</h3><p>Werbefilme im Kino-Look, die Welt und Stil wechseln, bis dein Produkt auftaucht. Mit KI oder echter Kamera produziert.</p><span class="service__arrow" aria-hidden="true">↗</span>
+        <li data-reveal><a class="folder" href="websites.html" style="--g:#9b6bff" data-cursor="Mehr">
+          <span class="folder__tab">WEBSITES</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>Websites</h3><p>Digitale Auftritte</p>
         </a></li>
-        <li data-reveal><a class="service" href="sichtbarkeit-google-ki.html" data-cursor="Mehr">
-          <span class="service__num">03</span><h3>Google &amp; KI-Sichtbarkeit</h3><p>Damit dein Unternehmen auftaucht, wenn jemand googelt oder ChatGPT, Gemini und Perplexity nach einer Empfehlung fragt.</p><span class="service__arrow" aria-hidden="true">↗</span>
+        <li data-reveal><a class="folder" href="content-video.html" style="--g:#ff4d2e" data-cursor="Mehr">
+          <span class="folder__tab">CONTENT</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>Content &amp; Video</h3><p>Kinospots, Reels, Fotos</p>
         </a></li>
-        <li data-reveal><a class="service" href="kampagnen.html" data-cursor="Mehr">
-          <span class="service__num">04</span><h3>Kampagnen &amp; Anzeigen</h3><p>Von der Idee über Video und Landingpage bis zur Auswertung: eine Kampagne für ein Produkt, ein Angebot oder einen Start.</p><span class="service__arrow" aria-hidden="true">↗</span>
+        <li data-reveal><a class="folder" href="social-media.html" style="--g:#ff2e6a" data-cursor="Mehr">
+          <span class="folder__tab">SOCIAL</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>Social Media</h3><p>Plattformen &amp; Community</p>
+        </a></li>
+        <li data-reveal><a class="folder" href="sichtbarkeit-google-ki.html" style="--g:#3fc1a5" data-cursor="Mehr">
+          <span class="folder__tab">GOOGLE</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>Google &amp; KI-Sichtbarkeit</h3><p>Google, Maps, KI-Antworten</p>
+        </a></li>
+        <li data-reveal><a class="folder" href="kampagnen.html" style="--g:#ffb02e" data-cursor="Mehr">
+          <span class="folder__tab">KAMPAGNEN</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>Kampagnen &amp; Anzeigen</h3><p>Idee bis Auswertung</p>
         </a></li>
       </ul>
     </section>
@@ -216,16 +270,16 @@
     </section>
 
     <section class="process" id="prozess">
-      <div class="section-head">
-        <p class="label" data-reveal>Prozess</p>
-        <h2 data-reveal>Vier Schläge bis zum <em>Erfolg</em>.</h2>
+
+      <div class="section-head section-head--split">
+        <div><p class="label" data-reveal>Ablauf</p><h2 data-reveal>Klarer Prozess, starke <em>Ergebnisse</em>.</h2></div>
+        <p data-reveal>Vier Schritte, feste Ansprechpartner, keine Überraschungen. Jede Maßnahme bekommt vor dem Start ein Ziel.</p>
       </div>
-      <div class="process__line" aria-hidden="true"><span></span></div>
-      <ol class="process__steps">
-        <li data-reveal><span>01</span><h3>Zuhören</h3><p>Angebot, Markt und Zielgruppe verstehen, bevor ein einziger Beitrag entsteht.</p></li>
-        <li data-reveal><span>02</span><h3>Zuspitzen</h3><p>Eine Leitidee und ein Plan für jeden Kanal, mit Kennzahl.</p></li>
-        <li data-reveal><span>03</span><h3>Zünden</h3><p>Videos und Beiträge produzieren, veröffentlichen, Kampagnen starten.</p></li>
-        <li data-reveal><span>04</span><h3>Zulegen</h3><p>Messen und nachschärfen. Was wirkt, bekommt mehr Budget.</p></li>
+      <ol class="rows">
+        <li data-reveal><span>01</span><h3>Zuhören</h3><p>Angebot, Markt und Zielgruppe verstehen, bevor ein einziger Beitrag entsteht.</p><small>Start</small></li>
+        <li data-reveal><span>02</span><h3>Zuspitzen</h3><p>Markenkern, Leitidee und ein Plan für jeden Kanal, mit Kennzahl.</p><small>Plan</small></li>
+        <li data-reveal><span>03</span><h3>Zünden</h3><p>Gestalten, produzieren, veröffentlichen, Kampagnen starten.</p><small>Umsetzung</small></li>
+        <li data-reveal><span>04</span><h3>Zulegen</h3><p>Messen und nachschärfen. Was wirkt, bekommt mehr Budget.</p><small>laufend</small></li>
       </ol>
     </section>
 
@@ -253,37 +307,6 @@
       <h2 data-reveal>Wie sichtbar bist du <em>heute</em>?</h2>
       <p data-reveal>Zehn Fragen, zwei Minuten: Der Check zeigt dir, wo du bei Google, in KI-Antworten und auf Social Media stehst.</p>
       <a class="btn" href="check.html" data-magnetic data-reveal>Gratis-Check starten <span aria-hidden="true">↗</span></a>
-    </section>
-
-    <section class="work" id="arbeiten">
-      <div class="section-head">
-        <p class="label" data-reveal>Arbeiten</p>
-        <h2 data-reveal>Was dabei <em>herauskommt</em>.</h2>
-      </div>
-      <div class="work__grid">
-        <article class="case" data-reveal>
-          <div class="case__img"><svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg><span><span class="ph" title="Platzhalter">Bild oder Video</span></span></div>
-          <p class="label">Projekt 01 · <span class="ph" title="Platzhalter">Branche</span></p>
-          <h3><span class="ph" title="Platzhalter">Kunde und Aufgabe in einem Satz</span></h3>
-          <dl><div><dt>Ausgangslage</dt><dd><span class="ph" title="Platzhalter">Wo stand der Kunde?</span></dd></div><div><dt>Umsetzung</dt><dd><span class="ph" title="Platzhalter">Was wurde gemacht?</span></dd></div><div><dt>Ergebnis</dt><dd><span class="ph" title="Platzhalter">Zahl mit Zeitraum</span></dd></div></dl>
-        </article>
-        <article class="case" data-reveal>
-          <div class="case__img"><svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg><span><span class="ph" title="Platzhalter">Bild oder Video</span></span></div>
-          <p class="label">Projekt 02 · <span class="ph" title="Platzhalter">Branche</span></p>
-          <h3><span class="ph" title="Platzhalter">Kunde und Aufgabe in einem Satz</span></h3>
-          <dl><div><dt>Ausgangslage</dt><dd><span class="ph" title="Platzhalter">Wo stand der Kunde?</span></dd></div><div><dt>Umsetzung</dt><dd><span class="ph" title="Platzhalter">Was wurde gemacht?</span></dd></div><div><dt>Ergebnis</dt><dd><span class="ph" title="Platzhalter">Zahl mit Zeitraum</span></dd></div></dl>
-        </article>
-        <article class="case" data-reveal>
-          <div class="case__img"><svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg><span><span class="ph" title="Platzhalter">Bild oder Video</span></span></div>
-          <p class="label">Projekt 03 · <span class="ph" title="Platzhalter">Branche</span></p>
-          <h3><span class="ph" title="Platzhalter">Kunde und Aufgabe in einem Satz</span></h3>
-          <dl><div><dt>Ausgangslage</dt><dd><span class="ph" title="Platzhalter">Wo stand der Kunde?</span></dd></div><div><dt>Umsetzung</dt><dd><span class="ph" title="Platzhalter">Was wurde gemacht?</span></dd></div><div><dt>Ergebnis</dt><dd><span class="ph" title="Platzhalter">Zahl mit Zeitraum</span></dd></div></dl>
-        </article>
-      </div>
-      <div class="quotes">
-        <figure class="quote" data-reveal><blockquote><span class="ph" title="Platzhalter">Kundenstimme: zwei Sätze im Wortlaut des Kunden</span></blockquote><figcaption><span class="ph" title="Platzhalter">Name, Funktion, Unternehmen</span></figcaption></figure>
-        <figure class="quote" data-reveal><blockquote><span class="ph" title="Platzhalter">Kundenstimme: zwei Sätze im Wortlaut des Kunden</span></blockquote><figcaption><span class="ph" title="Platzhalter">Name, Funktion, Unternehmen</span></figcaption></figure>
-      </div>
     </section>
     <section class="about" id="ueber">
       <div class="about__photo" data-reveal><svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg><span><span class="ph" title="Platzhalter">Porträtfoto</span></span></div>
@@ -335,7 +358,7 @@
         <div class="field"><label for="f-email">E-Mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-topic">Worum geht es?</label>
           <select id="f-topic" name="topic">
-            <option>Social Media</option><option>Content &amp; Video</option><option>Google &amp; KI-Sichtbarkeit</option><option>Kampagne</option><option>Noch unklar</option>
+            <option>Marke &amp; Design</option><option>Website</option><option>Social Media</option><option>Content &amp; Video</option><option>Google &amp; KI-Sichtbarkeit</option><option>Kampagne</option><option>Noch unklar</option>
           </select></div>
         <div class="field field--wide"><label for="f-msg">Was willst du bewerben? <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
         <button class="btn" type="submit" data-magnetic>Anfrage senden <span aria-hidden="true">↗</span></button>
@@ -345,14 +368,17 @@
   </main>
 
   <footer class="footer">
-    <div class="footer__brand">
-      <a class="nav__logo" href="index.html"><svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg>VITAKT</a>
-      <p>Marketing &amp; Content, das gefunden wird</p>
+    <div class="footer__glow" aria-hidden="true"></div>
+    <div class="footer__cols">
+      <nav aria-label="Agentur"><a href="projekte.html">Projekte</a><a href="index.html#angebote">Angebote</a><a href="index.html#prozess">Ablauf</a><a href="ratgeber.html">Ratgeber</a><a href="check.html">Gratis-Check</a><a href="index.html#kontakt">Kontakt</a></nav>
+      <nav aria-label="Leistungen"><a href="marke-design.html">Marke &amp; Design</a><a href="websites.html">Websites</a><a href="content-video.html">Content &amp; Video</a><a href="social-media.html">Social Media</a><a href="sichtbarkeit-google-ki.html">Google &amp; KI-Sichtbarkeit</a><a href="kampagnen.html">Kampagnen &amp; Anzeigen</a></nav>
+      <nav aria-label="Social Media"><a href="#" rel="me">Instagram</a><a href="#" rel="me">TikTok</a><a href="#" rel="me">LinkedIn</a><a href="#" rel="me">YouTube</a><a href="links.html">Alle Links</a></nav>
+      <div class="footer__brand">
+        <a class="nav__logo" href="index.html"><svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg>VITAKT</a>
+        <p>Marketing &amp; Content, das gefunden wird</p>
+      </div>
     </div>
-    <nav aria-label="Leistungen"><strong>Leistungen</strong><a href="social-media.html">Social Media</a><a href="content-video.html">Content &amp; Video</a><a href="sichtbarkeit-google-ki.html">Google &amp; KI-Sichtbarkeit</a><a href="kampagnen.html">Kampagnen &amp; Anzeigen</a></nav>
-    <nav aria-label="Mehr"><strong>Mehr</strong><a href="check.html">Sichtbarkeits-Check</a><a href="ratgeber.html">Ratgeber</a><a href="links.html">Alle Links</a><a href="index.html#kontakt">Kontakt</a></nav>
-    <nav aria-label="Social Media"><strong>Folgen</strong><a href="#" rel="me">Instagram</a><a href="#" rel="me">TikTok</a><a href="#" rel="me">LinkedIn</a><a href="#" rel="me">YouTube</a></nav>
-    <div class="footer__legal"><span>© <span id="year">2026</span> VITAKT</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <div class="footer__legal"><span>© <span id="year">2026</span> VITAKT · ein Unternehmen von riadsweb</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
   </footer>
   <dialog class="player" id="player" aria-label="Video" closedby="any">
     <form method="dialog"><button class="player__close" aria-label="Schließen">Schließen ✕</button></form>

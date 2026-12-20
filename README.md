@@ -23,6 +23,16 @@ Gestaltung: `css/style.css`. Interaktionen: `js/main.js`.
 | `kampagne-vorlage.html` | Vorlage für Kampagnenseiten: kopieren, umbenennen, Platzhalter ersetzen |
 | `links.html` | Link-Seite für die Profile bei Instagram, TikTok und Co. |
 
+## Projekte
+
+Die Projekte stehen in `tools/site.config.mjs` unter `CASES`. Jedes Projekt
+bekommt automatisch eine eigene Seite (`projekt-<slug>.html`), eine Karte in
+`projekte.html` und auf der Startseite (die ersten drei) sowie auf den
+passenden Leistungsseiten. Bilder nach `media/projekte/` legen und bei `cover`
+und `images` eintragen. Ohne Bild zeigt die Seite eine Grafik in der
+Markenfarbe. Konzeptprojekte mit erfundenen Marken haben `concept: true` und
+werden auf der Seite so gekennzeichnet.
+
 ## Videos einbauen
 
 Datei nach `media/` legen (MP4, H.264, Hochformat 9:16), in
@@ -38,8 +48,7 @@ Konfiguration als `PLATZHALTER`:
 - [ ] Social-Media-Adressen (`social`)
 - [ ] Name und Foto des Ansprechpartners (`owner`)
 - [ ] Videos im Showreel (`REELS`)
-- [ ] Arbeiten und Kundenstimmen eintragen (in `tools/build.mjs`, Abschnitt
-      „Startseite“) oder mit `showPlaceholders: false` ausblenden
+- [ ] Bilder für die Konzeptprojekte (`CASES`), echte Kundenprojekte ergänzen
 - [ ] Die vier Zusagen im Abschnitt „Messbar“ prüfen (1 Ansprechpartner,
       12 Monatsberichte usw.)
 - [ ] `impressum.html` und `datenschutz.html` füllen

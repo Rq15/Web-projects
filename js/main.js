@@ -645,4 +645,22 @@ void main(){
     const wa = $('[data-share="whatsapp"]');
     if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(document.title + ' ' + location.href)}`;
   }
+
+  /* ---------- Projektfilter ---------- */
+  const filterBar = document.querySelector('.filters');
+  if (filterBar) {
+    const cards = [...document.querySelectorAll('.paper__grid .pcard')];
+    filterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      filterBar.querySelectorAll('button').forEach((b) => b.classList.toggle('is-on', b === btn));
+      const [kind, val] = btn.dataset.filter.split(':');
+      cards.forEach((c) => {
+        const show = kind === '*' || (kind === 'area' ? c.dataset.areas.split(' ').includes(val) : c.dataset.industry === val);
+        c.hidden = !show;
+        if (show) c.classList.add('in');
+      });
+    });
+  }
+
 })();

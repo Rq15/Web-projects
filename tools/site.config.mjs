@@ -32,7 +32,7 @@ export const REELS = [
 
 export const SERVICES = [
   {
-    slug: 'social-media', num: '01', name: 'Social Media',
+    slug: 'social-media', glow: '#ff2e6a', short: 'Plattformen & Community', num: '01', name: 'Social Media',
     teaser: 'Planung, Produktion und Veröffentlichung für Instagram, TikTok, LinkedIn und YouTube, jeden Monat im selben Rhythmus.',
     h1: 'Social Media, das <em>im Takt</em> bleibt',
     lead: 'Wir planen, produzieren und veröffentlichen deine Inhalte für Instagram, TikTok, LinkedIn und YouTube. Du gibst frei, wir halten den Rhythmus.',
@@ -50,7 +50,7 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'content-video', num: '02', name: 'Content & Video',
+    slug: 'content-video', glow: '#ff4d2e', short: 'Kinospots, Reels, Fotos', num: '02', name: 'Content & Video',
     teaser: 'Werbefilme im Kino-Look, die Welt und Stil wechseln, bis dein Produkt auftaucht. Mit KI oder echter Kamera produziert.',
     h1: 'Videos, die in den ersten <em>Sekunden</em> überzeugen',
     lead: 'Wir entwickeln Idee, Skript und Schnitt für Reels, TikToks und Shorts. Gedreht wird mit Kamera oder mit KI, je nachdem, was dein Produkt am besten zeigt.',
@@ -69,7 +69,7 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'sichtbarkeit-google-ki', num: '03', name: 'Google & KI-Sichtbarkeit',
+    slug: 'sichtbarkeit-google-ki', glow: '#3fc1a5', short: 'Google, Maps, KI-Antworten', num: '03', name: 'Google & KI-Sichtbarkeit',
     teaser: 'Damit dein Unternehmen auftaucht, wenn jemand googelt oder ChatGPT, Gemini und Perplexity nach einer Empfehlung fragt.',
     h1: 'Gefunden werden: bei Google und in <em>KI-Antworten</em>',
     lead: 'Immer mehr Menschen fragen einen KI-Assistenten statt eine Suchmaschine. Wir sorgen dafür, dass dein Unternehmen an beiden Stellen genannt wird.',
@@ -87,7 +87,7 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'kampagnen', num: '04', name: 'Kampagnen & Anzeigen',
+    slug: 'kampagnen', glow: '#ffb02e', short: 'Idee bis Auswertung', num: '04', name: 'Kampagnen & Anzeigen',
     teaser: 'Von der Idee über Video und Landingpage bis zur Auswertung: eine Kampagne für ein Produkt, ein Angebot oder einen Start.',
     h1: 'Kampagnen von der Idee bis zur <em>Auswertung</em>',
     lead: 'Für ein Produkt, ein Angebot oder eine Eröffnung bauen wir alles aus einer Hand: Leitidee, Videos, Landingpage und Anzeigen auf Meta, Google und TikTok.',
@@ -102,6 +102,42 @@ export const SERVICES = [
       ['Wie viel Budget brauche ich?', 'Das hängt vom Ziel ab. Vor dem Start legen wir gemeinsam ein Tagesbudget fest und einen Punkt, an dem wir eine Anzeige abschalten.'],
       ['Brauche ich eine eigene Landingpage?', 'Ja. Besucher aus einer Anzeige sollen genau das wiederfinden, was die Anzeige versprochen hat, und nur eine Sache tun können.'],
       ['Kann ich nur ein einzelnes Video buchen?', 'Ja. Viele starten mit einem Video und einer Anzeige und bauen aus, wenn die Zahlen stimmen.'],
+    ],
+  },
+  {
+    slug: 'marke-design', num: '05', name: 'Marke & Design', glow: '#4a7dff', short: 'Identität & Gestaltung',
+    teaser: 'Wofür du stehst, wie du klingst und wie du aussiehst: Positionierung, Logo, Farben, Schrift und alles, was gedruckt oder gezeigt wird.',
+    h1: 'Eine Marke, die man <em>wiedererkennt</em>',
+    lead: 'Wir schärfen, wofür dein Unternehmen steht, und übersetzen das in ein Erscheinungsbild, das auf dem Etikett genauso funktioniert wie im Reel.',
+    items: [
+      ['Markenkern in einem Satz', 'Was dich von anderen unterscheidet, so formuliert, dass es jeder im Team sagen kann.'],
+      ['Logo und Wortmarke', 'Neu entwickelt oder behutsam modernisiert, für klein und groß, hell und dunkel.'],
+      ['Farben, Schrift, Bildsprache', 'Ein System statt Einzelstücke, damit jeder Beitrag sofort nach dir aussieht.'],
+      ['Verpackung, Etikett, Print', 'Geschäftsausstattung, Etiketten, Flyer und Messewände im selben Look.'],
+      ['Markenhandbuch', 'Alle Regeln auf wenigen Seiten, damit auch Dritte richtig mit deiner Marke arbeiten.'],
+    ],
+    faq: [
+      ['Brauche ich gleich ein komplettes Rebranding?', 'Nicht unbedingt. Oft reicht es, Logo und Farben zu schärfen und alles Weitere daran auszurichten.'],
+      ['Wie läuft die Entwicklung ab?', 'Ein Gespräch zum Markenkern, danach zwei bis drei Richtungen zur Auswahl. Die gewählte arbeiten wir bis ins Detail aus.'],
+      ['Bekomme ich die Dateien?', 'Ja. Du bekommst alle Logos und Vorlagen in den gängigen Formaten und die Rechte daran.'],
+    ],
+  },
+  {
+    slug: 'websites', num: '06', name: 'Websites', glow: '#9b6bff', short: 'Digitale Auftritte',
+    teaser: 'Schnelle, klare Websites und Landingpages, die deine Marke zeigen, Fragen beantworten und aus Besuchern Anfragen machen.',
+    h1: 'Websites, die <em>Anfragen</em> bringen',
+    lead: 'Wir planen, gestalten und bauen deine Website: mit einer Seite je Leistung, Texten, die Fragen beantworten, und einem klaren Weg zur Anfrage.',
+    items: [
+      ['Aufbau und Inhalte', 'Welche Seiten es braucht und was auf jeder stehen muss, bevor ein Pixel gestaltet wird.'],
+      ['Design im Look deiner Marke', 'Ruhig, klar und für das Handy zuerst gedacht.'],
+      ['Schnell und sauber gebaut', 'Kurze Ladezeiten, strukturierte Daten und alles, was Google und KI-Assistenten lesen können.'],
+      ['Landingpages für Kampagnen', 'Eine Seite, ein Ziel, passend zur Anzeige, über die der Besucher kommt.'],
+      ['Pflege und Auswertung', 'Auf Wunsch kümmern wir uns um Änderungen und zeigen dir jeden Monat, woher die Anfragen kommen.'],
+    ],
+    faq: [
+      ['Wie lange dauert eine neue Website?', 'Das hängt vom Umfang ab. Nach dem ersten Gespräch bekommst du einen Zeitplan mit festen Terminen.'],
+      ['Kann ich Inhalte selbst ändern?', 'Ja. Wir richten es so ein, dass du Texte und Bilder ohne Programmierkenntnisse anpassen kannst.'],
+      ['Ist meine Website danach bei Google zu finden?', 'Wir bauen sie so, dass Suchmaschinen sie gut lesen können. Für bessere Plätze kombinierst du sie mit unserer Leistung Google- und KI-Sichtbarkeit.'],
     ],
   },
 ];
@@ -229,4 +265,107 @@ export const CHECK = [
   ['Content', 'Veröffentlichst du mindestens einmal pro Woche auf Social Media?', 'Lege einen festen Tag fest und plane vier Wochen im Voraus.'],
   ['Content', 'Nutzt du Kurzvideos wie Reels, TikToks oder Shorts?', 'Starte mit einem Video pro Woche zu einer Kundenfrage.'],
   ['Content', 'Prüfst du jeden Monat, welche Inhalte Anfragen gebracht haben?', 'Notiere monatlich Reichweite, Anfragen und die drei besten Beiträge.'],
+];
+
+// Projekte: freie Konzeptprojekte mit erfundenen Marken. Sie zeigen, wie wir arbeiten,
+// und sind auf der Seite als Konzeptprojekt gekennzeichnet. Echte Kundenprojekte kommen dazu,
+// sobald sie freigegeben sind (dann concept: false).
+// img: Bilder in media/projekte/. Leere Einträge zeigen eine Grafik in der Markenfarbe.
+export const CASES = [
+  {
+    slug: 'glutwerk', brand: 'GLUTWERK', concept: true, year: '2026', color: '#e0442b', ink: '#fff3e6',
+    industry: 'Food & Beverage', areas: ['Marke & Design', 'Content & Video'],
+    title: 'Vom Handyfoto zum Kinospot für GLUTWERK',
+    tagline: ['Ein Handyfoto.', 'Eine Flasche.', 'Ein Kinospot.'],
+    cover: 'media/projekte/glutwerk-key.jpg',
+    images: [
+      { src: 'media/projekte/glutwerk-key.jpg', alt: 'GLUTWERK-Flasche mit neuem Kraftpapier-Etikett zwischen fliegenden Chilis auf dunkler Steinplatte' },
+      { video: 'media/glutwerk-kinospot.mp4', poster: 'media/projekte/glutwerk-spot-poster.jpg', alt: 'Produktspot GLUTWERK, 10 Sekunden, 16:9' },
+      { src: 'media/projekte/glutwerk-detail.jpg', alt: 'Nahaufnahme des Etiketts mit Schriftzug, Flamme und Chili', half: true },
+      { src: 'media/projekte/glutwerk-hoch.jpg', alt: 'Hochformat-Motiv für Reels und Stories', tall: true },
+    ],
+    steps: [
+      ['Ausgangslage', 'Eine kleine Soßenmanufaktur hat ein gutes Produkt und ein Handyfoto aus der Küche. Für Social Media und den Onlineshop fehlen Bilder, die so scharf aussehen, wie die Soße schmeckt.'],
+      ['Strategie', 'Die Flasche wird zur Hauptfigur: dunkle Bühne, Glut, fliegende Chilis. Ein Look, der im Feed sofort auffällt und sich durch alle Formate zieht.'],
+      ['Identität', 'Ein neues Etikett auf Kraftpapier mit handgeschriebenem Schriftzug und gezeichneter Chili. Die Marke soll nach Manufaktur aussehen, nicht nach Konzern.'],
+      ['Umsetzung', 'Aus dem Handyfoto entstehen ein Kampagnenbild in 4K, ein Produktspot in 16:9 und eine Hochformat-Fassung für Reels und Stories.'],
+      ['Ziel', 'Mehr Besuche im Shop über Social Media. Jedes Format bekommt einen eigenen markierten Link, damit wir sehen, was wirkt.'],
+    ],
+    deliverables: ['Etikett', 'Key Visual 4K', 'Produktspot 16:9', 'Reel 9:16'],
+  },
+  {
+    slug: 'mavero', brand: 'MAVERO', concept: true, year: '2026', color: '#4a7dff', ink: '#eef2ff',
+    industry: 'Maschinenbau', areas: ['Marke & Design', 'Websites'],
+    title: 'Rebranding und Website für MAVERO Antriebstechnik',
+    tagline: ['Präzision sieht man nicht.', 'Bis jetzt.'],
+    cover: '', images: [],
+    steps: [
+      ['Ausgangslage', 'Ein Mittelständler baut Antriebe, die in halb Europa laufen. Logo, Prospekte und Website stammen aus drei Jahrzehnten, und Bewerber wie Einkäufer sehen das.'],
+      ['Strategie', 'Ein Satz als Fundament: „Bewegung, auf die man sich verlässt.“ Daraus leiten wir Bildsprache, Ton und den Aufbau der Website ab.'],
+      ['Identität', 'Eine Wortmarke mit klarer Kante, Signalblau als Leitfarbe und technische Zeichnungen als grafisches Element statt Stockfotos.'],
+      ['Umsetzung', 'Geschäftsausstattung, Produktdatenblätter, Messewand und eine Website mit einer eigenen Seite je Produktlinie.'],
+      ['Ziel', 'Mehr qualifizierte Anfragen über die Website und ein Auftritt, der zur Qualität der Produkte passt.'],
+    ],
+    deliverables: ['Markenkern', 'Wortmarke', 'Geschäftsausstattung', 'Website'],
+  },
+  {
+    slug: 'holzbau-lindtal', brand: 'Holzbau Lindtal', concept: true, year: '2026', color: '#d9a066', ink: '#1d140b',
+    industry: 'Handwerk & Bau', areas: ['Social Media', 'Content & Video'],
+    title: 'Recruiting über Social Media für Holzbau Lindtal',
+    tagline: ['Gesucht: Leute, die anpacken.', 'Gefunden: im Feed.'],
+    cover: '', images: [],
+    steps: [
+      ['Ausgangslage', 'Volle Auftragsbücher, aber zu wenige Hände. Anzeigen in Jobportalen bringen kaum Bewerbungen von jungen Fachkräften.'],
+      ['Strategie', 'Dorthin gehen, wo Azubis und Gesellen ohnehin sind. Statt Anzeigentext zeigen wir echte Baustellen, echte Leute und das Gefühl, abends ein Haus stehen zu sehen.'],
+      ['Identität', 'Ein wiedererkennbarer Look für alle Videos: Holz, Morgenlicht, kurze Sätze in großen Untertiteln.'],
+      ['Umsetzung', 'Monatlicher Redaktionsplan, Kurzvideos von der Baustelle und eine Bewerbungsseite, die in einer Minute ausgefüllt ist.'],
+      ['Ziel', 'Mehr Bewerbungen über Social Media, gezählt über die Bewerbungsseite Monat für Monat.'],
+    ],
+    deliverables: ['Redaktionsplan', 'Kurzvideos', 'Bewerbungsseite'],
+  },
+  {
+    slug: 'soela', brand: 'SOELA Skin', concept: true, year: '2026', color: '#f0b8a8', ink: '#2a1612',
+    industry: 'Beauty & Kosmetik', areas: ['Content & Video', 'Kampagnen & Anzeigen'],
+    title: 'Produktlaunch für SOELA Skin',
+    tagline: ['Ein Serum. Drei Welten.', 'Ein Launch.'],
+    cover: '', images: [],
+    steps: [
+      ['Ausgangslage', 'Eine junge Naturkosmetik-Marke bringt ihr erstes Serum auf den Markt. Das Budget reicht für einen Launch, nicht für drei Fotoproduktionen.'],
+      ['Strategie', 'Ein Spot, der durch drei Welten reist und am Ende im Badezimmer landet. Jede Welt wird zusätzlich ein eigenes Reel.'],
+      ['Identität', 'Weiche Pastelltöne, harte Sonnenschatten und viel Raum um das Produkt.'],
+      ['Umsetzung', 'Launchspot, Reels, Produktbilder für den Shop und Anzeigen auf Instagram und TikTok.'],
+      ['Ziel', 'Vorbestellungen in der Launchwoche, gemessen im Shop und über markierte Anzeigenlinks.'],
+    ],
+    deliverables: ['Launchspot', 'Reels', 'Produktbilder', 'Anzeigen'],
+  },
+  {
+    slug: 'physio-auenblick', brand: 'Physio Auenblick', concept: true, year: '2026', color: '#3fc1a5', ink: '#06231d',
+    industry: 'Gesundheit', areas: ['Websites', 'Google & KI-Sichtbarkeit'],
+    title: 'Website und Sichtbarkeit für Physio Auenblick',
+    tagline: ['Rücken kaputt? Erst googeln.', 'Dann uns finden.'],
+    cover: '', images: [],
+    steps: [
+      ['Ausgangslage', 'Eine Physiotherapie-Praxis mit gutem Ruf und alter Website. Neue Patienten kommen fast nur über Empfehlungen, bei Google und in KI-Antworten taucht die Praxis kaum auf.'],
+      ['Strategie', 'Jede Behandlung bekommt eine eigene Seite, die die häufigsten Fragen der Patienten in klaren Sätzen beantwortet.'],
+      ['Identität', 'Ruhige Farben, viel Weißraum und echte Fotos aus der Praxis statt Symbolbildern.'],
+      ['Umsetzung', 'Neue Website mit Online-Terminbuchung, gepflegtes Google-Unternehmensprofil, strukturierte Daten und ein Ablauf für neue Bewertungen.'],
+      ['Ziel', 'Mehr neue Patienten über die Suche, gemessen in der Google Search Console und mit festen Testfragen an KI-Assistenten.'],
+    ],
+    deliverables: ['Website', 'Terminbuchung', 'Google-Profil', 'Strukturierte Daten'],
+  },
+  {
+    slug: 'alven', brand: 'ALVEN E-Bikes', concept: true, year: '2026', color: '#ff8a3d', ink: '#1f0c00',
+    industry: 'E-Commerce', areas: ['Kampagnen & Anzeigen', 'Content & Video', 'Websites'],
+    title: 'Kampagne zum Saisonstart für ALVEN E-Bikes',
+    tagline: ['Der Winter ist vorbei.', 'Die Ausreden auch.'],
+    cover: '', images: [],
+    steps: [
+      ['Ausgangslage', 'Ein Onlinehändler für E-Bikes will zum Frühjahr mehr Probefahrten verkaufen. Die bisherigen Anzeigen zeigen Räder vor weißem Hintergrund und gehen im Feed unter.'],
+      ['Strategie', 'Eine Leitidee für alle Formate: Ausreden, die mit dem Rad verschwinden. Jede Anzeige beginnt mit einer Ausrede und endet mit einer Fahrt.'],
+      ['Identität', 'Kräftiges Orange, Bewegungsunschärfe und Untertitel, die auch ohne Ton funktionieren.'],
+      ['Umsetzung', 'Leitvideo, vier Varianten zum Testen, eine Landingpage mit einem Ziel und Anzeigen auf Meta, Google und TikTok.'],
+      ['Ziel', 'Gebuchte Probefahrten, gemessen je Anzeige und Variante. Die beste Variante bekommt das Budget.'],
+    ],
+    deliverables: ['Leitvideo', 'Testvarianten', 'Landingpage', 'Anzeigen'],
+  },
 ];
