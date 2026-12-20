@@ -298,7 +298,12 @@ export const CASES = [
     industry: 'Maschinenbau', areas: ['Marke & Design', 'Websites'],
     title: 'Rebranding und Website für MAVERO Antriebstechnik',
     tagline: ['Präzision sieht man nicht.', 'Bis jetzt.'],
-    cover: '', images: [],
+    cover: 'media/projekte/mavero-key.jpg',
+    images: [
+      { src: 'media/projekte/mavero-key.jpg', alt: 'Getriebemotor mit MAVERO-Wortmarke auf Stahlpodest in dunkler Werkhalle' },
+      { src: 'media/projekte/mavero-stationery.jpg', alt: 'Geschäftsausstattung: Briefbogen, Visitenkarten und Mappe in Graphit und Signalblau', half: true },
+      { src: 'media/projekte/mavero-web.jpg', alt: 'Neue Website auf dem Laptop: „Bewegung, auf die man sich verlässt.“', half: true },
+    ],
     steps: [
       ['Ausgangslage', 'Ein Mittelständler baut Antriebe, die in halb Europa laufen. Logo, Prospekte und Website stammen aus drei Jahrzehnten, und Bewerber wie Einkäufer sehen das.'],
       ['Strategie', 'Ein Satz als Fundament: „Bewegung, auf die man sich verlässt.“ Daraus leiten wir Bildsprache, Ton und den Aufbau der Website ab.'],
@@ -313,7 +318,12 @@ export const CASES = [
     industry: 'Handwerk & Bau', areas: ['Social Media', 'Content & Video'],
     title: 'Recruiting über Social Media für Holzbau Lindtal',
     tagline: ['Gesucht: Leute, die anpacken.', 'Gefunden: im Feed.'],
-    cover: '', images: [],
+    cover: 'media/projekte/lindtal-key.jpg',
+    images: [
+      { src: 'media/projekte/lindtal-key.jpg', alt: 'Zimmerer auf dem Dachstuhl im Morgenlicht' },
+      { src: 'media/projekte/lindtal-phone.jpg', alt: 'Kurzvideo von der Baustelle mit Untertitel „Abends steht ein Haus.“', half: true },
+      { src: 'media/projekte/lindtal-banner.jpg', alt: 'Bauzaunbanner: „Gesucht: Leute, die anpacken.“', half: true },
+    ],
     steps: [
       ['Ausgangslage', 'Volle Auftragsbücher, aber zu wenige Hände. Anzeigen in Jobportalen bringen kaum Bewerbungen von jungen Fachkräften.'],
       ['Strategie', 'Dorthin gehen, wo Azubis und Gesellen ohnehin sind. Statt Anzeigentext zeigen wir echte Baustellen, echte Leute und das Gefühl, abends ein Haus stehen zu sehen.'],
@@ -328,7 +338,12 @@ export const CASES = [
     industry: 'Beauty & Kosmetik', areas: ['Content & Video', 'Kampagnen & Anzeigen'],
     title: 'Produktlaunch für SOELA Skin',
     tagline: ['Ein Serum. Drei Welten.', 'Ein Launch.'],
-    cover: '', images: [],
+    cover: 'media/projekte/soela-key.jpg',
+    images: [
+      { src: 'media/projekte/soela-key.jpg', alt: 'SOELA-Serum auf Pastellsockel mit harten Sonnenschatten' },
+      { src: 'media/projekte/soela-desert.jpg', alt: 'Serum vor Wüstensand und blauem Himmel', half: true },
+      { src: 'media/projekte/soela-shop.jpg', alt: 'Shop-Produktseite mit Knopf „Vorbestellen“', half: true },
+    ],
     steps: [
       ['Ausgangslage', 'Eine junge Naturkosmetik-Marke bringt ihr erstes Serum auf den Markt. Das Budget reicht für einen Launch, nicht für drei Fotoproduktionen.'],
       ['Strategie', 'Ein Spot, der durch drei Welten reist und am Ende im Badezimmer landet. Jede Welt wird zusätzlich ein eigenes Reel.'],
@@ -343,7 +358,12 @@ export const CASES = [
     industry: 'Gesundheit', areas: ['Websites', 'Google & KI-Sichtbarkeit'],
     title: 'Website und Sichtbarkeit für Physio Auenblick',
     tagline: ['Rücken kaputt? Erst googeln.', 'Dann uns finden.'],
-    cover: '', images: [],
+    cover: 'media/projekte/physio-key.jpg',
+    images: [
+      { src: 'media/projekte/physio-key.jpg', alt: 'Heller Behandlungsraum mit Petrol-Akzent' },
+      { src: 'media/projekte/physio-booking.jpg', alt: 'Online-Terminbuchung auf dem Smartphone', half: true },
+      { src: 'media/projekte/physio-web.jpg', alt: 'Neue Website auf dem Tablet: „Wieder schmerzfrei bewegen.“', half: true },
+    ],
     steps: [
       ['Ausgangslage', 'Eine Physiotherapie-Praxis mit gutem Ruf und alter Website. Neue Patienten kommen fast nur über Empfehlungen, bei Google und in KI-Antworten taucht die Praxis kaum auf.'],
       ['Strategie', 'Jede Behandlung bekommt eine eigene Seite, die die häufigsten Fragen der Patienten in klaren Sätzen beantwortet.'],
@@ -358,7 +378,12 @@ export const CASES = [
     industry: 'E-Commerce', areas: ['Kampagnen & Anzeigen', 'Content & Video', 'Websites'],
     title: 'Kampagne zum Saisonstart für ALVEN E-Bikes',
     tagline: ['Der Winter ist vorbei.', 'Die Ausreden auch.'],
-    cover: '', images: [],
+    cover: 'media/projekte/alven-key.jpg',
+    images: [
+      { src: 'media/projekte/alven-key.jpg', alt: 'E-Bike mit orangem Rahmen in Fahrt durch eine Frühlingsstraße' },
+      { src: 'media/projekte/alven-poster.jpg', alt: 'Plakat an der Haltestelle: „Der Winter ist vorbei. Die Ausreden auch.“', half: true },
+      { src: 'media/projekte/alven-landing.jpg', alt: 'Landingpage mit Knopf „Probefahrt buchen“', half: true },
+    ],
     steps: [
       ['Ausgangslage', 'Ein Onlinehändler für E-Bikes will zum Frühjahr mehr Probefahrten verkaufen. Die bisherigen Anzeigen zeigen Räder vor weißem Hintergrund und gehen im Feed unter.'],
       ['Strategie', 'Eine Leitidee für alle Formate: Ausreden, die mit dem Rad verschwinden. Jede Anzeige beginnt mit einer Ausrede und endet mit einer Fahrt.'],
