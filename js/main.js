@@ -112,19 +112,16 @@ void main(){
   vec2 p=(uv-c);p.x*=asp;
   float t=uTime;
   vec3 col=vec3(.02,.015,.02);
-  // klare Farbflächen statt Nebel
+  // ruhige Lichtflächen, die langsam wandern; eine folgt sanft der Maus
   vec2 q=uv;q.x*=asp;
-  float g1=exp(-pow(length(q-vec2(asp*.85,.95)),2.)*2.2);
-  float g2=exp(-pow(length(q-vec2(asp*.1,.05)),2.)*2.8);
+  vec2 b1=vec2(asp*(.80+.07*sin(t*.07)),.85+.06*cos(t*.05));
+  vec2 b2=vec2(asp*(.10+.06*cos(t*.06)),.10+.07*sin(t*.08));
+  vec2 b3=mix(vec2(asp*.5,.45),vec2(uMouse.x*asp,uMouse.y),.35);
+  float g1=exp(-dot(q-b1,q-b1)*2.4);
+  float g2=exp(-dot(q-b2,q-b2)*3.);
+  float g3=exp(-dot(q-b3,q-b3)*5.);
   vec3 deep=uMood*.55+vec3(.25,0.,.35)*.45;
-  col+=uMood*g1*.42+deep*g2*.30;
-  // Streifen in zwei Tiefen
-  float s=streaks(p,140.,t,0.)+streaks(p*1.6,90.,t*.7,7.)*.6;
-  col+=mix(vec3(1.),uMood,.55)*s*.55;
-  // Herzschlag-Ring aus dem Fluchtpunkt
-  float ring=abs(length(p)-uBeat*1.5);
-  col+=uMood*smoothstep(.012,0.,ring)*(1.-uBeat)*.55;
-  col+=uMood*exp(-dot(p,p)*14.)*.10*(1.-uBeat*.6);
+  col+=uMood*g1*.30+deep*g2*.24+uMood*g3*.05*(1.+(1.-uBeat)*.6);
   float vig=smoothstep(1.3,.25,length(uv-.5));
   col*=mix(.6,1.,vig);
   gl_FragColor=vec4(col,1.);
@@ -159,7 +156,7 @@ void main(){
         // Scrollen beschleunigt den Flug
         speed += (Math.min(Math.abs(scrollY - lastY) / Math.max(dt, 1), 6) - speed) * 0.08;
         lastY = scrollY;
-        flight += (dt / 1000) * (1 + speed * 1.5);
+        flight += dt / 1000;
         gl.uniform1f(uTime, flight);
         gl.uniform2f(uMouse, pointer.x, pointer.y);
         gl.uniform3fv(uMood, mood.current);
@@ -305,7 +302,7 @@ void main(){
     const drawFloor = (dt) => {
       const horizon = h * 0.6 + par.y * 18;
       const vx = w * 0.5 + par.x * w * 0.12;
-      gridZ = (gridZ + dt * 0.00035) % 1;
+      gridZ = (gridZ + dt * 0.00012) % 1;
       const beatGlow = rings.length ? Math.max(0, 1 - rings[0].r / (w * 0.6)) : 0;
       const grad = ctx.createLinearGradient(0, horizon, 0, h);
       grad.addColorStop(0, 'rgba(255,77,46,0)');
@@ -413,10 +410,10 @@ void main(){
       w = hero.clientWidth; h = hero.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.max(28, Math.min(120, Math.round((w * h) / 13000)));
+      const n = Math.max(16, Math.min(50, Math.round((w * h) / 30000)));
       nodes = Array.from({ length: n }, () => ({
         x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        vx: (Math.random() - 0.5) * 0.15, vy: (Math.random() - 0.5) * 0.15,
         r: 1 + Math.random() * 1.8, glow: 0,
       }));
       draw(0);
@@ -511,7 +508,7 @@ void main(){
   if (player) {
     const stage = $('.player__stage', player);
     document.addEventListener('click', (e) => {
-      const reel = e.target.closest('.reel');
+      const reel = e.target.closest('.reel, .reel-btn');
       if (!reel) return;
       const { src, title } = reel.dataset;
       if (src) {

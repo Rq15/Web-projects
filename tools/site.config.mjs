@@ -3,7 +3,7 @@
 export const SITE = {
   name: 'VITAKT',
   claim: 'Marketing & Content, das gefunden wird',
-  description: 'VITAKT dreht Werbung im Kinoformat, die man zu Ende schaut, und sorgt dafür, dass sie gefunden wird: auf Social Media, bei Google und in KI-Antworten.',
+  description: 'VITAKT ist eine KI-Werbeagentur: Wir erstellen Werbevideos und Produktbilder, die modern wirken und auffallen, und schalten die Anzeigen gleich mit.',
   // PLATZHALTER: echte Domain eintragen (ohne Schrägstrich am Ende)
   domain: 'https://www.deine-domain.de',
   // PLATZHALTER: echte Adresse eintragen
@@ -19,12 +19,12 @@ export const SITE = {
 };
 
 // Der Agentur-Trailer oben im Showreel (Querformat 16:9)
-export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Trailer · 16:9 · 52 Sekunden', src: 'media/vitakt-trailer.mp4', poster: 'media/vitakt-trailer-poster.jpg' };
+export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Unser Werbefilm · 16:9 · 52 Sekunden', src: 'media/vitakt-trailer.mp4', preview: 'media/vitakt-trailer-preview.mp4', poster: 'media/vitakt-trailer-poster.jpg' };
 
 // Videos: Datei nach media/ legen und hier bei src eintragen, z. B. 'media/reel-01.mp4'
 export const REELS = [
-  { title: 'GLUTWERK: Chili-Soße im Kinolook', tag: 'Produktspot · Demo-Marke', src: 'media/glutwerk-kinospot.mp4', preview: 'media/glutwerk-reel.mp4', poster: 'media/glutwerk-kampagne-hoch.jpg' },
   { title: 'Hinter den Kulissen', tag: 'TikTok · 9:16', src: '', poster: '' },
+  { title: 'GLUTWERK: Chili-Soße im Kinolook', tag: 'Produktspot · Demo-Marke', src: 'media/glutwerk-kinospot.mp4', preview: 'media/glutwerk-reel.mp4', poster: 'media/glutwerk-kampagne-hoch.jpg' },
   { title: 'Kundenfrage, kurze Antwort', tag: 'Short · 9:16', src: '', poster: '' },
   { title: 'Vorher und nachher', tag: 'Reel · 9:16', src: '', poster: '' },
   { title: 'Kampagnenfilm', tag: 'Anzeige · 9:16', src: '', poster: '' },
@@ -50,7 +50,7 @@ export const SERVICES = [
     ],
   },
   {
-    slug: 'content-video', glow: '#ff4d2e', short: 'Kinospots, Reels, Fotos', num: '02', name: 'Content & Video',
+    slug: 'content-video', glow: '#ff4d2e', short: 'Werbevideos, Produktbilder, Reels', num: '02', name: 'KI-Werbevideos & Bilder',
     teaser: 'Werbefilme im Kino-Look, die Welt und Stil wechseln, bis dein Produkt auftaucht. Mit KI oder echter Kamera produziert.',
     h1: 'Videos, die in den ersten <em>Sekunden</em> überzeugen',
     lead: 'Wir entwickeln Idee, Skript und Schnitt für Reels, TikToks und Shorts. Gedreht wird mit Kamera oder mit KI, je nachdem, was dein Produkt am besten zeigt.',
@@ -273,27 +273,6 @@ export const CHECK = [
 // img: Bilder in media/projekte/. Leere Einträge zeigen eine Grafik in der Markenfarbe.
 export const CASES = [
   {
-    slug: 'glutwerk', brand: 'GLUTWERK', concept: true, year: '2026', color: '#e0442b', ink: '#fff3e6',
-    industry: 'Food & Beverage', areas: ['Marke & Design', 'Content & Video'],
-    title: 'Vom Handyfoto zum Kinospot für GLUTWERK',
-    tagline: ['Ein Handyfoto.', 'Eine Flasche.', 'Ein Kinospot.'],
-    cover: 'media/projekte/glutwerk-key.jpg',
-    images: [
-      { src: 'media/projekte/glutwerk-key.jpg', alt: 'GLUTWERK-Flasche mit neuem Kraftpapier-Etikett zwischen fliegenden Chilis auf dunkler Steinplatte' },
-      { video: 'media/glutwerk-kinospot.mp4', poster: 'media/projekte/glutwerk-spot-poster.jpg', alt: 'Produktspot GLUTWERK, 10 Sekunden, 16:9' },
-      { src: 'media/projekte/glutwerk-detail.jpg', alt: 'Nahaufnahme des Etiketts mit Schriftzug, Flamme und Chili', half: true },
-      { src: 'media/projekte/glutwerk-hoch.jpg', alt: 'Hochformat-Motiv für Reels und Stories', tall: true },
-    ],
-    steps: [
-      ['Ausgangslage', 'Eine kleine Soßenmanufaktur hat ein gutes Produkt und ein Handyfoto aus der Küche. Für Social Media und den Onlineshop fehlen Bilder, die so scharf aussehen, wie die Soße schmeckt.'],
-      ['Strategie', 'Die Flasche wird zur Hauptfigur: dunkle Bühne, Glut, fliegende Chilis. Ein Look, der im Feed sofort auffällt und sich durch alle Formate zieht.'],
-      ['Identität', 'Ein neues Etikett auf Kraftpapier mit handgeschriebenem Schriftzug und gezeichneter Chili. Die Marke soll nach Manufaktur aussehen, nicht nach Konzern.'],
-      ['Umsetzung', 'Aus dem Handyfoto entstehen ein Kampagnenbild in 4K, ein Produktspot in 16:9 und eine Hochformat-Fassung für Reels und Stories.'],
-      ['Ziel', 'Mehr Besuche im Shop über Social Media. Jedes Format bekommt einen eigenen markierten Link, damit wir sehen, was wirkt.'],
-    ],
-    deliverables: ['Etikett', 'Key Visual 4K', 'Produktspot 16:9', 'Reel 9:16'],
-  },
-  {
     slug: 'mavero', brand: 'MAVERO', concept: true, year: '2026', color: '#4a7dff', ink: '#eef2ff',
     industry: 'Maschinenbau', areas: ['Marke & Design', 'Websites'],
     title: 'Rebranding und Website für MAVERO Antriebstechnik',
@@ -315,7 +294,7 @@ export const CASES = [
   },
   {
     slug: 'holzbau-lindtal', brand: 'Holzbau Lindtal', concept: true, year: '2026', color: '#d9a066', ink: '#1d140b',
-    industry: 'Handwerk & Bau', areas: ['Social Media', 'Content & Video'],
+    industry: 'Handwerk & Bau', areas: ['Social Media', 'KI-Werbevideos & Bilder'],
     title: 'Recruiting über Social Media für Holzbau Lindtal',
     tagline: ['Gesucht: Leute, die anpacken.', 'Gefunden: im Feed.'],
     cover: 'media/projekte/lindtal-key.jpg',
@@ -335,7 +314,7 @@ export const CASES = [
   },
   {
     slug: 'soela', brand: 'SOELA Skin', concept: true, year: '2026', color: '#f0b8a8', ink: '#2a1612',
-    industry: 'Beauty & Kosmetik', areas: ['Content & Video', 'Kampagnen & Anzeigen'],
+    industry: 'Beauty & Kosmetik', areas: ['KI-Werbevideos & Bilder', 'Kampagnen & Anzeigen'],
     title: 'Produktlaunch für SOELA Skin',
     tagline: ['Ein Serum. Drei Welten.', 'Ein Launch.'],
     cover: 'media/projekte/soela-key.jpg',
@@ -375,7 +354,7 @@ export const CASES = [
   },
   {
     slug: 'alven', brand: 'ALVEN E-Bikes', concept: true, year: '2026', color: '#ff8a3d', ink: '#1f0c00',
-    industry: 'E-Commerce', areas: ['Kampagnen & Anzeigen', 'Content & Video', 'Websites'],
+    industry: 'E-Commerce', areas: ['Kampagnen & Anzeigen', 'KI-Werbevideos & Bilder', 'Websites'],
     title: 'Kampagne zum Saisonstart für ALVEN E-Bikes',
     tagline: ['Der Winter ist vorbei.', 'Die Ausreden auch.'],
     cover: 'media/projekte/alven-key.jpg',
@@ -392,5 +371,26 @@ export const CASES = [
       ['Ziel', 'Gebuchte Probefahrten, gemessen je Anzeige und Variante. Die beste Variante bekommt das Budget.'],
     ],
     deliverables: ['Leitvideo', 'Testvarianten', 'Landingpage', 'Anzeigen'],
+  },
+  {
+    slug: 'glutwerk', brand: 'GLUTWERK', concept: true, year: '2026', color: '#e0442b', ink: '#fff3e6',
+    industry: 'Food & Beverage', areas: ['Marke & Design', 'KI-Werbevideos & Bilder'],
+    title: 'Vom Handyfoto zum Kinospot für GLUTWERK',
+    tagline: ['Ein Handyfoto.', 'Eine Flasche.', 'Ein Kinospot.'],
+    cover: 'media/projekte/glutwerk-key.jpg',
+    images: [
+      { src: 'media/projekte/glutwerk-key.jpg', alt: 'GLUTWERK-Flasche mit neuem Kraftpapier-Etikett zwischen fliegenden Chilis auf dunkler Steinplatte' },
+      { video: 'media/glutwerk-kinospot.mp4', poster: 'media/projekte/glutwerk-spot-poster.jpg', alt: 'Produktspot GLUTWERK, 10 Sekunden, 16:9' },
+      { src: 'media/projekte/glutwerk-detail.jpg', alt: 'Nahaufnahme des Etiketts mit Schriftzug, Flamme und Chili', half: true },
+      { src: 'media/projekte/glutwerk-hoch.jpg', alt: 'Hochformat-Motiv für Reels und Stories', tall: true },
+    ],
+    steps: [
+      ['Ausgangslage', 'Eine kleine Soßenmanufaktur hat ein gutes Produkt und ein Handyfoto aus der Küche. Für Social Media und den Onlineshop fehlen Bilder, die so scharf aussehen, wie die Soße schmeckt.'],
+      ['Strategie', 'Die Flasche wird zur Hauptfigur: dunkle Bühne, Glut, fliegende Chilis. Ein Look, der im Feed sofort auffällt und sich durch alle Formate zieht.'],
+      ['Identität', 'Ein neues Etikett auf Kraftpapier mit handgeschriebenem Schriftzug und gezeichneter Chili. Die Marke soll nach Manufaktur aussehen, nicht nach Konzern.'],
+      ['Umsetzung', 'Aus dem Handyfoto entstehen ein Kampagnenbild in 4K, ein Produktspot in 16:9 und eine Hochformat-Fassung für Reels und Stories.'],
+      ['Ziel', 'Mehr Besuche im Shop über Social Media. Jedes Format bekommt einen eigenen markierten Link, damit wir sehen, was wirkt.'],
+    ],
+    deliverables: ['Etikett', 'Key Visual 4K', 'Produktspot 16:9', 'Reel 9:16'],
   },
 ];

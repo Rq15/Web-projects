@@ -121,7 +121,7 @@ const crumbLd = (trail) => ({
   itemListElement: trail.map(([name, file], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url(file) })),
 });
 
-const ORDER = ['marke-design', 'websites', 'content-video', 'social-media', 'sichtbarkeit-google-ki', 'kampagnen'];
+const ORDER = ['content-video', 'kampagnen', 'marke-design', 'websites', 'social-media', 'sichtbarkeit-google-ki'];
 function SERVICES_ORDERED() { return ORDER.map((slug) => SERVICES.find((s) => s.slug === slug)).filter(Boolean); }
 const areaSlug = (name) => (SERVICES.find((s) => s.name === name) || {}).slug || '';
 const slugify = (t) => t.toLowerCase().replace(/&/g, 'und').replace(/[^a-z0-9äöüß]+/g, '-').replace(/^-|-$/g, '');
@@ -203,21 +203,42 @@ const home = `
     <section class="hero" data-mood="#ff4d2e">
       <canvas class="hero__canvas" aria-hidden="true"></canvas>
       <div class="hero__inner">
-        <p class="hero__eyebrow"><span class="live-dot"></span>Werbung, die man zu Ende schaut</p>
+        <p class="hero__eyebrow"><span class="live-dot"></span>KI-Werbeagentur · Werbevideos · Produktbilder · Anzeigen</p>
         <h1 class="hero__title" aria-label="Marken mit Puls.">
           <span class="line"><span>Marken</span></span>
           <span class="line"><span>mit <em>Puls.</em></span></span>
         </h1>
         <div class="hero__bottom">
-          <p class="hero__lead">Wir drehen Werbung im Kinoformat: Kurzfilme, die unterhalten, bevor sie verkaufen. Und wir sorgen dafür, dass sie gefunden werden&nbsp;– auf jedem Feed, bei Google und in KI-Antworten.</p>
+          <p class="hero__lead">Wir erstellen mit KI Werbevideos und Produktbilder, die modern wirken und sofort auffallen. Und wir schalten die Anzeigen gleich mit, dort, wo deine Kunden hinschauen.</p>
           <div class="hero__cta">
             <a class="btn" href="#kontakt" data-magnetic data-cursor="Los">Projekt starten <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost" href="#showreel" data-magnetic>Trailer ansehen</a>
+            <a class="btn btn--ghost" href="#trailer" data-magnetic>Trailer ansehen</a>
           </div>
         </div>
       </div>
       <svg class="hero__ecg" viewBox="0 0 1600 120" preserveAspectRatio="none" fill="none" aria-hidden="true"><path pathLength="1" d="M0 80h420l18-12 16 12h60l14-60 22 96 18-66 12 30h150l18-12 16 12h70l14-64 22 100 18-70 12 34h170l40-20 60 6 70-34 60 8 99-52"/></svg>
-      <a class="hero__scroll" href="#manifest">Scroll <span aria-hidden="true">↓</span></a>
+      <a class="hero__scroll" href="#trailer">Scroll <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="trailer" id="trailer" data-mood="#ff2e6a">
+${sectionHead('Unser Werbefilm', 'Fühlt sich an wie <em>Kino</em>. Ist Werbung.', 'Fünf Werbungen, fünf Welten, ein Zuschauer, der nicht wegschaltet. So sieht KI-Werbung von VITAKT aus: für die Bäckerei, den Friseur, das Sportgeschäft, den Handwerker und den Juwelier.')}
+      <button class="reel reel--wide reel--trailer" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}" data-cursor="Play" data-reveal>
+        <video src="${esc(TRAILER.preview || TRAILER.src)}" poster="${esc(TRAILER.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+        <span class="reel__play" aria-hidden="true">▶</span>
+        <span class="reel__meta"><small>${esc(TRAILER.tag)}</small><strong>Mit Ton ansehen</strong></span>
+      </button>
+    </section>
+
+    <section class="services" id="leistungen" data-mood="#ff4d2e">
+${sectionHead('Was wir machen', 'Unsere <em>Leistungen</em>.', 'Im Mittelpunkt stehen Werbevideos und Produktbilder, die mit KI entstehen. Dazu schalten wir die Anzeigen und bauen auf Wunsch Marke und Website drumherum.')}
+      <ul class="folders">
+        ${SERVICES_ORDERED().map((s) => `<li data-reveal><a class="folder" href="${s.slug}.html" style="--g:${s.glow}" data-cursor="Mehr">
+          <span class="folder__tab">${esc(s.name.split(' ')[0].toUpperCase())}</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>${esc(s.name)}</h3><p>${esc(s.short)}</p>
+        </a></li>`).join('\n        ')}
+      </ul>
     </section>
 
     <section class="manifest" id="manifest">
@@ -226,7 +247,7 @@ const home = `
         <p class="manifest__text" data-split>Werbung, auf die man Bock hat.</p>
       </div>
       <div class="manifest__side">
-        <p data-reveal>Von der Marke bis zum fertigen Spot: Wir schärfen, wofür du stehst, gestalten deinen Auftritt und bringen ihn dorthin, wo deine Kunden hinschauen.</p>
+        <p data-reveal>Wir machen Werbung mit KI: Videos und Produktbilder, die aussehen wie aus dem Kino, und Anzeigen, die sie dorthin bringen, wo deine Kunden hinschauen.</p>
         <a class="btn btn--ghost" href="#kontakt" data-magnetic data-reveal>Let's talk <span aria-hidden="true">↗</span></a>
       </div>
       <ol class="manifest__points">
@@ -238,36 +259,18 @@ const home = `
 
     <section class="projects" id="projekte" data-mood="#ff4d2e">
 ${sectionHead('Ausgewählte Projekte', 'Marken im <em>Mittelpunkt</em>.', 'Sechs Projekte aus sechs Branchen: vom Etikett über die Website bis zum Kinospot. Jedes zeigt, wie wir denken, gestalten und messen.')}
-      <div class="projects__feature">${caseCard(CASES[0], 'pcard--wide')}</div>
-      <div class="projects__grid">
-        ${CASES.slice(1, 3).map((c) => caseCard(c)).join('\n        ')}
+      <div class="more__grid">
+        ${CASES.slice(0, 3).map((c) => caseCard(c)).join('\n        ')}
       </div>
       <a class="btn btn--ghost projects__all" href="projekte.html" data-magnetic>Alle Projekte <span aria-hidden="true">↗</span></a>
-    </section>
-
-    <section class="services" id="leistungen" data-mood="#ff4d2e">
-${sectionHead('Alles aus einer Hand', 'Unsere <em>Leistungen</em>.', 'Marke, Website, Content und Sichtbarkeit greifen ineinander. Du buchst einzeln oder alles zusammen und hast immer denselben Ansprechpartner.')}
-      <ul class="folders">
-        ${SERVICES_ORDERED().map((s) => `<li data-reveal><a class="folder" href="${s.slug}.html" style="--g:${s.glow}" data-cursor="Mehr">
-          <span class="folder__tab">${esc(s.name.split(' ')[0].toUpperCase())}</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>${esc(s.name)}</h3><p>${esc(s.short)}</p>
-        </a></li>`).join('\n        ')}
-      </ul>
     </section>
 
     <section class="showreel" id="showreel" data-mood="#ff2e6a">
       <div class="section-head">
         <p class="label" data-reveal>Showreel</p>
-        <h2 data-reveal>Fühlt sich an wie <em>Kino</em>. Ist Werbung.</h2>
-        <p data-reveal>Jeder Film wechselt Welt und Stil, bis das Produkt auftaucht. Der Trailer zeigt, was für Schuhe, Katzenfutter oder IT-Dienste möglich ist.</p>
+        <h2 data-reveal>Kurz, laut, <em>gesehen</em>.</h2>
+        <p data-reveal>Reels, Shorts und Anzeigen im Hochformat. Jedes Video wechselt Welt und Stil, bis das Produkt auftaucht.</p>
       </div>
-      <button class="reel reel--wide reel--trailer" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}" data-cursor="Play" data-reveal>
-        ${TRAILER.poster ? `<img src="${esc(TRAILER.poster)}" alt="" loading="lazy">` : `<span class="reel__art">${PULSE}</span>`}
-        <span class="reel__play" aria-hidden="true">▶</span>
-        <span class="reel__meta"><small>${esc(TRAILER.tag)}</small><strong>${esc(TRAILER.title)}</strong></span>
-      </button>
       <div class="reels" tabindex="0" role="group" aria-label="Videos">${reelCards()}
       </div>
       <a class="link-arrow" href="content-video.html" data-reveal>So entstehen unsere Videos <span aria-hidden="true">↗</span></a>
@@ -430,17 +433,17 @@ add({
   body: `
     <section class="intro" data-mood="#ff4d2e">
       <nav class="crumbs" aria-label="Brotkrumen"><a href="index.html">Start</a><span aria-hidden="true">/</span><span aria-current="page">Projekte</span></nav>
-      <h1 class="intro__text">Strategie und Gestaltung gehören zusammen. Wir entwickeln Marken von der ersten Idee bis zum fertigen Spot. In unseren Projekten siehst du, wie aus einer Aufgabe ein Auftritt wird.</h1>
+      <h1 class="intro__text">Wir machen Werbung mit KI: Werbevideos, Produktbilder und Kampagnen, die modern wirken und auffallen. In unseren Projekten siehst du, wie aus einem Produkt Werbung wird, die man anschaut.</h1>
       <a class="btn" href="index.html#kontakt" data-magnetic>Projekt anfragen <span aria-hidden="true">↗</span></a>
     </section>
     <section class="feature-case" data-mood="#ff2e6a">
       <div class="feature-case__copy">
-        <p class="label">${esc(CASES[0].industry)}</p>
-        <h2>${esc(CASES[0].title)}</h2>
-        ${chips(CASES[0].areas)}
-        <a class="btn btn--ghost" href="projekt-${CASES[0].slug}.html" data-magnetic>Zum Projekt <span aria-hidden="true">↗</span></a>
+        <p class="label">Unser Werbefilm</p>
+        <h2>So sieht KI-Werbung von VITAKT aus</h2>
+        ${chips(['KI-Werbevideo', '16:9', '52 Sekunden'])}
+        <button class="btn btn--ghost reel-btn" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}">Trailer ansehen <span aria-hidden="true">↗</span></button>
       </div>
-      <a class="feature-case__media" href="projekt-${CASES[0].slug}.html" data-cursor="Ansehen" tabindex="-1"><img src="${esc(CASES[0].cover)}" alt="" loading="lazy"><span>Featured</span></a>
+      <button class="reel feature-case__media" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}" data-cursor="Play"><video src="${esc(TRAILER.preview || TRAILER.src)}" poster="${esc(TRAILER.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="reel__play" aria-hidden="true">▶</span></button>
     </section>
     <section class="paper" aria-label="Alle Projekte">
       <div class="filters" role="group" aria-label="Projekte filtern">
