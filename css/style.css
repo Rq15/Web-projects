@@ -963,3 +963,17 @@ section { padding-block: clamp(4.5rem, 9vw, 8rem); }
 .reel--trailer .reel__meta strong { font-size: clamp(1rem, 1.6vw, 1.3rem); }
 .loader__worlds { place-items: end center; padding-bottom: 20svh; }
 .loader__worlds span:not(:last-child) { -webkit-text-stroke: 1.5px rgba(10, 10, 10, .55); }
+
+/* Werbeclips in Projekten (9:16) */
+.pcard__clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s var(--ease); }
+.pcard__clip.is-playing { opacity: 1; }
+.cmedia--clip { grid-column: span 1; grid-row: span 2; }
+.cmedia--clip .cmedia__video { position: relative; height: 100%; aspect-ratio: 9 / 16; }
+.cmedia--clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cmedia--clip ~ .cmedia--half { min-height: 0; }
+.cmedia--clip ~ .cmedia--half > img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.cmedia__tag { position: absolute; left: 1rem; bottom: 1rem; font-size: .7rem; padding: .45em .8em; border-radius: 999px; background: rgba(10, 10, 10, .5); backdrop-filter: blur(8px); color: #e8e6df; }
+@media (max-width: 560px) {
+  .cmedia--clip { grid-row: auto; grid-column: span 2; justify-self: center; width: min(100%, 22rem); }
+  .cmedia--clip ~ .cmedia--half > img { position: static; aspect-ratio: 4 / 5; }
+}

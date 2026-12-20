@@ -129,7 +129,7 @@ const slugify = (t) => t.toLowerCase().replace(/&/g, 'und').replace(/[^a-z0-9ä�
 const caseArt = (c) => `<span class="case-art" style="--c:${c.color};--ci:${c.ink}" aria-hidden="true"><span class="case-art__mark">${esc(c.brand)}</span><span class="case-art__note">Visual folgt</span></span>`;
 const chips = (list) => `<span class="chips">${list.map((a) => `<span>${esc(a)}</span>`).join('')}</span>`;
 const caseCard = (c, cls = '') => `<a class="pcard ${cls}" href="projekt-${c.slug}.html" data-industry="${esc(slugify(c.industry))}" data-areas="${esc(c.areas.map(slugify).join(' '))}" data-cursor="Ansehen" data-reveal>
-          <span class="pcard__media">${c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy">` : caseArt(c)}</span>
+          <span class="pcard__media">${c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy">` : caseArt(c)}${c.clip ? `<video class="pcard__clip" src="${esc(c.clip)}" poster="${esc(c.clipPoster)}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}</span>
           <span class="pcard__industry">${esc(c.industry)}</span>
           <span class="pcard__go" aria-hidden="true">↗</span>
           <span class="pcard__body"><strong>${esc(c.brand)}</strong><span class="pcard__title">${esc(c.title)}</span>${chips(c.areas)}</span>
@@ -462,7 +462,9 @@ ${nextStep()}`,
 
 const caseMedia = (c) => {
   if (c.images.length) {
-    return c.images.map((m) => m.video
+    return c.images.map((m) => m.vertical
+      ? `<figure class="cmedia cmedia--clip" data-reveal><button class="reel cmedia__video" type="button" data-src="${esc(m.video)}" data-title="${esc(c.brand)}" data-cursor="Play"><video src="${esc(m.video)}" poster="${esc(m.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="reel__play" aria-hidden="true">▶</span><span class="cmedia__tag">Werbeclip · 9:16</span></button></figure>`
+      : m.video
       ? `<figure class="cmedia" data-reveal><button class="reel reel--wide cmedia__video" type="button" data-src="${esc(m.video)}" data-title="${esc(c.brand)}" data-cursor="Play"><video src="${esc(m.video)}" poster="${esc(m.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="reel__play" aria-hidden="true">▶</span></button><figcaption>${esc(m.alt)}</figcaption></figure>`
       : `<figure class="cmedia${m.tall ? ' cmedia--tall' : ''}${m.half ? ' cmedia--half' : ''}" data-reveal><img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join('\n          ');
   }

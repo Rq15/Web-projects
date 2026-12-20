@@ -660,4 +660,19 @@ void main(){
     });
   }
 
+
+  // Werbeclips in Projektkarten: laufen nur, solange sie sichtbar sind
+  const clips = document.querySelectorAll('.pcard__clip');
+  if (clips.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const clipIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          if (v.preload === 'none') v.preload = 'auto';
+          v.play().then(() => v.classList.add('is-playing')).catch(() => {});
+        } else { v.pause(); }
+      });
+    }, { threshold: 0.35 });
+    clips.forEach((v) => clipIo.observe(v));
+  }
 })();
