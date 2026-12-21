@@ -66,10 +66,12 @@
           <span class="line"><span>mit <em>Puls.</em></span></span>
         </h1>
         <div class="hero__bottom">
+          <p class="hero__type" aria-label="Wir machen Werbevideos, Produktbilder, Anzeigen und Reels.">Wir machen <span class="hero__word" data-words="Werbevideos|Produktbilder|Anzeigen|Reels" aria-hidden="true">Werbevideos</span><span class="hero__caret" aria-hidden="true"></span></p>
           <p class="hero__lead">Wir erstellen mit KI Werbevideos und Produktbilder, die modern wirken und sofort auffallen. Und wir schalten die Anzeigen gleich mit, dort, wo deine Kunden hinschauen.</p>
           <div class="hero__cta">
             <a class="btn" href="#kontakt" data-magnetic data-cursor="Los">Projekt starten <span aria-hidden="true">↗</span></a>
             <a class="btn btn--ghost" href="#trailer" data-magnetic>Trailer ansehen</a>
+            <span class="note" aria-hidden="true"><svg viewBox="0 0 60 40" fill="none"><path d="M56 6C40 4 18 10 8 32m0 0-2-11m2 11 10-5"/></svg>Antwort in 24 h</span>
           </div>
         </div>
       </div>
@@ -90,50 +92,45 @@
       </button>
     </section>
 
-    <section class="services" id="leistungen" data-mood="#ff4d2e">
-
-      <div class="section-head section-head--split">
-        <div><p class="label" data-reveal>Was wir machen</p><h2 data-reveal>Unsere <em>Leistungen</em>.</h2></div>
-        <p data-reveal>Im Mittelpunkt stehen Werbevideos und Produktbilder, die mit KI entstehen. Dazu schalten wir die Anzeigen und bauen auf Wunsch Marke und Website drumherum.</p>
+    <section class="showreel" id="showreel" data-mood="#ff2e6a">
+      <div class="section-head">
+        <p class="label" data-reveal>Showreel</p>
+        <h2 data-reveal>Kurz, laut, <em>gesehen</em>.</h2>
+        <p data-reveal>Reels, Shorts und Anzeigen im Hochformat. Jedes Video wechselt Welt und Stil, bis das Produkt auftaucht.</p>
       </div>
-      <ul class="folders">
-        <li data-reveal><a class="folder" href="content-video.html" style="--g:#ff4d2e" data-cursor="Mehr">
-          <span class="folder__tab">KI-WERBEVIDEOS</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>KI-Werbevideos &amp; Bilder</h3><p>Werbevideos, Produktbilder, Reels</p>
-        </a></li>
-        <li data-reveal><a class="folder" href="kampagnen.html" style="--g:#ffb02e" data-cursor="Mehr">
-          <span class="folder__tab">KAMPAGNEN</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>Kampagnen &amp; Anzeigen</h3><p>Idee bis Auswertung</p>
-        </a></li>
-        <li data-reveal><a class="folder" href="marke-design.html" style="--g:#4a7dff" data-cursor="Mehr">
-          <span class="folder__tab">MARKE</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>Marke &amp; Design</h3><p>Identität &amp; Gestaltung</p>
-        </a></li>
-        <li data-reveal><a class="folder" href="websites.html" style="--g:#9b6bff" data-cursor="Mehr">
-          <span class="folder__tab">WEBSITES</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>Websites</h3><p>Digitale Auftritte</p>
-        </a></li>
-        <li data-reveal><a class="folder" href="social-media.html" style="--g:#ff2e6a" data-cursor="Mehr">
-          <span class="folder__tab">SOCIAL</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>Social Media</h3><p>Plattformen &amp; Community</p>
-        </a></li>
-        <li data-reveal><a class="folder" href="sichtbarkeit-google-ki.html" style="--g:#3fc1a5" data-cursor="Mehr">
-          <span class="folder__tab">GOOGLE</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>Google &amp; KI-Sichtbarkeit</h3><p>Google, Maps, KI-Antworten</p>
-        </a></li>
-      </ul>
+      <div class="reels" tabindex="0" role="group" aria-label="Videos">
+        <button class="reel" type="button" data-src="media/projekte/soela-clip.mp4" data-title="SOELA: Serum im Morgenlicht" data-cursor="Play">
+          <video src="media/projekte/soela-clip.mp4" poster="media/projekte/soela-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+          <span class="reel__num">01</span>
+          <span class="reel__play" aria-hidden="true">▶</span>
+          <span class="reel__meta"><small>Produktclip · 9:16</small><strong>SOELA: Serum im Morgenlicht</strong></span>
+        </button>
+        <button class="reel" type="button" data-src="media/fahrtakt-fahrer.mp4" data-title="Fahrtakt: Telefon und Zettel waren gestern" data-cursor="Play">
+          <video src="media/fahrtakt-fahrer-preview.mp4" poster="media/fahrtakt-fahrer.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+          <span class="reel__num">02</span>
+          <span class="reel__play" aria-hidden="true">▶</span>
+          <span class="reel__meta"><small>Echtes Projekt · 9:16</small><strong>Fahrtakt: Telefon und Zettel waren gestern</strong></span>
+        </button>
+        <button class="reel" type="button" data-src="media/projekte/alven-clip.mp4" data-title="ALVEN: E-Bike durch den Frühling" data-cursor="Play">
+          <video src="media/projekte/alven-clip.mp4" poster="media/projekte/alven-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+          <span class="reel__num">03</span>
+          <span class="reel__play" aria-hidden="true">▶</span>
+          <span class="reel__meta"><small>Anzeige · 9:16</small><strong>ALVEN: E-Bike durch den Frühling</strong></span>
+        </button>
+        <button class="reel" type="button" data-src="media/glutwerk-kinospot.mp4" data-title="GLUTWERK: Chili-Soße im Kinolook" data-cursor="Play">
+          <video src="media/glutwerk-reel.mp4" poster="media/glutwerk-kampagne-hoch.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+          <span class="reel__num">04</span>
+          <span class="reel__play" aria-hidden="true">▶</span>
+          <span class="reel__meta"><small>Produktspot · Demo-Marke</small><strong>GLUTWERK: Chili-Soße im Kinolook</strong></span>
+        </button>
+        <button class="reel" type="button" data-src="media/projekte/mavero-clip.mp4" data-title="MAVERO: Technik, die man sieht" data-cursor="Play">
+          <video src="media/projekte/mavero-clip.mp4" poster="media/projekte/mavero-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+          <span class="reel__num">05</span>
+          <span class="reel__play" aria-hidden="true">▶</span>
+          <span class="reel__meta"><small>Produktclip · 9:16</small><strong>MAVERO: Technik, die man sieht</strong></span>
+        </button>
+      </div>
+      <a class="link-arrow" href="content-video.html" data-reveal>So entstehen unsere Videos <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="manifest" id="manifest">
@@ -179,47 +176,6 @@
         </a>
       </div>
       <a class="btn btn--ghost projects__all" href="projekte.html" data-magnetic>Alle Projekte <span aria-hidden="true">↗</span></a>
-    </section>
-
-    <section class="showreel" id="showreel" data-mood="#ff2e6a">
-      <div class="section-head">
-        <p class="label" data-reveal>Showreel</p>
-        <h2 data-reveal>Kurz, laut, <em>gesehen</em>.</h2>
-        <p data-reveal>Reels, Shorts und Anzeigen im Hochformat. Jedes Video wechselt Welt und Stil, bis das Produkt auftaucht.</p>
-      </div>
-      <div class="reels" tabindex="0" role="group" aria-label="Videos">
-        <button class="reel" type="button" data-src="media/projekte/soela-clip.mp4" data-title="SOELA: Serum im Morgenlicht" data-cursor="Play">
-          <video src="media/projekte/soela-clip.mp4" poster="media/projekte/soela-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">01</span>
-          <span class="reel__play" aria-hidden="true">▶</span>
-          <span class="reel__meta"><small>Produktclip · 9:16</small><strong>SOELA: Serum im Morgenlicht</strong></span>
-        </button>
-        <button class="reel" type="button" data-src="media/fahrtakt-fahrer.mp4" data-title="Fahrtakt: Telefon und Zettel waren gestern" data-cursor="Play">
-          <video src="media/fahrtakt-fahrer-preview.mp4" poster="media/fahrtakt-fahrer.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">02</span>
-          <span class="reel__play" aria-hidden="true">▶</span>
-          <span class="reel__meta"><small>Echtes Projekt · 9:16</small><strong>Fahrtakt: Telefon und Zettel waren gestern</strong></span>
-        </button>
-        <button class="reel" type="button" data-src="media/projekte/alven-clip.mp4" data-title="ALVEN: E-Bike durch den Frühling" data-cursor="Play">
-          <video src="media/projekte/alven-clip.mp4" poster="media/projekte/alven-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">03</span>
-          <span class="reel__play" aria-hidden="true">▶</span>
-          <span class="reel__meta"><small>Anzeige · 9:16</small><strong>ALVEN: E-Bike durch den Frühling</strong></span>
-        </button>
-        <button class="reel" type="button" data-src="media/glutwerk-kinospot.mp4" data-title="GLUTWERK: Chili-Soße im Kinolook" data-cursor="Play">
-          <video src="media/glutwerk-reel.mp4" poster="media/glutwerk-kampagne-hoch.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">04</span>
-          <span class="reel__play" aria-hidden="true">▶</span>
-          <span class="reel__meta"><small>Produktspot · Demo-Marke</small><strong>GLUTWERK: Chili-Soße im Kinolook</strong></span>
-        </button>
-        <button class="reel" type="button" data-src="media/projekte/mavero-clip.mp4" data-title="MAVERO: Technik, die man sieht" data-cursor="Play">
-          <video src="media/projekte/mavero-clip.mp4" poster="media/projekte/mavero-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">05</span>
-          <span class="reel__play" aria-hidden="true">▶</span>
-          <span class="reel__meta"><small>Produktclip · 9:16</small><strong>MAVERO: Technik, die man sieht</strong></span>
-        </button>
-      </div>
-      <a class="link-arrow" href="content-video.html" data-reveal>So entstehen unsere Videos <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="packages" id="angebote" data-mood="#9b6bff">
@@ -289,6 +245,59 @@
         <li data-reveal><span>03</span><h3>Zünden</h3><p>Gestalten, produzieren, veröffentlichen, Kampagnen starten.</p><small>Umsetzung</small></li>
         <li data-reveal><span>04</span><h3>Zulegen</h3><p>Messen und nachschärfen. Was wirkt, bekommt mehr Budget.</p><small>laufend</small></li>
       </ol>
+      <div class="flow" data-reveal aria-label="Vom Briefing zur Anzeige">
+        <div class="flow__card"><b>Briefing</b><span>Produkt, Ziel, Zielgruppe</span><i>du</i></div>
+        <div class="flow__card"><b>Storyboard</b><span>Szenen und Kosten vorab</span><i>Freigabe</i></div>
+        <div class="flow__card"><b>Werbevideo</b><span>KI-Produktion, Schnitt, Ton</span><i>KI</i></div>
+        <div class="flow__card"><b>Anzeige live</b><span>Meta, TikTok, Google</span><i class="is-live">live</i></div>
+        <svg class="flow__line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10H1000"/></svg>
+      </div>
+    </section>
+
+    <section class="services" id="leistungen" data-mood="#ff4d2e">
+
+      <div class="section-head section-head--split">
+        <div><p class="label" data-reveal>Was wir machen</p><h2 data-reveal>Unsere <em>Leistungen</em>.</h2></div>
+        <p data-reveal>Im Mittelpunkt stehen Werbevideos und Produktbilder, die mit KI entstehen. Dazu schalten wir die Anzeigen und bauen auf Wunsch Marke und Website drumherum.</p>
+      </div>
+      <ul class="folders">
+        <li data-reveal><a class="folder" href="content-video.html" style="--g:#ff4d2e" data-cursor="Mehr">
+          <span class="folder__tab">KI-WERBEVIDEOS</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>KI-Werbevideos &amp; Bilder</h3><p>Werbevideos, Produktbilder, Reels</p>
+        </a></li>
+        <li data-reveal><a class="folder" href="kampagnen.html" style="--g:#ffb02e" data-cursor="Mehr">
+          <span class="folder__tab">KAMPAGNEN</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>Kampagnen &amp; Anzeigen</h3><p>Idee bis Auswertung</p>
+        </a></li>
+        <li data-reveal><a class="folder" href="marke-design.html" style="--g:#4a7dff" data-cursor="Mehr">
+          <span class="folder__tab">MARKE</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>Marke &amp; Design</h3><p>Identität &amp; Gestaltung</p>
+        </a></li>
+        <li data-reveal><a class="folder" href="websites.html" style="--g:#9b6bff" data-cursor="Mehr">
+          <span class="folder__tab">WEBSITES</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>Websites</h3><p>Digitale Auftritte</p>
+        </a></li>
+        <li data-reveal><a class="folder" href="social-media.html" style="--g:#ff2e6a" data-cursor="Mehr">
+          <span class="folder__tab">SOCIAL</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>Social Media</h3><p>Plattformen &amp; Community</p>
+        </a></li>
+        <li data-reveal><a class="folder" href="sichtbarkeit-google-ki.html" style="--g:#3fc1a5" data-cursor="Mehr">
+          <span class="folder__tab">GOOGLE</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>Google &amp; KI-Sichtbarkeit</h3><p>Google, Maps, KI-Antworten</p>
+        </a></li>
+      </ul>
     </section>
 
     <section class="boost" id="boost" data-mood="#ff4d2e">

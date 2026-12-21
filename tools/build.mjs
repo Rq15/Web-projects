@@ -210,10 +210,12 @@ const home = `
           <span class="line"><span>mit <em>Puls.</em></span></span>
         </h1>
         <div class="hero__bottom">
+          <p class="hero__type" aria-label="Wir machen Werbevideos, Produktbilder, Anzeigen und Reels.">Wir machen <span class="hero__word" data-words="Werbevideos|Produktbilder|Anzeigen|Reels" aria-hidden="true">Werbevideos</span><span class="hero__caret" aria-hidden="true"></span></p>
           <p class="hero__lead">Wir erstellen mit KI Werbevideos und Produktbilder, die modern wirken und sofort auffallen. Und wir schalten die Anzeigen gleich mit, dort, wo deine Kunden hinschauen.</p>
           <div class="hero__cta">
             <a class="btn" href="#kontakt" data-magnetic data-cursor="Los">Projekt starten <span aria-hidden="true">↗</span></a>
             <a class="btn btn--ghost" href="#trailer" data-magnetic>Trailer ansehen</a>
+            <span class="note" aria-hidden="true"><svg viewBox="0 0 60 40" fill="none"><path d="M56 6C40 4 18 10 8 32m0 0-2-11m2 11 10-5"/></svg>Antwort in 24 h</span>
           </div>
         </div>
       </div>
@@ -230,16 +232,15 @@ ${sectionHead('Unser Werbefilm', 'Fühlt sich an wie <em>Kino</em>. Ist Werbung.
       </button>
     </section>
 
-    <section class="services" id="leistungen" data-mood="#ff4d2e">
-${sectionHead('Was wir machen', 'Unsere <em>Leistungen</em>.', 'Im Mittelpunkt stehen Werbevideos und Produktbilder, die mit KI entstehen. Dazu schalten wir die Anzeigen und bauen auf Wunsch Marke und Website drumherum.')}
-      <ul class="folders">
-        ${SERVICES_ORDERED().map((s) => `<li data-reveal><a class="folder" href="${s.slug}.html" style="--g:${s.glow}" data-cursor="Mehr">
-          <span class="folder__tab">${esc(s.name.split(' ')[0].toUpperCase())}</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>${esc(s.name)}</h3><p>${esc(s.short)}</p>
-        </a></li>`).join('\n        ')}
-      </ul>
+    <section class="showreel" id="showreel" data-mood="#ff2e6a">
+      <div class="section-head">
+        <p class="label" data-reveal>Showreel</p>
+        <h2 data-reveal>Kurz, laut, <em>gesehen</em>.</h2>
+        <p data-reveal>Reels, Shorts und Anzeigen im Hochformat. Jedes Video wechselt Welt und Stil, bis das Produkt auftaucht.</p>
+      </div>
+      <div class="reels" tabindex="0" role="group" aria-label="Videos">${reelCards()}
+      </div>
+      <a class="link-arrow" href="content-video.html" data-reveal>So entstehen unsere Videos <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="manifest" id="manifest">
@@ -264,17 +265,6 @@ ${sectionHead('Ausgewählte Projekte', 'Marken im <em>Mittelpunkt</em>.', 'Sechs
         ${CASES.slice(0, 3).map((c) => caseCard(c)).join('\n        ')}
       </div>
       <a class="btn btn--ghost projects__all" href="projekte.html" data-magnetic>Alle Projekte <span aria-hidden="true">↗</span></a>
-    </section>
-
-    <section class="showreel" id="showreel" data-mood="#ff2e6a">
-      <div class="section-head">
-        <p class="label" data-reveal>Showreel</p>
-        <h2 data-reveal>Kurz, laut, <em>gesehen</em>.</h2>
-        <p data-reveal>Reels, Shorts und Anzeigen im Hochformat. Jedes Video wechselt Welt und Stil, bis das Produkt auftaucht.</p>
-      </div>
-      <div class="reels" tabindex="0" role="group" aria-label="Videos">${reelCards()}
-      </div>
-      <a class="link-arrow" href="content-video.html" data-reveal>So entstehen unsere Videos <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="packages" id="angebote" data-mood="#9b6bff">
@@ -324,6 +314,25 @@ ${sectionHead('Ablauf', 'Klarer Prozess, starke <em>Ergebnisse</em>.', 'Vier Sch
         <li data-reveal><span>03</span><h3>Zünden</h3><p>Gestalten, produzieren, veröffentlichen, Kampagnen starten.</p><small>Umsetzung</small></li>
         <li data-reveal><span>04</span><h3>Zulegen</h3><p>Messen und nachschärfen. Was wirkt, bekommt mehr Budget.</p><small>laufend</small></li>
       </ol>
+      <div class="flow" data-reveal aria-label="Vom Briefing zur Anzeige">
+        <div class="flow__card"><b>Briefing</b><span>Produkt, Ziel, Zielgruppe</span><i>du</i></div>
+        <div class="flow__card"><b>Storyboard</b><span>Szenen und Kosten vorab</span><i>Freigabe</i></div>
+        <div class="flow__card"><b>Werbevideo</b><span>KI-Produktion, Schnitt, Ton</span><i>KI</i></div>
+        <div class="flow__card"><b>Anzeige live</b><span>Meta, TikTok, Google</span><i class="is-live">live</i></div>
+        <svg class="flow__line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10H1000"/></svg>
+      </div>
+    </section>
+
+    <section class="services" id="leistungen" data-mood="#ff4d2e">
+${sectionHead('Was wir machen', 'Unsere <em>Leistungen</em>.', 'Im Mittelpunkt stehen Werbevideos und Produktbilder, die mit KI entstehen. Dazu schalten wir die Anzeigen und bauen auf Wunsch Marke und Website drumherum.')}
+      <ul class="folders">
+        ${SERVICES_ORDERED().map((s) => `<li data-reveal><a class="folder" href="${s.slug}.html" style="--g:${s.glow}" data-cursor="Mehr">
+          <span class="folder__tab">${esc(s.name.split(' ')[0].toUpperCase())}</span>
+          <span class="folder__glow" aria-hidden="true"></span>
+          <span class="folder__icon" aria-hidden="true">✳</span>
+          <h3>${esc(s.name)}</h3><p>${esc(s.short)}</p>
+        </a></li>`).join('\n        ')}
+      </ul>
     </section>
 
     <section class="boost" id="boost" data-mood="#ff4d2e">

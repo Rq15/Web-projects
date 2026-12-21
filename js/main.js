@@ -675,4 +675,18 @@ void main(){
     }, { threshold: 0.35 });
     clips.forEach((v) => clipIo.observe(v));
   }
+
+  // Wechselndes Wort im Hero mit Schreibmaschinen-Effekt
+  const word = document.querySelector('.hero__word');
+  if (word && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = word.dataset.words.split('|'); let wi = 0, ci = words[0].length, del = true;
+    const tick = () => {
+      const w = words[wi];
+      if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words.length; } }
+      else { ci++; if (ci >= words[wi].length) { del = true; word.textContent = words[wi]; return setTimeout(tick, 1800); } }
+      word.textContent = (del ? w : words[wi]).slice(0, Math.max(0, ci));
+      setTimeout(tick, del ? 45 : 85);
+    };
+    setTimeout(tick, 2600);
+  }
 })();
