@@ -49,7 +49,7 @@ const footer = () => `
         <p>${esc(SITE.claim)}</p>
       </div>
     </div>
-    <div class="footer__legal"><span>© <span id="year">2026</span> ${SITE.name} · ein Unternehmen von riadsweb</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <div class="footer__legal"><span>© <span id="year">2026</span> ${SITE.name} · ein Angebot von <a href="${SITE.legal.parentUrl}" rel="noopener">${SITE.legal.parent}</a></span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
   </footer>`;
 
 const layout = ({ file, title, desc, body, home = false, noindex = false, ld = [], bare = false, cls = '' }) => `<!DOCTYPE html>
@@ -166,6 +166,7 @@ const contactForm = (heading = 'Bereit für mehr <em>Puls</em>?') => `
         <h2 class="contact__title" data-reveal>${heading}</h2>
         <p data-reveal>Schreib uns, was du bewerben willst. Du bekommst eine persönliche Antwort mit einem Vorschlag für die ersten Schritte.</p>
         <a class="contact__mail" href="mailto:${SITE.email}" data-cursor="Schreib uns" data-reveal>${SITE.email} <span aria-hidden="true">↗</span></a>
+        <a class="contact__phone" href="tel:+49${SITE.phone.replace(/^0/, '').replace(/\s/g, '')}" data-reveal>${SITE.phone}</a>
       </div>
       <form class="form" data-reveal aria-label="Anfrage" novalidate>
         <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
@@ -173,7 +174,7 @@ const contactForm = (heading = 'Bereit für mehr <em>Puls</em>?') => `
         <div class="field"><label for="f-email">E-Mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-topic">Worum geht es?</label>
           <select id="f-topic" name="topic">
-            <option>Marke &amp; Design</option><option>Website</option><option>Social Media</option><option>Content &amp; Video</option><option>Google &amp; KI-Sichtbarkeit</option><option>Kampagne</option><option>Noch unklar</option>
+            <option>KI-Werbevideo</option><option>Produktbilder</option><option>Anzeigen schalten</option><option>Marke &amp; Design</option><option>Website</option><option>Social Media</option><option>Google &amp; KI-Sichtbarkeit</option><option>Noch unklar</option>
           </select></div>
         <div class="field field--wide"><label for="f-msg">Was willst du bewerben? <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
         <button class="btn" type="submit" data-magnetic>Anfrage senden <span aria-hidden="true">↗</span></button>
@@ -309,8 +310,8 @@ ${sectionHead('Ausgewählte Projekte', 'Marken im <em>Mittelpunkt</em>.', 'Sechs
       </div>
       <dl class="stats__grid">
         <div data-reveal><dd><span data-count="1">1</span></dd><dt>fester Ansprechpartner für alles</dt></div>
-        <div data-reveal><dd><span data-count="3">3</span></dd><dt>Bühnen: Social Media, Google, KI-Antworten</dt></div>
-        <div data-reveal><dd><span data-count="12">12</span></dd><dt>Monatsberichte im Jahr</dt></div>
+        <div data-reveal><dd><span data-count="3">3</span></dd><dt>Formate aus einer Hand: Werbevideo, Produktbild, Anzeige</dt></div>
+        <div data-reveal><dd><span data-count="24">24</span> h</dd><dt>bis zur Antwort auf deine Anfrage, werktags</dt></div>
         <div data-reveal><dd><span data-count="0">0</span></dd><dt>Fachchinesisch in unseren Berichten</dt></div>
       </dl>
     </section>
@@ -635,11 +636,53 @@ add({
     </section>`,
 });
 
-/* ---------- Pflichtseiten (Platzhalter) und 404 ---------- */
-for (const [file, title] of [['impressum.html', 'Impressum'], ['datenschutz.html', 'Datenschutz']]) {
-  add({ file, noindex: true, title: `${title} – ${SITE.name}`, desc: title,
-    body: `${pageHero('(Rechtliches)', title, '', [['Start', 'index.html'], [title]])}
-    <article class="prose"><p>${ph('Text einfügen')}</p></article>` });
+/* ---------- Pflichtseiten ---------- */
+const LEGAL = {
+  'impressum.html': ['Impressum', `
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>${SITE.legal.name}<br>${SITE.legal.street}<br>${SITE.legal.city}</p>
+      <p>${SITE.name} ist ein Angebot von ${SITE.legal.parent} (Inhaber ${SITE.legal.name}).</p>
+      <h2>Kontakt</h2>
+      <p>Telefon: <a href="tel:+49${SITE.phone.replace(/^0/, '').replace(/\s/g, '')}">${SITE.phone}</a><br>E-Mail: <a href="mailto:${SITE.email}">${SITE.email}</a></p>
+      <h2>Umsatzsteuer</h2>
+      <p>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</p>
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>${SITE.legal.name}, Anschrift wie oben</p>
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <h2>Haftung für Inhalte</h2>
+      <p>Als Diensteanbieter bin ich für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Ich bin jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Eine Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen entferne ich diese Inhalte umgehend.</p>
+      <h2>Haftung für Links</h2>
+      <p>Diese Webseite enthält Links zu externen Webseiten, zum Beispiel zu LinkedIn. Auf die Inhalte fremder Seiten habe ich keinen Einfluss, verantwortlich ist der jeweilige Anbieter. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Bei Bekanntwerden von Rechtsverletzungen entferne ich solche Links umgehend.</p>
+      <h2>Urheberrecht und KI-Inhalte</h2>
+      <p>Die Inhalte dieser Seite, darunter Texte, Bilder und Videos, wurden von mir erstellt, teilweise mit Hilfe von KI-Werkzeugen. Die gezeigten Marken in den Projekten (zum Beispiel MAVERO, SOELA, ALVEN, Holzbau Lindtal, Physio Auenblick, GLUTWERK) sind erfundene Konzeptmarken. Eine Verwendung der Inhalte außerhalb dieser Seite ist nur mit meiner schriftlichen Zustimmung erlaubt.</p>`],
+  'datenschutz.html': ['Datenschutz', `
+      <h2>1. Verantwortlicher</h2>
+      <p>${SITE.legal.name}<br>${SITE.legal.street}<br>${SITE.legal.city}<br>E-Mail: <a href="mailto:${SITE.email}">${SITE.email}</a><br>Telefon: ${SITE.phone}</p>
+      <h2>2. Überblick</h2>
+      <p>Ich verarbeite personenbezogene Daten nur, soweit es für den Betrieb dieser Webseite und die Bearbeitung deiner Anfrage erforderlich ist. Diese Webseite verwendet keine Cookies, keine Analyse- und keine Tracking-Dienste. Schriften, Bilder und Videos liegen auf dem eigenen Server, es werden keine Inhalte von Drittanbietern nachgeladen.</p>
+      <h2>3. Hosting und Server-Logfiles</h2>
+      <p>Diese Webseite wird bei Cloudflare gehostet. Anbieter ist die Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (für die EU: Cloudflare Germany GmbH, München). Beim Aufruf werden technisch notwendige Daten (zum Beispiel IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp) in Server-Logfiles verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb). Dabei können Daten in die USA übertragen werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert; für die Übermittlung besteht damit ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).</p>
+      <h2>4. Kontaktaufnahme</h2>
+      <p>Wenn du mir per E-Mail, Telefon oder über das Anfrageformular schreibst, verarbeite ich deine Angaben (Name, E-Mail-Adresse, falls angegeben Unternehmen und Nachricht) zur Bearbeitung deiner Anfrage. Das Formular öffnet dein eigenes E-Mail-Programm; die Daten werden nicht auf dieser Webseite gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).</p>
+      <h2>5. Sichtbarkeits-Check</h2>
+      <p>Der Sichtbarkeits-Check läuft vollständig in deinem Browser. Deine Antworten werden nicht an mich übertragen, solange du sie mir nicht selbst schickst.</p>
+      <h2>6. Links zu anderen Seiten</h2>
+      <p>Diese Webseite verlinkt auf andere Seiten, zum Beispiel auf LinkedIn. Erst wenn du einen solchen Link anklickst, werden Daten an den jeweiligen Anbieter übertragen.</p>
+      <h2>7. Speicherdauer</h2>
+      <p>Anfragen speichere ich, solange es zur Bearbeitung erforderlich ist. Kommt kein Vertrag zustande, lösche ich sie in der Regel spätestens nach 12 Monaten. Bei einem Vertrag gelten die gesetzlichen Aufbewahrungsfristen (zum Beispiel für Rechnungen).</p>
+      <h2>8. Verschlüsselung</h2>
+      <p>Diese Seite nutzt aus Sicherheitsgründen eine TLS-Verschlüsselung. Du erkennst sie am „https://“ in der Adresszeile.</p>
+      <h2>9. Deine Rechte</h2>
+      <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Schreib dazu einfach an die oben genannte E-Mail-Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz.</p>
+      <h2>10. Änderungen</h2>
+      <p>Ich passe diese Erklärung an, wenn sich die Seite oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>`],
+};
+for (const [file, [title, html]] of Object.entries(LEGAL)) {
+  add({ file, noindex: true, title: `${title} – ${SITE.name}`, desc: `${title} von ${SITE.name}`,
+    body: `${pageHero('Rechtliches', title, '', [['Start', 'index.html'], [title]])}
+    <article class="prose">${html}
+    </article>` });
 }
 add({ file: '404.html', noindex: true, title: `Seite nicht gefunden – ${SITE.name}`, desc: 'Diese Seite gibt es nicht.',
   body: `${pageHero('(404)', 'Kein <em>Puls</em> an dieser Adresse', 'Die Seite gibt es nicht oder nicht mehr.', [['Start', 'index.html'], ['404']])}

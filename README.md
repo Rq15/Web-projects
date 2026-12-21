@@ -41,16 +41,15 @@ Vorschaubild bei `poster`, dann neu bauen.
 
 ## Vor dem Livegang
 
-Alles Offene ist auf der Seite grün gestrichelt markiert oder steht in der
-Konfiguration als `PLATZHALTER`:
+Erledigt (21.12.2026): Domain `vitakt.riadsweb.de`, E-Mail und Telefon von
+riadsweb, Ansprechpartner mit Foto, LinkedIn, Showreel mit fünf Clips,
+Impressum und Datenschutz (Angaben wie riadsweb.de), keine sichtbaren
+Platzhalter mehr außer in der internen `kampagne-vorlage.html` (nicht verlinkt).
 
-- [ ] `domain` und `email` in der Konfiguration
-- [ ] Social-Media-Adressen (`social`)
-- [ ] Name und Foto des Ansprechpartners (`owner`)
-- [ ] Videos im Showreel (`REELS`)
-- [ ] Bilder für die Konzeptprojekte (`CASES`), echte Kundenprojekte ergänzen
-- [ ] Die vier Zusagen im Abschnitt „Messbar“ prüfen (1 Ansprechpartner,
-      12 Monatsberichte usw.)
-- [ ] `impressum.html` und `datenschutz.html` füllen
+Noch zu tun:
+
+- [ ] Subdomain `vitakt.riadsweb.de` bei Cloudflare anlegen und die Seite dort
+      hosten (Datenschutz nennt Cloudflare als Hoster)
 - [ ] Optional `formEndpoint` setzen, damit das Formular direkt sendet.
       Ohne Eintrag öffnet es das Mailprogramm des Besuchers.
+- [ ] Instagram, TikTok, YouTube eintragen, sobald es VITAKT-Profile gibt

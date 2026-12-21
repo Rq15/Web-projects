@@ -4,18 +4,19 @@ export const SITE = {
   name: 'VITAKT',
   claim: 'Marketing & Content, das gefunden wird',
   description: 'VITAKT ist eine KI-Werbeagentur: Wir erstellen Werbevideos und Produktbilder, die modern wirken und auffallen, und schalten die Anzeigen gleich mit.',
-  // PLATZHALTER: echte Domain eintragen (ohne Schrägstrich am Ende)
-  domain: 'https://www.deine-domain.de',
-  // PLATZHALTER: echte Adresse eintragen
-  email: 'hallo@deine-domain.de',
+  // VITAKT läuft unter dem Dach von riadsweb
+  domain: 'https://vitakt.riadsweb.de',
+  email: 'info@riadsweb.de',
+  phone: '0174 761 95 35',
+  // Anbieter laut Impressum
+  legal: { name: 'Riad Chowdhury', street: 'Rüsselsheimer Allee 40', city: '55130 Mainz', parent: 'riadsweb', parentUrl: 'https://riadsweb.de' },
   // Optional: Adresse eines Formular-Dienstes. Leer = Formular öffnet das Mailprogramm.
   formEndpoint: '',
-  // PLATZHALTER: Name und Text für den Abschnitt "Dein Ansprechpartner"
-  owner: { name: '', role: 'Gründer & dein Ansprechpartner', photo: '' },
-  // PLATZHALTER: Profil-Adressen eintragen, leere Einträge werden ausgeblendet
-  social: { Instagram: '#', TikTok: '#', LinkedIn: '#', YouTube: '#' },
+  owner: { name: 'Riad Chowdhury', role: 'Gründer & dein Ansprechpartner', photo: 'media/riad-chowdhury.webp' },
+  // Profil-Adressen, leere Einträge werden ausgeblendet
+  social: { LinkedIn: 'https://www.linkedin.com/in/riad-chow', Instagram: '', TikTok: '', YouTube: '' },
   // false = alle als Platzhalter markierten Blöcke (Arbeiten, Kundenstimmen) verschwinden
-  showPlaceholders: true,
+  showPlaceholders: false,
 };
 
 // Der Agentur-Trailer oben im Showreel (Querformat 16:9)
@@ -23,11 +24,11 @@ export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Unser Werbefilm 
 
 // Videos: Datei nach media/ legen und hier bei src eintragen, z. B. 'media/reel-01.mp4'
 export const REELS = [
-  { title: 'Hinter den Kulissen', tag: 'TikTok · 9:16', src: '', poster: '' },
+  { title: 'SOELA: Serum im Morgenlicht', tag: 'Produktclip · 9:16', src: 'media/projekte/soela-clip.mp4', poster: 'media/projekte/soela-clip.jpg' },
   { title: 'GLUTWERK: Chili-Soße im Kinolook', tag: 'Produktspot · Demo-Marke', src: 'media/glutwerk-kinospot.mp4', preview: 'media/glutwerk-reel.mp4', poster: 'media/glutwerk-kampagne-hoch.jpg' },
-  { title: 'Kundenfrage, kurze Antwort', tag: 'Short · 9:16', src: '', poster: '' },
-  { title: 'Vorher und nachher', tag: 'Reel · 9:16', src: '', poster: '' },
-  { title: 'Kampagnenfilm', tag: 'Anzeige · 9:16', src: '', poster: '' },
+  { title: 'ALVEN: E-Bike durch den Frühling', tag: 'Anzeige · 9:16', src: 'media/projekte/alven-clip.mp4', poster: 'media/projekte/alven-clip.jpg' },
+  { title: 'MAVERO: Technik, die man sieht', tag: 'Produktclip · 9:16', src: 'media/projekte/mavero-clip.mp4', poster: 'media/projekte/mavero-clip.jpg' },
+  { title: 'Holzbau Lindtal: Gesucht im Feed', tag: 'Recruiting-Reel · 9:16', src: 'media/projekte/lindtal-clip.mp4', poster: 'media/projekte/lindtal-clip.jpg' },
 ];
 
 export const SERVICES = [
@@ -244,7 +245,7 @@ export const ARTICLES = [
 <p>Ein Video im Kopf der Seite zieht Aufmerksamkeit, doch längst nicht jeder drückt auf Abspielen, und viele schauen ohne Ton. Die Überschrift muss das Angebot deshalb auch ohne Video erklären. Für die Länge gilt: Auswertungen von Wistia zeigen, dass viele Zuschauer um die 60-Sekunden-Marke abspringen.</p>
 <h2>Der Aufruf gehört auch ins Video</h2>
 <p>Der Handlungsaufruf steht auf der Seite und kommt im Video selbst vor, entweder dauerhaft eingeblendet oder am Ende.</p>
-<p>Eine fertige Vorlage dafür liegt dieser Webseite bei: <a href="kampagne-vorlage.html">Kampagnen-Vorlage ansehen</a>.</p>`,
+<p>Genau so bauen wir Kampagnenseiten für unsere Kunden: ein Video, ein Angebot, eine Handlung. <a href="kampagnen.html">Mehr zu Kampagnen &amp; Anzeigen</a>.</p>`,
     sources: [
       ['HubSpot: Landing page best practices', 'https://blog.hubspot.com/marketing/landing-page-best-practices'],
       ['Unbounce: The benefits of using video on landing pages', 'https://unbounce.com/landing-page-articles/the-benefits-of-using-video-on-landing-pages/'],
