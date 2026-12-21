@@ -25,10 +25,10 @@ export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Unser Werbefilm 
 // Videos: Datei nach media/ legen und hier bei src eintragen, z. B. 'media/reel-01.mp4'
 export const REELS = [
   { title: 'SOELA: Serum im Morgenlicht', tag: 'Produktclip · 9:16', src: 'media/projekte/soela-clip.mp4', poster: 'media/projekte/soela-clip.jpg' },
-  { title: 'GLUTWERK: Chili-Soße im Kinolook', tag: 'Produktspot · Demo-Marke', src: 'media/glutwerk-kinospot.mp4', preview: 'media/glutwerk-reel.mp4', poster: 'media/glutwerk-kampagne-hoch.jpg' },
+  { title: 'Fahrtakt: Telefon und Zettel waren gestern', tag: 'Echtes Projekt · 9:16', src: 'media/fahrtakt-fahrer.mp4', preview: 'media/fahrtakt-fahrer-preview.mp4', poster: 'media/fahrtakt-fahrer.jpg' },
   { title: 'ALVEN: E-Bike durch den Frühling', tag: 'Anzeige · 9:16', src: 'media/projekte/alven-clip.mp4', poster: 'media/projekte/alven-clip.jpg' },
+  { title: 'GLUTWERK: Chili-Soße im Kinolook', tag: 'Produktspot · Demo-Marke', src: 'media/glutwerk-kinospot.mp4', preview: 'media/glutwerk-reel.mp4', poster: 'media/glutwerk-kampagne-hoch.jpg' },
   { title: 'MAVERO: Technik, die man sieht', tag: 'Produktclip · 9:16', src: 'media/projekte/mavero-clip.mp4', poster: 'media/projekte/mavero-clip.jpg' },
-  { title: 'Holzbau Lindtal: Gesucht im Feed', tag: 'Recruiting-Reel · 9:16', src: 'media/projekte/lindtal-clip.mp4', poster: 'media/projekte/lindtal-clip.jpg' },
 ];
 
 export const SERVICES = [
