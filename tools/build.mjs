@@ -450,7 +450,7 @@ add({
       <div class="feature-case__copy">
         <p class="label">Unser Werbefilm</p>
         <h2>So sieht KI-Werbung von VITAKT aus</h2>
-        ${chips(['KI-Werbevideo', '16:9', '52 Sekunden'])}
+        ${chips(['KI-Werbevideo', '16:9', '66 Sekunden'])}
         <button class="btn btn--ghost reel-btn" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}">Trailer ansehen <span aria-hidden="true">↗</span></button>
       </div>
       <button class="reel feature-case__media" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}" data-cursor="Play"><video src="${esc(TRAILER.preview || TRAILER.src)}" poster="${esc(TRAILER.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="reel__play" aria-hidden="true">▶</span></button>
