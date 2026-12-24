@@ -49,7 +49,12 @@ Platzhalter mehr außer in der internen `kampagne-vorlage.html` (nicht verlinkt)
 Noch zu tun:
 
 - [ ] Subdomain `vitakt.riadsweb.de` bei Cloudflare anlegen und die Seite dort
-      hosten (Datenschutz nennt Cloudflare als Hoster)
+      hosten (Datenschutz nennt Cloudflare als Hoster). Weg über Cloudflare Pages:
+      Workers & Pages > Erstellen > Pages > Mit Git verbinden > `Rq15/Web-projects`,
+      Branch `claude/project-thread-163opx`, Framework „Keins“,
+      Build-Befehl `sh tools/dist.sh`, Ausgabeordner `dist`. Danach unter
+      „Benutzerdefinierte Domains“ `vitakt.riadsweb.de` eintragen.
+      `tools/dist.sh` lässt `entwuerfe/` weg (Dateien über 25 MiB nimmt Pages nicht an).
 - [ ] Optional `formEndpoint` setzen, damit das Formular direkt sendet.
       Ohne Eintrag öffnet es das Mailprogramm des Besuchers.
 - [ ] Instagram, TikTok, YouTube eintragen, sobald es VITAKT-Profile gibt
