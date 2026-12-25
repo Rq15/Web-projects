@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://vitakt.riadsweb.de/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vitakt-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
   
 </head>
@@ -26,8 +26,9 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="progress"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <a class="skip" href="#top">Zum Inhalt</a>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
 
     <section class="links__inner">
       <a class="nav__logo" href="index.html"><svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg>VITAKT</a>

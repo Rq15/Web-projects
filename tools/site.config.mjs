@@ -20,7 +20,7 @@ export const SITE = {
 };
 
 // Der Agentur-Trailer oben im Showreel (Querformat 16:9)
-export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Unser Werbefilm · 16:9 · 60 Sekunden', src: 'media/vitakt-trailer.mp4', preview: 'media/vitakt-trailer-preview.mp4', poster: 'media/vitakt-trailer-poster.jpg' };
+export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Unser Werbefilm · 16:9 · 60 Sekunden', src: 'media/vitakt-trailer.mp4', preview: 'media/vitakt-trailer-preview.mp4', previewSmall: 'media/vitakt-trailer-preview-mobil.mp4', poster: 'media/vitakt-trailer-poster.jpg' };
 
 // Videos: Datei nach media/ legen und hier bei src eintragen, z. B. 'media/reel-01.mp4'
 export const REELS = [
@@ -145,7 +145,8 @@ export const SERVICES = [
 
 export const PACKAGES = [
   {
-    name: 'Sichtbarkeits-Check', kind: 'Einmalig',
+    // price: optional, z. B. 'ab 390 €'. Leer = "Fester Preis nach dem Erstgespräch"
+    name: 'Sichtbarkeits-Check', kind: 'Einmalig', price: '',
     text: 'Wir prüfen, wo dein Unternehmen heute auftaucht, und sagen dir, was als Erstes zu tun ist.',
     points: ['Analyse von Google, KI-Assistenten und Social Media', 'Maßnahmenplan nach Aufwand und Wirkung sortiert', 'Gespräch zu den Ergebnissen'],
     cta: 'Check anfragen',

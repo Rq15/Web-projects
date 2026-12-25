@@ -1,5 +1,5 @@
 // Erzeugt alle Seiten aus tools/site.config.mjs.  Aufruf: node tools/build.mjs
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, TRAILER, REELS, SERVICES, PACKAGES, FAQ, ARTICLES, CHECK, CASES } from './site.config.mjs';
@@ -12,11 +12,35 @@ const pages = [];
 
 const PULSE = '<svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg>';
 const ECG = `<svg class="ecg" viewBox="0 0 1600 120" preserveAspectRatio="none" fill="none" aria-hidden="true"><path pathLength="1" d="M0 80h420l18-12 16 12h60l14-60 22 96 18-66 12 30h150l18-12 16 12h70l14-64 22 100 18-70 12 34h170l40-20 60 6 70-34 60 8 99-52"/></svg>`;
+
+// Bildgröße aus dem JPEG lesen, damit der Browser den Platz vorab reserviert
+const jpgSize = (file) => {
+  try {
+    const b = readFileSync(join(ROOT, file));
+    for (let i = 2; i < b.length;) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  } catch { /* Datei fehlt: ohne Maße ausgeben */ }
+  return null;
+};
+// Bild mit kleiner WebP-Fassung (media/projekte/klein/), falls vorhanden
+const pic = (src, alt = '', { sizes = '100vw', eager = false } = {}) => {
+  const small = src.replace(/\/([^/]+)\.jpg$/, '/klein/$1.webp');
+  const dim = jpgSize(src);
+  const set = small !== src && existsSync(join(ROOT, small)) && dim ? ` srcset="${small} 1100w, ${src} ${dim[0]}w" sizes="${sizes}"` : '';
+  return `<img src="${src}"${set} alt="${String(alt).replace(/"/g, '&quot;')}"${dim ? ` width="${dim[0]}" height="${dim[1]}"` : ''}${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+};
+// Stummes Schleifenvideo: lädt erst, wenn es ins Bild kommt (js/main.js), davor steht das Bild dahinter
+const loopVideo = (src, { small = '', eager = false, cls = '' } = {}) => `<video class="loop${cls ? ' ' + cls : ''}" data-src="${src}"${small ? ` data-src-small="${small}"` : ''}${eager ? ' data-eager' : ''} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`;
 const ph = (text) => `<span class="ph" title="Platzhalter">${text}</span>`;
 
 /* ---------- Bausteine ---------- */
-const nav = (home) => {
+const nav = (home, file = '') => {
   const p = home ? '' : 'index.html';
+  const cur = (f) => (file === f || (f === 'projekte.html' && file.startsWith('projekt-')) || (f === 'ratgeber.html' && file.startsWith('ratgeber')) ? ' aria-current="page"' : '');
   return `
   <header class="nav">
     <a class="nav__logo" href="${home ? '#top' : 'index.html'}" aria-label="${SITE.name} – zur Startseite" data-magnetic>${PULSE}${SITE.name}</a>
@@ -24,14 +48,15 @@ const nav = (home) => {
       <button class="nav__menu-btn" type="button" popovertarget="menu" aria-label="Menü">Menü</button>
       <ul class="nav__links" id="menu" popover>
         <li><a href="${p}#leistungen">Leistungen</a></li>
-        <li><a href="projekte.html">Projekte</a></li>
+        <li><a href="projekte.html"${cur('projekte.html')}>Projekte</a></li>
         <li><a href="${p}#showreel">Showreel</a></li>
         <li><a href="${p}#angebote">Angebote</a></li>
-        <li><a href="ratgeber.html">Ratgeber</a></li>
+        <li><a href="ratgeber.html"${cur('ratgeber.html')}>Ratgeber</a></li>
+        <li class="nav__only-menu"><a href="check.html"${cur('check.html')}>Gratis-Check</a></li>
+        <li class="nav__only-menu"><a href="${p}#kontakt">Kontakt</a></li>
       </ul>
     </nav>
     <div class="nav__right">
-      <button class="motion-toggle" type="button" aria-pressed="true" title="Animationen an/aus"><span class="motion-toggle__dot"></span>Motion</button>
       <a class="btn btn--small" href="${p}#kontakt" data-magnetic>Projekt starten</a>
     </div>
   </header>`;
@@ -49,7 +74,7 @@ const footer = () => `
         <p>${esc(SITE.claim)}</p>
       </div>
     </div>
-    <div class="footer__legal"><span>© <span id="year">2026</span> ${SITE.name} · ein Angebot von <a href="${SITE.legal.parentUrl}" rel="noopener">${SITE.legal.parent}</a></span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <div class="footer__legal"><span>© <span id="year">2026</span> ${SITE.name} · ein Angebot von <a href="${SITE.legal.parentUrl}" rel="noopener">${SITE.legal.parent}</a></span><button class="motion-toggle" type="button" aria-pressed="true"><span class="motion-toggle__dot"></span>Animationen</button><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
   </footer>`;
 
 const layout = ({ file, title, desc, body, home = false, noindex = false, ld = [], bare = false, cls = '' }) => `<!DOCTYPE html>
@@ -70,7 +95,8 @@ const layout = ({ file, title, desc, body, home = false, noindex = false, ld = [
   <meta property="og:image" content="${SITE.domain}/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vitakt-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>${home ? `
+  <link rel="preload" as="image" href="${TRAILER.poster}" fetchpriority="high">` : ''}
   <link rel="stylesheet" href="css/style.css">
   ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n  ')}
 </head>
@@ -90,8 +116,9 @@ ${home ? `  <div class="loader" aria-hidden="true">
   <div class="grain" aria-hidden="true"></div>
   <div class="progress"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
-${bare ? '' : nav(home)}
-  <main id="top">
+  <a class="skip" href="#top">Zum Inhalt</a>
+${bare ? '' : nav(home, file)}
+  <main id="top" tabindex="-1">
 ${body}
   </main>
 ${bare ? '' : footer()}
@@ -129,7 +156,7 @@ const slugify = (t) => t.toLowerCase().replace(/&/g, 'und').replace(/[^a-z0-9ä�
 const caseArt = (c) => `<span class="case-art" style="--c:${c.color};--ci:${c.ink}" aria-hidden="true"><span class="case-art__mark">${esc(c.brand)}</span><span class="case-art__note">Visual folgt</span></span>`;
 const chips = (list) => `<span class="chips">${list.map((a) => `<span>${esc(a)}</span>`).join('')}</span>`;
 const caseCard = (c, cls = '') => `<a class="pcard ${cls}" href="projekt-${c.slug}.html" data-industry="${esc(slugify(c.industry))}" data-areas="${esc(c.areas.map(slugify).join(' '))}" data-cursor="Ansehen" data-reveal>
-          <span class="pcard__media">${c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy">` : caseArt(c)}${c.clip ? `<video class="pcard__clip" src="${esc(c.clip)}" poster="${esc(c.clipPoster)}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}</span>
+          <span class="pcard__media">${c.cover ? pic(c.cover, '', { sizes: '(max-width: 900px) 92vw, 32vw' }) : caseArt(c)}${c.clip ? loopVideo(c.clip, { cls: 'pcard__clip' }) : ''}</span>
           <span class="pcard__industry">${esc(c.industry)}</span>
           <span class="pcard__go" aria-hidden="true">↗</span>
           <span class="pcard__body"><strong>${esc(c.brand)}</strong><span class="pcard__title">${esc(c.title)}</span>${chips(c.areas)}</span>
@@ -152,13 +179,18 @@ const faqBlock = (items, id = 'faq') => `
     </section>`;
 
 const reelCards = () => REELS.map((r, i) => `
-        <button class="reel" type="button" data-src="${esc(r.src)}" data-title="${esc(r.title)}" data-cursor="Play">
-          ${r.src ? `<video src="${esc(r.preview || r.src)}" poster="${esc(r.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>` : r.poster ? `<img src="${esc(r.poster)}" alt="" loading="lazy">` : `<span class="reel__art" style="--i:${i}">${PULSE}</span>`}
-          <span class="reel__num">${String(i + 1).padStart(2, '0')}</span>
+        <button class="reel" type="button" data-src="${esc(r.src)}" data-title="${esc(r.title)}" data-cursor="Play" aria-label="${esc(r.title)} abspielen">
+          ${r.poster ? `<img src="${esc(r.poster)}" alt="" loading="lazy" decoding="async">` : `<span class="reel__art" style="--i:${i}">${PULSE}</span>`}${r.src ? loopVideo(r.preview || r.src) : ''}
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>${esc(r.tag)}</small><strong>${esc(r.title)}</strong></span>
         </button>`).join('');
+const reelStrip = () => `      <div class="strip">
+        <div class="strip__nav"><button type="button" data-dir="-1" aria-label="Vorherige Videos">←</button><button type="button" data-dir="1" aria-label="Nächste Videos">→</button></div>
+        <div class="reels" tabindex="0" role="group" aria-label="Videos">${reelCards()}
+        </div>
+      </div>`;
 
+const TOPICS = ['Werbevideo', 'Produktbilder', 'Anzeigen', 'Website', 'Marke & Design', 'Noch unklar'];
 const contactForm = (heading = 'Bereit für mehr <em>Puls</em>?') => `
     <section class="contact" id="kontakt" data-mood="#ff4d2e">
       <div class="contact__intro">
@@ -169,16 +201,16 @@ const contactForm = (heading = 'Bereit für mehr <em>Puls</em>?') => `
         <a class="contact__phone" href="tel:+49${SITE.phone.replace(/^0/, '').replace(/\s/g, '')}" data-reveal>${SITE.phone}</a>
       </div>
       <form class="form" data-reveal aria-label="Anfrage" novalidate>
-        <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-company">Unternehmen</label><input id="f-company" name="company" autocomplete="organization"></div>
-        <div class="field"><label for="f-email">E-Mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="f-topic">Worum geht es?</label>
-          <select id="f-topic" name="topic">
-            <option>KI-Werbevideo</option><option>Produktbilder</option><option>Anzeigen schalten</option><option>Marke &amp; Design</option><option>Website</option><option>Social Media</option><option>Google &amp; KI-Sichtbarkeit</option><option>Noch unklar</option>
-          </select></div>
-        <div class="field field--wide"><label for="f-msg">Was willst du bewerben? <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
-        <button class="btn" type="submit" data-magnetic>Anfrage senden <span aria-hidden="true">↗</span></button>
-        <p class="form__status" role="status" aria-live="polite"></p>
+        <fieldset class="pick field--wide"><legend>Worum geht es?</legend>
+          <div class="pick__opts">${TOPICS.map((t, i) => `<label><input type="radio" name="topic" value="${esc(t)}"${i === 0 ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>
+        </fieldset>
+        <div class="field field--wide"><label for="f-msg">Was willst du bewerben? <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required aria-describedby="f-msg-e" placeholder="Zum Beispiel: unser neues Mittagsangebot, ab März, vor allem auf Instagram"></textarea><small class="field__err" id="f-msg-e">Schreib uns kurz, worum es geht.</small></div>
+        <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-e" enterkeyhint="next"><small class="field__err" id="f-name-e">Wie dürfen wir dich ansprechen?</small></div>
+        <div class="field"><label for="f-email">E-Mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="f-email-e" enterkeyhint="next"><small class="field__err" id="f-email-e">Bitte eine gültige E-Mail-Adresse, damit wir antworten können.</small></div>
+        <div class="field field--wide"><label for="f-company">Unternehmen <span class="field__opt">freiwillig</span></label><input id="f-company" name="company" autocomplete="organization" enterkeyhint="send"></div>
+        <button class="btn btn--primary" type="submit" data-magnetic>Anfrage senden <span aria-hidden="true">↗</span></button>
+        <p class="form__note">Antwort innerhalb von 24 Stunden, werktags. Kein Newsletter.</p>
+        <div class="form__status" role="status" aria-live="polite"></div>
       </form>
     </section>`;
 
@@ -190,56 +222,83 @@ const ctaBand = (title, text, href, label) => `
       <a class="btn" href="${href}" data-magnetic data-reveal>${label} <span aria-hidden="true">↗</span></a>
     </section>`;
 
-const pageHero = (label, h1, lead, crumbs) => `
+const pageHero = (label, h1, lead, crumbs, cta = null) => `
     <section class="page-hero">
       <nav class="crumbs" aria-label="Brotkrumen">${crumbs.map(([n, f], i) => (i < crumbs.length - 1 ? `<a href="${f}">${esc(n)}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${esc(n)}</span>`)).join('')}</nav>
       <p class="label">${label.replace(/^\((.*)\)$/, '$1')}</p>
       <h1>${h1}</h1>
-      <p class="page-hero__lead">${lead}</p>
+      ${lead ? `<p class="page-hero__lead">${lead}</p>` : ''}
+      ${cta ? `<div class="hero__cta"><a class="btn btn--primary" href="${cta[0]}" data-magnetic>${cta[1]} <span aria-hidden="true">↗</span></a>${cta[2] ? `<a class="btn btn--ghost" href="${cta[2]}">${cta[3]}</a>` : ''}</div>` : ''}
       ${ECG}
     </section>`;
 
 /* ---------- Startseite ---------- */
+const CORE = [
+  { href: 'content-video.html', name: 'KI-Werbevideos', text: 'Spots im Kino-Look für Reels, TikTok und YouTube. Der Einstieg sitzt in den ersten drei Sekunden.', tags: ['9:16 und 16:9', 'Hook-Varianten', 'Untertitel'], video: 'media/projekte/lindtal-clip.mp4', img: 'media/projekte/lindtal-clip.jpg', alt: 'Zimmerer auf dem Dachstuhl, Standbild aus einem Werbeclip' },
+  { href: 'content-video.html', name: 'Produktbilder', text: 'Dein Produkt in jeder Welt, die zu ihm passt. Für Shop, Social Media und Anzeigen.', tags: ['Shop', 'Feed', 'Anzeige'], img: 'media/projekte/soela-desert.jpg', alt: 'Hand hält ein Serum vor Wüstensand und blauem Himmel' },
+  { href: 'kampagnen.html', name: 'Anzeigen schalten', text: 'Wir bringen Video und Bild dorthin, wo deine Kunden hinschauen, und zeigen dir, was es gebracht hat.', tags: ['Meta', 'TikTok', 'Google'], img: 'media/projekte/lindtal-phone.jpg', alt: 'Kurzvideo von der Baustelle auf einem Smartphone' },
+];
+const ALSO = ['marke-design', 'websites', 'social-media', 'sichtbarkeit-google-ki'].map((slug) => SERVICES.find((s) => s.slug === slug));
+const STEPS = [
+  ['Briefing', 'Du sagst uns Produkt, Ziel und Zielgruppe. Ein Gespräch reicht.', 'du'],
+  ['Storyboard', 'Du siehst jede Szene und den festen Preis, bevor etwas produziert wird.', 'Freigabe'],
+  ['Produktion', 'Werbevideo und Bilder entstehen mit KI. Dazu kommen Schnitt, Ton und Untertitel.', 'KI'],
+  ['Anzeige live', 'Wir schalten auf Meta, TikTok und Google und zeigen dir, was es gebracht hat.', 'live'],
+];
+const PLAN_Q = [
+  ['was', 'Was bewirbst du?', [['produkt', 'Ein Produkt'], ['dienst', 'Eine Dienstleistung'], ['laden', 'Laden oder Lokal'], ['jobs', 'Freie Stellen']]],
+  ['stand', 'Wo stehst du heute?', [['null', 'Ich fange bei null an'], ['poste', 'Ich poste, aber es bringt wenig'], ['ads', 'Ich schalte schon Anzeigen']]],
+  ['takt', 'Wie willst du starten?', [['test', 'Erst einmal testen'], ['dauer', 'Dauerhaft sichtbar sein']]],
+];
+
 const home = `
-    <section class="hero" data-mood="#ff4d2e">
+    <section class="hero hero--film" data-mood="#ff4d2e">
       <canvas class="hero__canvas" aria-hidden="true"></canvas>
       <div class="hero__inner">
-        <p class="hero__eyebrow"><span class="live-dot"></span>KI-Werbeagentur · Werbevideos · Produktbilder · Anzeigen</p>
-        <h1 class="hero__title" aria-label="Marken mit Puls.">
-          <span class="line"><span>Marken</span></span>
-          <span class="line"><span>mit <em>Puls.</em></span></span>
-        </h1>
-        <div class="hero__bottom">
-          <p class="hero__type" aria-label="Wir machen Werbevideos, Produktbilder, Anzeigen und Reels.">Wir machen <span class="hero__word" data-words="Werbevideos|Produktbilder|Anzeigen|Reels" aria-hidden="true">Werbevideos</span><span class="hero__caret" aria-hidden="true"></span></p>
-          <p class="hero__lead">Wir erstellen mit KI Werbevideos und Produktbilder, die modern wirken und sofort auffallen. Und wir schalten die Anzeigen gleich mit, dort, wo deine Kunden hinschauen.</p>
-          <div class="hero__cta">
-            <a class="btn" href="#kontakt" data-magnetic data-cursor="Los">Projekt starten <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost" href="#trailer" data-magnetic>Trailer ansehen</a>
-            <span class="note" aria-hidden="true"><svg viewBox="0 0 60 40" fill="none"><path d="M56 6C40 4 18 10 8 32m0 0-2-11m2 11 10-5"/></svg>Antwort in 24 h</span>
+        <div class="hero__copy">
+          <p class="hero__eyebrow"><span class="live-dot"></span>KI-Werbeagentur aus Mainz</p>
+          <h1 class="hero__title" aria-label="Werbung, die keiner überspringt.">
+            <span class="line"><span>Werbung, die</span></span>
+            <span class="line"><span>keiner <em>überspringt.</em></span></span>
+          </h1>
+          <div class="hero__bottom">
+            <p class="hero__type" aria-label="Wir machen Werbevideos, Produktbilder, Anzeigen und Reels.">Wir machen <span class="hero__word" data-words="Werbevideos|Produktbilder|Anzeigen|Reels" aria-hidden="true">Werbevideos</span><span class="hero__caret" aria-hidden="true"></span></p>
+            <p class="hero__lead">Werbevideos und Produktbilder im Kino-Look, mit KI produziert. Die Anzeigen dazu schalten wir gleich mit.</p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#kontakt" data-magnetic data-cursor="Los">Projekt starten <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--ghost" href="#showreel" data-magnetic>Arbeiten ansehen</a>
+            </div>
           </div>
         </div>
+        <button class="reel reel--wide hero__film" id="trailer" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}" data-cursor="Play" aria-label="Trailer mit Ton ansehen, 60 Sekunden">
+          <span class="hero__frame"><img src="${esc(TRAILER.poster)}" alt="" width="1280" height="720" fetchpriority="high">${loopVideo(TRAILER.preview || TRAILER.src, { small: TRAILER.previewSmall, eager: true })}</span>
+          <span class="hero__film-bar" aria-hidden="true"><span class="reel__play">▶</span><span><strong>Trailer mit Ton ansehen</strong><small>Unser Werbefilm · 60 Sekunden</small></span></span>
+        </button>
       </div>
-      <svg class="hero__ecg" viewBox="0 0 1600 120" preserveAspectRatio="none" fill="none" aria-hidden="true"><path pathLength="1" d="M0 80h420l18-12 16 12h60l14-60 22 96 18-66 12 30h150l18-12 16 12h70l14-64 22 100 18-70 12 34h170l40-20 60 6 70-34 60 8 99-52"/></svg>
-      <a class="hero__scroll" href="#trailer">Scroll <span aria-hidden="true">↓</span></a>
+      <svg class="hero__rule" viewBox="0 0 1600 60" preserveAspectRatio="none" fill="none" aria-hidden="true"><path pathLength="1" d="M0 40h520l14-8 12 8h50l12-34 18 52 14-36 10 18h130l14-8 12 8h60l12-36 18 54 14-38 10 20h636"/></svg>
+      <ul class="proof" aria-label="Darauf kannst du dich verlassen">
+        <li><strong>24 h</strong><span>bis zur Antwort auf deine Anfrage, werktags</span></li>
+        <li><strong>Fester Preis</strong><span>steht fest, bevor irgendetwas startet</span></li>
+        <li><strong>Storyboard</strong><span>du gibst jede Szene vorher frei</span></li>
+        <li><strong>1 Person</strong><span>von der Idee bis zur Anzeige</span></li>
+      </ul>
     </section>
 
-    <section class="trailer" id="trailer" data-mood="#ff2e6a">
-${sectionHead('Unser Werbefilm', 'Fühlt sich an wie <em>Kino</em>. Ist Werbung.', 'Fünf Werbungen, fünf Welten, ein Zuschauer, der nicht wegschaltet. So sieht KI-Werbung von VITAKT aus: für die Bäckerei, den Friseur, das Sportgeschäft, den Handwerker und den Juwelier.')}
-      <button class="reel reel--wide reel--trailer" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}" data-cursor="Play" data-reveal>
-        <video src="${esc(TRAILER.preview || TRAILER.src)}" poster="${esc(TRAILER.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-        <span class="reel__play" aria-hidden="true">▶</span>
-        <span class="reel__meta"><small>${esc(TRAILER.tag)}</small><strong>Mit Ton ansehen</strong></span>
-      </button>
+    <section class="services" id="leistungen" data-mood="#ff4d2e">
+${sectionHead('Was wir machen', 'Werbung aus <em>einer Hand</em>.', 'Video, Bild und Anzeige gehören zusammen. Deshalb bekommst du alle drei von uns, abgestimmt aufeinander.')}
+      <ul class="core">
+        ${CORE.map((c) => `<li data-reveal><a class="core__card" href="${c.href}" data-cursor="Mehr">
+          <span class="core__media">${pic(c.img, c.alt, { sizes: '(max-width: 900px) 92vw, 30vw' })}${c.video ? loopVideo(c.video) : ''}</span>
+          <span class="core__body"><h3>${esc(c.name)}</h3><p>${esc(c.text)}</p>${chips(c.tags)}</span>
+          <span class="pcard__go" aria-hidden="true">↗</span>
+        </a></li>`).join('\n        ')}
+      </ul>
+      <p class="also" data-reveal><span>Außerdem</span>${ALSO.map((s) => `<a href="${s.slug}.html">${esc(s.name)}</a>`).join('')}</p>
     </section>
 
     <section class="showreel" id="showreel" data-mood="#ff2e6a">
-      <div class="section-head">
-        <p class="label" data-reveal>Showreel</p>
-        <h2 data-reveal>Kurz, laut, <em>gesehen</em>.</h2>
-        <p data-reveal>Reels, Shorts und Anzeigen im Hochformat. Jedes Video wechselt Welt und Stil, bis das Produkt auftaucht.</p>
-      </div>
-      <div class="reels" tabindex="0" role="group" aria-label="Videos">${reelCards()}
-      </div>
+${sectionHead('Showreel', 'Kurz, laut, <em>gesehen</em>.', 'Reels, Shorts und Anzeigen im Hochformat. Tippe ein Video an, dann läuft es mit Ton.')}
+${reelStrip()}
       <a class="link-arrow" href="content-video.html" data-reveal>So entstehen unsere Videos <span aria-hidden="true">↗</span></a>
     </section>
 
@@ -247,10 +306,6 @@ ${sectionHead('Unser Werbefilm', 'Fühlt sich an wie <em>Kino</em>. Ist Werbung.
       <div class="manifest__head">
         <p class="label" data-reveal>Haltung</p>
         <p class="manifest__text" data-split>Werbung, auf die man Bock hat.</p>
-      </div>
-      <div class="manifest__side">
-        <p data-reveal>Wir machen Werbung mit KI: Videos und Produktbilder, die aussehen wie aus dem Kino, und Anzeigen, die sie dorthin bringen, wo deine Kunden hinschauen.</p>
-        <a class="btn btn--ghost" href="#kontakt" data-magnetic data-reveal>Let's talk <span aria-hidden="true">↗</span></a>
       </div>
       <ol class="manifest__points">
         <li data-reveal><span>01</span>Keiner klickt weg.</li>
@@ -260,119 +315,74 @@ ${sectionHead('Unser Werbefilm', 'Fühlt sich an wie <em>Kino</em>. Ist Werbung.
     </section>
 
     <section class="projects" id="projekte" data-mood="#ff4d2e">
-${sectionHead('Ausgewählte Projekte', 'Marken im <em>Mittelpunkt</em>.', 'Sechs Projekte aus sechs Branchen: vom Etikett über die Website bis zum Kinospot. Jedes zeigt, wie wir denken, gestalten und messen.')}
+${sectionHead('Ausgewählte Projekte', 'Marken im <em>Mittelpunkt</em>.', 'Sechs Konzeptprojekte aus sechs Branchen: vom Etikett über die Website bis zum Kinospot. Jedes zeigt, wie wir denken, gestalten und messen.')}
       <div class="more__grid">
         ${CASES.slice(0, 3).map((c) => caseCard(c)).join('\n        ')}
       </div>
       <a class="btn btn--ghost projects__all" href="projekte.html" data-magnetic>Alle Projekte <span aria-hidden="true">↗</span></a>
     </section>
 
+    <section class="process" id="prozess" data-mood="#9b6bff">
+${sectionHead('Ablauf', 'Vom Briefing zur <em>Anzeige</em>.', 'Vier Schritte. Du gibst zweimal frei: das Storyboard und das fertige Video.')}
+      <ol class="steps">
+        ${STEPS.map(([t, d, tag], i) => `<li data-reveal><span class="steps__num">${String(i + 1).padStart(2, '0')}</span><i${tag === 'live' ? ' class="is-live"' : ''}>${tag}</i><h3>${t}</h3><p>${d}</p></li>`).join('\n        ')}
+      </ol>
+    </section>
+
     <section class="packages" id="angebote" data-mood="#9b6bff">
-      <div class="section-head">
-        <p class="label" data-reveal>Angebote</p>
-        <h2 data-reveal>Drei Arten, mit uns zu <em>starten</em>.</h2>
-      </div>
+${sectionHead('Angebote', 'Drei Arten, mit uns zu <em>starten</em>.', 'Du bekommst nach dem ersten Gespräch ein Angebot mit festem Preis. Vorher kostet es dich nichts.')}
       <div class="packages__grid">
         ${PACKAGES.map((p) => `<article class="package${p.featured ? ' package--featured' : ''}" data-reveal>
           <p class="package__kind">${p.kind}${p.featured ? ' · Am häufigsten gewählt' : ''}</p>
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.text)}</p>
           <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-          <p class="package__price">Festpreis nach dem Erstgespräch</p>
+          <p class="package__price">${p.price ? esc(p.price) : 'Fester Preis nach dem Erstgespräch'}</p>
           <a class="btn${p.featured ? '' : ' btn--ghost'}" href="#kontakt" data-topic="${esc(p.name)}">${esc(p.cta)} <span aria-hidden="true">↗</span></a>
         </article>`).join('\n        ')}
       </div>
     </section>
 
-    <section class="stats" id="zahlen">
-      <div class="section-head">
-        <p class="label" data-reveal>Messbar</p>
-        <h2 data-reveal>Leistung, die man <em>messen</em> kann.</h2>
-        <p data-reveal>Jede Maßnahme bekommt vor dem Start eine Kennzahl. Am Monatsende siehst du, ob sie erreicht wurde.</p>
-      </div>
-      <div class="stats__chart" data-reveal>
-        <svg viewBox="0 0 1200 360" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6ff3d" stop-opacity=".35"/><stop offset="1" stop-color="#c6ff3d" stop-opacity="0"/></linearGradient></defs>
-          <path class="stats__area" fill="url(#fill)" d="M0 330C120 322 180 300 280 292s150 12 250-30 140-34 230-90 150-40 220-96 140-52 220-76V360H0Z"/>
-          <path class="stats__line" pathLength="1" d="M0 330C120 322 180 300 280 292s150 12 250-30 140-34 230-90 150-40 220-96 140-52 220-76"/>
-        </svg>
-        <span class="stats__tag">Reichweite ↗</span>
-      </div>
-      <dl class="stats__grid">
-        <div data-reveal><dd><span data-count="1">1</span></dd><dt>fester Ansprechpartner für alles</dt></div>
-        <div data-reveal><dd><span data-count="3">3</span></dd><dt>Formate aus einer Hand: Werbevideo, Produktbild, Anzeige</dt></div>
-        <div data-reveal><dd><span data-count="24">24</span> h</dd><dt>bis zur Antwort auf deine Anfrage, werktags</dt></div>
-        <div data-reveal><dd><span data-count="0">0</span></dd><dt>Fachchinesisch in unseren Berichten</dt></div>
-      </dl>
-    </section>
-
-    <section class="process" id="prozess">
-${sectionHead('Ablauf', 'Klarer Prozess, starke <em>Ergebnisse</em>.', 'Vier Schritte, feste Ansprechpartner, keine Überraschungen. Jede Maßnahme bekommt vor dem Start ein Ziel.')}
-      <ol class="rows">
-        <li data-reveal><span>01</span><h3>Zuhören</h3><p>Angebot, Markt und Zielgruppe verstehen, bevor ein einziger Beitrag entsteht.</p><small>Start</small></li>
-        <li data-reveal><span>02</span><h3>Zuspitzen</h3><p>Markenkern, Leitidee und ein Plan für jeden Kanal, mit Kennzahl.</p><small>Plan</small></li>
-        <li data-reveal><span>03</span><h3>Zünden</h3><p>Gestalten, produzieren, veröffentlichen, Kampagnen starten.</p><small>Umsetzung</small></li>
-        <li data-reveal><span>04</span><h3>Zulegen</h3><p>Messen und nachschärfen. Was wirkt, bekommt mehr Budget.</p><small>laufend</small></li>
-      </ol>
-      <div class="flow" data-reveal aria-label="Vom Briefing zur Anzeige">
-        <div class="flow__card"><b>Briefing</b><span>Produkt, Ziel, Zielgruppe</span><i>du</i></div>
-        <div class="flow__card"><b>Storyboard</b><span>Szenen und Kosten vorab</span><i>Freigabe</i></div>
-        <div class="flow__card"><b>Werbevideo</b><span>KI-Produktion, Schnitt, Ton</span><i>KI</i></div>
-        <div class="flow__card"><b>Anzeige live</b><span>Meta, TikTok, Google</span><i class="is-live">live</i></div>
-        <svg class="flow__line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10H1000"/></svg>
-      </div>
-    </section>
-
-    <section class="services" id="leistungen" data-mood="#ff4d2e">
-${sectionHead('Was wir machen', 'Unsere <em>Leistungen</em>.', 'Im Mittelpunkt stehen Werbevideos und Produktbilder, die mit KI entstehen. Dazu schalten wir die Anzeigen und bauen auf Wunsch Marke und Website drumherum.')}
-      <ul class="folders">
-        ${SERVICES_ORDERED().map((s) => `<li data-reveal><a class="folder" href="${s.slug}.html" style="--g:${s.glow}" data-cursor="Mehr">
-          <span class="folder__tab">${esc(s.name.split(' ')[0].toUpperCase())}</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>${esc(s.name)}</h3><p>${esc(s.short)}</p>
-        </a></li>`).join('\n        ')}
-      </ul>
-    </section>
-
-    <section class="boost" id="boost" data-mood="#ff4d2e">
-      <div class="boost__copy">
+    <section class="planner" id="fahrplan" data-mood="#ff4d2e">
+      <div class="planner__copy">
         <p class="label" data-reveal>Probier's aus</p>
-        <h2 data-reveal>Wie fühlt sich <em>Reichweite</em> an?</h2>
-        <p data-reveal>Drück den Knopf. Jeder Klick ist ein Impuls, und jeder wirkt stärker als der davor.</p>
+        <h2 data-reveal>Dein Fahrplan in <em>drei Klicks</em>.</h2>
+        <p data-reveal>Beantworte drei Fragen. Du siehst sofort, womit wir bei dir anfangen würden. Das ist ein Vorschlag und noch kein Angebot.</p>
+        <form class="planner__form" aria-label="Fahrplan zusammenstellen">
+          ${PLAN_Q.map(([key, q, opts]) => `<fieldset class="pick"><legend>${q}</legend><div class="pick__opts">${opts.map(([v, l], i) => `<label><input type="radio" name="${key}" value="${v}"${i === 0 ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div></fieldset>`).join('\n          ')}
+        </form>
       </div>
-      <div class="boost__stage" data-reveal>
-        <div class="boost__meter">
-          <div class="boost__readout">
-            <span class="boost__level" aria-live="polite">Warm-up</span>
-            <output class="boost__value">0</output>
-            <span class="boost__unit">erreichte Menschen</span>
-          </div>
-          <div class="boost__bar"><span></span></div>
-        </div>
-        <button class="boost__btn" type="button"><span>BOOST</span></button>
+      <div class="planner__card" data-reveal aria-live="polite">
+        <p class="planner__kicker">Dein Fahrplan</p>
+        <h3 class="planner__title"></h3>
+        <ol class="planner__list"></ol>
+        <dl class="planner__facts">
+          <div><dt>Erster Schritt</dt><dd data-plan="start"></dd></div>
+          <div><dt>Woran wir es messen</dt><dd data-plan="kpi"></dd></div>
+          <div><dt>Passendes Angebot</dt><dd data-plan="paket"></dd></div>
+        </dl>
+        <a class="btn btn--primary planner__go" href="#kontakt">Mit diesem Plan anfragen <span aria-hidden="true">↗</span></a>
       </div>
     </section>
-${ctaBand('Wie sichtbar bist du <em>heute</em>?', 'Zehn Fragen, zwei Minuten: Der Check zeigt dir, wo du bei Google, in KI-Antworten und auf Social Media stehst.', 'check.html', 'Gratis-Check starten')}
+
     <section class="about" id="ueber">
-      <div class="about__photo" data-reveal>${SITE.owner.photo ? `<img src="${esc(SITE.owner.photo)}" alt="${esc(SITE.owner.name)}" loading="lazy">` : `${PULSE}<span>${ph('Porträtfoto')}</span>`}</div>
+      <div class="about__photo" data-reveal>${SITE.owner.photo ? `<img src="${esc(SITE.owner.photo)}" alt="${esc(SITE.owner.name)}" loading="lazy" width="640" height="800">` : `${PULSE}<span>${ph('Porträtfoto')}</span>`}</div>
       <div class="about__copy">
         <p class="label" data-reveal>Dein Ansprechpartner</p>
         <h2 data-reveal>Eine Person, die <em>dranbleibt</em>.</h2>
         <p data-reveal>Bei ${SITE.name} sprichst du vom ersten Gespräch bis zum Monatsbericht mit demselben Menschen: dem, der deine Kampagne plant und umsetzt. Rückfragen landen direkt dort, wo die Arbeit entsteht.</p>
         <p class="about__name" data-reveal>${SITE.owner.name ? esc(SITE.owner.name) : ph('Vorname Nachname')} <small>${esc(SITE.owner.role)}</small></p>
+        <a class="btn btn--ghost" href="#kontakt" data-magnetic data-reveal>Schreib mir <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
     <section class="guide" id="ratgeber">
-      <div class="section-head">
-        <p class="label" data-reveal>Ratgeber</p>
-        <h2 data-reveal>Wissen zum <em>Mitnehmen</em>.</h2>
-      </div>
+${sectionHead('Ratgeber', 'Wissen zum <em>Mitnehmen</em>.', 'Kurze Anleitungen, die mit der Antwort beginnen.')}
       <div class="cards">
         ${ARTICLES.map((a) => `<a class="card" href="${a.slug}.html" data-reveal data-cursor="Lesen"><p class="label">${a.minutes} Min. Lesezeit</p><h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p><span class="card__arrow" aria-hidden="true">↗</span></a>`).join('\n        ')}
       </div>
     </section>
+${ctaBand('Wie sichtbar bist du <em>heute</em>?', 'Zehn Fragen, zwei Minuten: Der Check zeigt dir, wo du bei Google, in KI-Antworten und auf Social Media stehst.', 'check.html', 'Gratis-Check starten')}
 ${faqBlock(FAQ)}
 ${contactForm()}`;
 
@@ -394,8 +404,7 @@ const builder = `
     </section>
     <section class="showreel">
       <div class="section-head"><p class="label" data-reveal>Showreel</p><h2 data-reveal>Beispiele zum <em>Ansehen</em>.</h2></div>
-      <div class="reels" tabindex="0" role="group" aria-label="Videos">${reelCards()}
-      </div>
+${reelStrip()}
     </section>`;
 
 for (const s of SERVICES) {
@@ -403,7 +412,7 @@ for (const s of SERVICES) {
     file: `${s.slug}.html`, title: `${s.name} – ${SITE.name}`, desc: s.teaser,
     ld: [crumbLd([['Start', 'index.html'], [s.name, `${s.slug}.html`]]), faqLd(s.faq),
       { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.teaser, provider: { '@type': 'ProfessionalService', name: SITE.name, url: SITE.domain + '/' } }],
-    body: `${pageHero(`(Leistung ${s.num})`, s.h1, esc(s.lead), [['Start', 'index.html'], [s.name]])}
+    body: `${pageHero(`(Leistung ${s.num})`, s.h1, esc(s.lead), [['Start', 'index.html'], [s.name]], ['#kontakt', 'Jetzt anfragen', 'projekte.html', 'Projekte ansehen'])}
     <section class="included">
       <div class="section-head"><p class="label" data-reveal>Enthalten</p><h2 data-reveal>Was du <em>bekommst</em>.</h2></div>
       <ol class="included__list">
@@ -453,7 +462,7 @@ add({
         ${chips(['KI-Werbevideo', '16:9', '60 Sekunden'])}
         <button class="btn btn--ghost reel-btn" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}">Trailer ansehen <span aria-hidden="true">↗</span></button>
       </div>
-      <button class="reel feature-case__media" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}" data-cursor="Play"><video src="${esc(TRAILER.preview || TRAILER.src)}" poster="${esc(TRAILER.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="reel__play" aria-hidden="true">▶</span></button>
+      <button class="reel feature-case__media" type="button" data-src="${esc(TRAILER.src)}" data-title="${esc(TRAILER.title)}" data-cursor="Play"><img src="${esc(TRAILER.poster)}" alt="" width="1280" height="720" loading="lazy">${loopVideo(TRAILER.preview || TRAILER.src, { small: TRAILER.previewSmall })}<span class="reel__play" aria-hidden="true">▶</span></button>
     </section>
     <section class="paper" aria-label="Alle Projekte">
       <div class="filters" role="group" aria-label="Projekte filtern">
@@ -473,10 +482,10 @@ ${nextStep()}`,
 const caseMedia = (c) => {
   if (c.images.length) {
     return c.images.map((m) => m.vertical
-      ? `<figure class="cmedia cmedia--clip" data-reveal><button class="reel cmedia__video" type="button" data-src="${esc(m.video)}" data-title="${esc(c.brand)}" data-cursor="Play"><video src="${esc(m.video)}" poster="${esc(m.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="reel__play" aria-hidden="true">▶</span><span class="cmedia__tag">Werbeclip · 9:16</span></button></figure>`
+      ? `<figure class="cmedia cmedia--clip" data-reveal><button class="reel cmedia__video" type="button" data-src="${esc(m.video)}" data-title="${esc(c.brand)}" data-cursor="Play"><img src="${esc(m.poster)}" alt="" loading="lazy" decoding="async">${loopVideo(m.video)}<span class="reel__play" aria-hidden="true">▶</span><span class="cmedia__tag">Werbeclip · 9:16</span></button></figure>`
       : m.video
-      ? `<figure class="cmedia" data-reveal><button class="reel reel--wide cmedia__video" type="button" data-src="${esc(m.video)}" data-title="${esc(c.brand)}" data-cursor="Play"><video src="${esc(m.video)}" poster="${esc(m.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="reel__play" aria-hidden="true">▶</span></button><figcaption>${esc(m.alt)}</figcaption></figure>`
-      : `<figure class="cmedia${m.tall ? ' cmedia--tall' : ''}${m.half ? ' cmedia--half' : ''}" data-reveal><img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join('\n          ');
+      ? `<figure class="cmedia" data-reveal><button class="reel reel--wide cmedia__video" type="button" data-src="${esc(m.video)}" data-title="${esc(c.brand)}" data-cursor="Play"><img src="${esc(m.poster)}" alt="" loading="lazy" decoding="async">${loopVideo(m.video)}<span class="reel__play" aria-hidden="true">▶</span></button><figcaption>${esc(m.alt)}</figcaption></figure>`
+      : `<figure class="cmedia${m.tall ? ' cmedia--tall' : ''}${m.half ? ' cmedia--half' : ''}" data-reveal>${pic(m.src, m.alt, { sizes: m.half || m.tall ? '(max-width: 560px) 92vw, 36vw' : '(max-width: 900px) 92vw, 70vw' })}</figure>`).join('\n          ');
   }
   return `<figure class="cmedia" data-reveal>${caseArt(c)}</figure>
           <figure class="cmedia cmedia--palette" data-reveal style="--c:${c.color};--ci:${c.ink}" aria-label="Farbwelt ${esc(c.brand)}">
@@ -496,7 +505,7 @@ CASES.forEach((c, idx) => {
       { '@context': 'https://schema.org', '@type': 'CreativeWork', name: c.title, description: conceptNote, dateCreated: c.year, creator: { '@type': 'Organization', name: SITE.name }, keywords: c.areas.join(', ') }],
     body: `
     <section class="case-hero" style="--c:${c.color};--ci:${c.ink}" data-mood="${c.color}">
-      <div class="case-hero__media">${c.cover ? `<img src="${esc(c.cover)}" alt="" fetchpriority="high">` : caseArt(c)}</div>
+      <div class="case-hero__media">${c.cover ? pic(c.cover, '', { eager: true }) : caseArt(c)}</div>
       <div class="case-hero__copy">
         <nav class="crumbs" aria-label="Brotkrumen"><a href="index.html">Start</a><span aria-hidden="true">/</span><a href="projekte.html">Projekte</a><span aria-hidden="true">/</span><span aria-current="page">${esc(c.brand)}</span></nav>
         <p class="label">${esc(c.brand)}</p>
@@ -613,8 +622,7 @@ add({
     </section>
     <section class="showreel">
       <div class="section-head"><p class="label">Mehr sehen</p><h2>Die Kampagne in <em>Kurzvideos</em>.</h2></div>
-      <div class="reels" tabindex="0" role="group" aria-label="Videos">${reelCards()}
-      </div>
+${reelStrip()}
     </section>
     <section class="quotes quotes--solo"><figure class="quote"><blockquote>${ph('Kundenstimme oder Beleg: Zahl, Auszeichnung, Bewertung')}</blockquote><figcaption>${ph('Quelle')}</figcaption></figure></section>
 ${contactForm(`${ph('Jetzt anfragen')}`).replace('id="kontakt"', 'id="aktion"')}

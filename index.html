@@ -16,7 +16,8 @@
   <meta property="og:image" content="https://vitakt.riadsweb.de/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vitakt-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+  <link rel="preload" as="image" href="media/vitakt-trailer-poster.jpg" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"VITAKT","url":"https://vitakt.riadsweb.de/","description":"VITAKT ist eine KI-Werbeagentur: Wir erstellen Werbevideos und Produktbilder, die modern wirken und auffallen, und schalten die Anzeigen gleich mit.","email":"info@riadsweb.de","image":"https://vitakt.riadsweb.de/assets/og.png","slogan":"Marketing & Content, das gefunden wird","sameAs":["https://www.linkedin.com/in/riad-chow"],"knowsAbout":["Social Media Marketing","Content Marketing","Videoproduktion","Suchmaschinenoptimierung","Generative Engine Optimization"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Für welche Unternehmen arbeitet VITAKT?","acceptedAnswer":{"@type":"Answer","text":"Für alle, die ein Produkt, eine Dienstleistung oder sich selbst als Arbeitgeber bekannt machen wollen. Die Branche ist zweitrangig; wichtig ist, dass es ein klares Angebot gibt."}},{"@type":"Question","name":"Was kostet die Zusammenarbeit?","acceptedAnswer":{"@type":"Answer","text":"Das hängt vom Umfang ab. Nach dem ersten Gespräch bekommst du ein Angebot mit festem Preis, bevor irgendetwas startet."}},{"@type":"Question","name":"Wie läuft der Start ab?","acceptedAnswer":{"@type":"Answer","text":"Ein Gespräch, danach ein Plan mit Themen, Formaten und Kennzahlen. Wenn du zustimmst, beginnt die Produktion."}},{"@type":"Question","name":"Arbeitet ihr mit KI?","acceptedAnswer":{"@type":"Answer","text":"Ja, bei Recherche, Bild und Video. Jede Veröffentlichung wird vorher von einem Menschen geprüft und von dir freigegeben."}},{"@type":"Question","name":"Was bedeutet „gefunden werden in KI-Antworten“?","acceptedAnswer":{"@type":"Answer","text":"Assistenten wie ChatGPT, Gemini oder Perplexity nennen bei Empfehlungen Unternehmen, über die sie im Netz klare, übereinstimmende Informationen finden. Wir bauen diese Informationen auf."}},{"@type":"Question","name":"Wie sehe ich, ob es wirkt?","acceptedAnswer":{"@type":"Answer","text":"Jeden Monat bekommst du einen Bericht mit Reichweite, Anfragen und Fundstellen in Suche und KI-Antworten."}}]}</script>
@@ -37,6 +38,7 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="progress"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <a class="skip" href="#top">Zum Inhalt</a>
 
   <header class="nav">
     <a class="nav__logo" href="#top" aria-label="VITAKT – zur Startseite" data-magnetic><svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg>VITAKT</a>
@@ -48,87 +50,109 @@
         <li><a href="#showreel">Showreel</a></li>
         <li><a href="#angebote">Angebote</a></li>
         <li><a href="ratgeber.html">Ratgeber</a></li>
+        <li class="nav__only-menu"><a href="check.html">Gratis-Check</a></li>
+        <li class="nav__only-menu"><a href="#kontakt">Kontakt</a></li>
       </ul>
     </nav>
     <div class="nav__right">
-      <button class="motion-toggle" type="button" aria-pressed="true" title="Animationen an/aus"><span class="motion-toggle__dot"></span>Motion</button>
       <a class="btn btn--small" href="#kontakt" data-magnetic>Projekt starten</a>
     </div>
   </header>
-  <main id="top">
+  <main id="top" tabindex="-1">
 
-    <section class="hero" data-mood="#ff4d2e">
+    <section class="hero hero--film" data-mood="#ff4d2e">
       <canvas class="hero__canvas" aria-hidden="true"></canvas>
       <div class="hero__inner">
-        <p class="hero__eyebrow"><span class="live-dot"></span>KI-Werbeagentur · Werbevideos · Produktbilder · Anzeigen</p>
-        <h1 class="hero__title" aria-label="Marken mit Puls.">
-          <span class="line"><span>Marken</span></span>
-          <span class="line"><span>mit <em>Puls.</em></span></span>
-        </h1>
-        <div class="hero__bottom">
-          <p class="hero__type" aria-label="Wir machen Werbevideos, Produktbilder, Anzeigen und Reels.">Wir machen <span class="hero__word" data-words="Werbevideos|Produktbilder|Anzeigen|Reels" aria-hidden="true">Werbevideos</span><span class="hero__caret" aria-hidden="true"></span></p>
-          <p class="hero__lead">Wir erstellen mit KI Werbevideos und Produktbilder, die modern wirken und sofort auffallen. Und wir schalten die Anzeigen gleich mit, dort, wo deine Kunden hinschauen.</p>
-          <div class="hero__cta">
-            <a class="btn" href="#kontakt" data-magnetic data-cursor="Los">Projekt starten <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost" href="#trailer" data-magnetic>Trailer ansehen</a>
-            <span class="note" aria-hidden="true"><svg viewBox="0 0 60 40" fill="none"><path d="M56 6C40 4 18 10 8 32m0 0-2-11m2 11 10-5"/></svg>Antwort in 24 h</span>
+        <div class="hero__copy">
+          <p class="hero__eyebrow"><span class="live-dot"></span>KI-Werbeagentur aus Mainz</p>
+          <h1 class="hero__title" aria-label="Werbung, die keiner überspringt.">
+            <span class="line"><span>Werbung, die</span></span>
+            <span class="line"><span>keiner <em>überspringt.</em></span></span>
+          </h1>
+          <div class="hero__bottom">
+            <p class="hero__type" aria-label="Wir machen Werbevideos, Produktbilder, Anzeigen und Reels.">Wir machen <span class="hero__word" data-words="Werbevideos|Produktbilder|Anzeigen|Reels" aria-hidden="true">Werbevideos</span><span class="hero__caret" aria-hidden="true"></span></p>
+            <p class="hero__lead">Werbevideos und Produktbilder im Kino-Look, mit KI produziert. Die Anzeigen dazu schalten wir gleich mit.</p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#kontakt" data-magnetic data-cursor="Los">Projekt starten <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--ghost" href="#showreel" data-magnetic>Arbeiten ansehen</a>
+            </div>
           </div>
         </div>
+        <button class="reel reel--wide hero__film" id="trailer" type="button" data-src="media/vitakt-trailer.mp4" data-title="VITAKT – Der Trailer" data-cursor="Play" aria-label="Trailer mit Ton ansehen, 60 Sekunden">
+          <span class="hero__frame"><img src="media/vitakt-trailer-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video class="loop" data-src="media/vitakt-trailer-preview.mp4" data-src-small="media/vitakt-trailer-preview-mobil.mp4" data-eager muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+          <span class="hero__film-bar" aria-hidden="true"><span class="reel__play">▶</span><span><strong>Trailer mit Ton ansehen</strong><small>Unser Werbefilm · 60 Sekunden</small></span></span>
+        </button>
       </div>
-      <svg class="hero__ecg" viewBox="0 0 1600 120" preserveAspectRatio="none" fill="none" aria-hidden="true"><path pathLength="1" d="M0 80h420l18-12 16 12h60l14-60 22 96 18-66 12 30h150l18-12 16 12h70l14-64 22 100 18-70 12 34h170l40-20 60 6 70-34 60 8 99-52"/></svg>
-      <a class="hero__scroll" href="#trailer">Scroll <span aria-hidden="true">↓</span></a>
+      <svg class="hero__rule" viewBox="0 0 1600 60" preserveAspectRatio="none" fill="none" aria-hidden="true"><path pathLength="1" d="M0 40h520l14-8 12 8h50l12-34 18 52 14-36 10 18h130l14-8 12 8h60l12-36 18 54 14-38 10 20h636"/></svg>
+      <ul class="proof" aria-label="Darauf kannst du dich verlassen">
+        <li><strong>24 h</strong><span>bis zur Antwort auf deine Anfrage, werktags</span></li>
+        <li><strong>Fester Preis</strong><span>steht fest, bevor irgendetwas startet</span></li>
+        <li><strong>Storyboard</strong><span>du gibst jede Szene vorher frei</span></li>
+        <li><strong>1 Person</strong><span>von der Idee bis zur Anzeige</span></li>
+      </ul>
     </section>
 
-    <section class="trailer" id="trailer" data-mood="#ff2e6a">
+    <section class="services" id="leistungen" data-mood="#ff4d2e">
 
       <div class="section-head section-head--split">
-        <div><p class="label" data-reveal>Unser Werbefilm</p><h2 data-reveal>Fühlt sich an wie <em>Kino</em>. Ist Werbung.</h2></div>
-        <p data-reveal>Fünf Werbungen, fünf Welten, ein Zuschauer, der nicht wegschaltet. So sieht KI-Werbung von VITAKT aus: für die Bäckerei, den Friseur, das Sportgeschäft, den Handwerker und den Juwelier.</p>
+        <div><p class="label" data-reveal>Was wir machen</p><h2 data-reveal>Werbung aus <em>einer Hand</em>.</h2></div>
+        <p data-reveal>Video, Bild und Anzeige gehören zusammen. Deshalb bekommst du alle drei von uns, abgestimmt aufeinander.</p>
       </div>
-      <button class="reel reel--wide reel--trailer" type="button" data-src="media/vitakt-trailer.mp4" data-title="VITAKT – Der Trailer" data-cursor="Play" data-reveal>
-        <video src="media/vitakt-trailer-preview.mp4" poster="media/vitakt-trailer-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-        <span class="reel__play" aria-hidden="true">▶</span>
-        <span class="reel__meta"><small>Unser Werbefilm · 16:9 · 60 Sekunden</small><strong>Mit Ton ansehen</strong></span>
-      </button>
+      <ul class="core">
+        <li data-reveal><a class="core__card" href="content-video.html" data-cursor="Mehr">
+          <span class="core__media"><img src="media/projekte/lindtal-clip.jpg" alt="Zimmerer auf dem Dachstuhl, Standbild aus einem Werbeclip" width="720" height="1280" loading="lazy" decoding="async"><video class="loop" data-src="media/projekte/lindtal-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+          <span class="core__body"><h3>KI-Werbevideos</h3><p>Spots im Kino-Look für Reels, TikTok und YouTube. Der Einstieg sitzt in den ersten drei Sekunden.</p><span class="chips"><span>9:16 und 16:9</span><span>Hook-Varianten</span><span>Untertitel</span></span></span>
+          <span class="pcard__go" aria-hidden="true">↗</span>
+        </a></li>
+        <li data-reveal><a class="core__card" href="content-video.html" data-cursor="Mehr">
+          <span class="core__media"><img src="media/projekte/soela-desert.jpg" srcset="media/projekte/klein/soela-desert.webp 1100w, media/projekte/soela-desert.jpg 1817w" sizes="(max-width: 900px) 92vw, 30vw" alt="Hand hält ein Serum vor Wüstensand und blauem Himmel" width="1817" height="2272" loading="lazy" decoding="async"></span>
+          <span class="core__body"><h3>Produktbilder</h3><p>Dein Produkt in jeder Welt, die zu ihm passt. Für Shop, Social Media und Anzeigen.</p><span class="chips"><span>Shop</span><span>Feed</span><span>Anzeige</span></span></span>
+          <span class="pcard__go" aria-hidden="true">↗</span>
+        </a></li>
+        <li data-reveal><a class="core__card" href="kampagnen.html" data-cursor="Mehr">
+          <span class="core__media"><img src="media/projekte/lindtal-phone.jpg" srcset="media/projekte/klein/lindtal-phone.webp 1100w, media/projekte/lindtal-phone.jpg 1817w" sizes="(max-width: 900px) 92vw, 30vw" alt="Kurzvideo von der Baustelle auf einem Smartphone" width="1817" height="2272" loading="lazy" decoding="async"></span>
+          <span class="core__body"><h3>Anzeigen schalten</h3><p>Wir bringen Video und Bild dorthin, wo deine Kunden hinschauen, und zeigen dir, was es gebracht hat.</p><span class="chips"><span>Meta</span><span>TikTok</span><span>Google</span></span></span>
+          <span class="pcard__go" aria-hidden="true">↗</span>
+        </a></li>
+      </ul>
+      <p class="also" data-reveal><span>Außerdem</span><a href="marke-design.html">Marke &amp; Design</a><a href="websites.html">Websites</a><a href="social-media.html">Social Media</a><a href="sichtbarkeit-google-ki.html">Google &amp; KI-Sichtbarkeit</a></p>
     </section>
 
     <section class="showreel" id="showreel" data-mood="#ff2e6a">
-      <div class="section-head">
-        <p class="label" data-reveal>Showreel</p>
-        <h2 data-reveal>Kurz, laut, <em>gesehen</em>.</h2>
-        <p data-reveal>Reels, Shorts und Anzeigen im Hochformat. Jedes Video wechselt Welt und Stil, bis das Produkt auftaucht.</p>
+
+      <div class="section-head section-head--split">
+        <div><p class="label" data-reveal>Showreel</p><h2 data-reveal>Kurz, laut, <em>gesehen</em>.</h2></div>
+        <p data-reveal>Reels, Shorts und Anzeigen im Hochformat. Tippe ein Video an, dann läuft es mit Ton.</p>
       </div>
-      <div class="reels" tabindex="0" role="group" aria-label="Videos">
-        <button class="reel" type="button" data-src="media/projekte/soela-clip.mp4" data-title="SOELA: Serum im Morgenlicht" data-cursor="Play">
-          <video src="media/projekte/soela-clip.mp4" poster="media/projekte/soela-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">01</span>
+      <div class="strip">
+        <div class="strip__nav"><button type="button" data-dir="-1" aria-label="Vorherige Videos">←</button><button type="button" data-dir="1" aria-label="Nächste Videos">→</button></div>
+        <div class="reels" tabindex="0" role="group" aria-label="Videos">
+        <button class="reel" type="button" data-src="media/projekte/soela-clip.mp4" data-title="SOELA: Serum im Morgenlicht" data-cursor="Play" aria-label="SOELA: Serum im Morgenlicht abspielen">
+          <img src="media/projekte/soela-clip.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/projekte/soela-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Produktclip · 9:16</small><strong>SOELA: Serum im Morgenlicht</strong></span>
         </button>
-        <button class="reel" type="button" data-src="media/fahrtakt-fahrer.mp4" data-title="Fahrtakt: Telefon und Zettel waren gestern" data-cursor="Play">
-          <video src="media/fahrtakt-fahrer-preview.mp4" poster="media/fahrtakt-fahrer.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">02</span>
+        <button class="reel" type="button" data-src="media/fahrtakt-fahrer.mp4" data-title="Fahrtakt: Telefon und Zettel waren gestern" data-cursor="Play" aria-label="Fahrtakt: Telefon und Zettel waren gestern abspielen">
+          <img src="media/fahrtakt-fahrer.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/fahrtakt-fahrer-preview.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Echtes Projekt · 9:16</small><strong>Fahrtakt: Telefon und Zettel waren gestern</strong></span>
         </button>
-        <button class="reel" type="button" data-src="media/projekte/alven-clip.mp4" data-title="ALVEN: E-Bike durch den Frühling" data-cursor="Play">
-          <video src="media/projekte/alven-clip.mp4" poster="media/projekte/alven-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">03</span>
+        <button class="reel" type="button" data-src="media/projekte/alven-clip.mp4" data-title="ALVEN: E-Bike durch den Frühling" data-cursor="Play" aria-label="ALVEN: E-Bike durch den Frühling abspielen">
+          <img src="media/projekte/alven-clip.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/projekte/alven-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Anzeige · 9:16</small><strong>ALVEN: E-Bike durch den Frühling</strong></span>
         </button>
-        <button class="reel" type="button" data-src="media/glutwerk-kinospot.mp4" data-title="GLUTWERK: Chili-Soße im Kinolook" data-cursor="Play">
-          <video src="media/glutwerk-reel.mp4" poster="media/glutwerk-kampagne-hoch.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">04</span>
+        <button class="reel" type="button" data-src="media/glutwerk-kinospot.mp4" data-title="GLUTWERK: Chili-Soße im Kinolook" data-cursor="Play" aria-label="GLUTWERK: Chili-Soße im Kinolook abspielen">
+          <img src="media/glutwerk-kampagne-hoch.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/glutwerk-reel.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Produktspot · Demo-Marke</small><strong>GLUTWERK: Chili-Soße im Kinolook</strong></span>
         </button>
-        <button class="reel" type="button" data-src="media/projekte/mavero-clip.mp4" data-title="MAVERO: Technik, die man sieht" data-cursor="Play">
-          <video src="media/projekte/mavero-clip.mp4" poster="media/projekte/mavero-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">05</span>
+        <button class="reel" type="button" data-src="media/projekte/mavero-clip.mp4" data-title="MAVERO: Technik, die man sieht" data-cursor="Play" aria-label="MAVERO: Technik, die man sieht abspielen">
+          <img src="media/projekte/mavero-clip.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/projekte/mavero-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Produktclip · 9:16</small><strong>MAVERO: Technik, die man sieht</strong></span>
         </button>
+        </div>
       </div>
       <a class="link-arrow" href="content-video.html" data-reveal>So entstehen unsere Videos <span aria-hidden="true">↗</span></a>
     </section>
@@ -137,10 +161,6 @@
       <div class="manifest__head">
         <p class="label" data-reveal>Haltung</p>
         <p class="manifest__text" data-split>Werbung, auf die man Bock hat.</p>
-      </div>
-      <div class="manifest__side">
-        <p data-reveal>Wir machen Werbung mit KI: Videos und Produktbilder, die aussehen wie aus dem Kino, und Anzeigen, die sie dorthin bringen, wo deine Kunden hinschauen.</p>
-        <a class="btn btn--ghost" href="#kontakt" data-magnetic data-reveal>Let's talk <span aria-hidden="true">↗</span></a>
       </div>
       <ol class="manifest__points">
         <li data-reveal><span>01</span>Keiner klickt weg.</li>
@@ -153,23 +173,23 @@
 
       <div class="section-head section-head--split">
         <div><p class="label" data-reveal>Ausgewählte Projekte</p><h2 data-reveal>Marken im <em>Mittelpunkt</em>.</h2></div>
-        <p data-reveal>Sechs Projekte aus sechs Branchen: vom Etikett über die Website bis zum Kinospot. Jedes zeigt, wie wir denken, gestalten und messen.</p>
+        <p data-reveal>Sechs Konzeptprojekte aus sechs Branchen: vom Etikett über die Website bis zum Kinospot. Jedes zeigt, wie wir denken, gestalten und messen.</p>
       </div>
       <div class="more__grid">
         <a class="pcard " href="projekt-mavero.html" data-industry="maschinenbau" data-areas="marke-und-design websites" data-cursor="Ansehen" data-reveal>
-          <span class="pcard__media"><img src="media/projekte/mavero-key.jpg" alt="" loading="lazy"><video class="pcard__clip" src="media/projekte/mavero-clip.mp4" poster="media/projekte/mavero-clip.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="pcard__media"><img src="media/projekte/mavero-key.jpg" srcset="media/projekte/klein/mavero-key.webp 1100w, media/projekte/mavero-key.jpg 2400w" sizes="(max-width: 900px) 92vw, 32vw" alt="" width="2400" height="1350" loading="lazy" decoding="async"><video class="loop pcard__clip" data-src="media/projekte/mavero-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
           <span class="pcard__industry">Maschinenbau</span>
           <span class="pcard__go" aria-hidden="true">↗</span>
           <span class="pcard__body"><strong>MAVERO</strong><span class="pcard__title">Rebranding und Website für MAVERO Antriebstechnik</span><span class="chips"><span>Marke &amp; Design</span><span>Websites</span></span></span>
         </a>
         <a class="pcard " href="projekt-holzbau-lindtal.html" data-industry="handwerk-und-bau" data-areas="social-media ki-werbevideos-und-bilder" data-cursor="Ansehen" data-reveal>
-          <span class="pcard__media"><img src="media/projekte/lindtal-key.jpg" alt="" loading="lazy"><video class="pcard__clip" src="media/projekte/lindtal-clip.mp4" poster="media/projekte/lindtal-clip.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="pcard__media"><img src="media/projekte/lindtal-key.jpg" srcset="media/projekte/klein/lindtal-key.webp 1100w, media/projekte/lindtal-key.jpg 2400w" sizes="(max-width: 900px) 92vw, 32vw" alt="" width="2400" height="1350" loading="lazy" decoding="async"><video class="loop pcard__clip" data-src="media/projekte/lindtal-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
           <span class="pcard__industry">Handwerk &amp; Bau</span>
           <span class="pcard__go" aria-hidden="true">↗</span>
           <span class="pcard__body"><strong>Holzbau Lindtal</strong><span class="pcard__title">Recruiting über Social Media für Holzbau Lindtal</span><span class="chips"><span>Social Media</span><span>KI-Werbevideos &amp; Bilder</span></span></span>
         </a>
         <a class="pcard " href="projekt-soela.html" data-industry="beauty-und-kosmetik" data-areas="ki-werbevideos-und-bilder kampagnen-und-anzeigen" data-cursor="Ansehen" data-reveal>
-          <span class="pcard__media"><img src="media/projekte/soela-key.jpg" alt="" loading="lazy"><video class="pcard__clip" src="media/projekte/soela-clip.mp4" poster="media/projekte/soela-clip.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="pcard__media"><img src="media/projekte/soela-key.jpg" srcset="media/projekte/klein/soela-key.webp 1100w, media/projekte/soela-key.jpg 2400w" sizes="(max-width: 900px) 92vw, 32vw" alt="" width="2400" height="1350" loading="lazy" decoding="async"><video class="loop pcard__clip" data-src="media/projekte/soela-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
           <span class="pcard__industry">Beauty &amp; Kosmetik</span>
           <span class="pcard__go" aria-hidden="true">↗</span>
           <span class="pcard__body"><strong>SOELA Skin</strong><span class="pcard__title">Produktlaunch für SOELA Skin</span><span class="chips"><span>KI-Werbevideos &amp; Bilder</span><span>Kampagnen &amp; Anzeigen</span></span></span>
@@ -178,10 +198,25 @@
       <a class="btn btn--ghost projects__all" href="projekte.html" data-magnetic>Alle Projekte <span aria-hidden="true">↗</span></a>
     </section>
 
+    <section class="process" id="prozess" data-mood="#9b6bff">
+
+      <div class="section-head section-head--split">
+        <div><p class="label" data-reveal>Ablauf</p><h2 data-reveal>Vom Briefing zur <em>Anzeige</em>.</h2></div>
+        <p data-reveal>Vier Schritte. Du gibst zweimal frei: das Storyboard und das fertige Video.</p>
+      </div>
+      <ol class="steps">
+        <li data-reveal><span class="steps__num">01</span><i>du</i><h3>Briefing</h3><p>Du sagst uns Produkt, Ziel und Zielgruppe. Ein Gespräch reicht.</p></li>
+        <li data-reveal><span class="steps__num">02</span><i>Freigabe</i><h3>Storyboard</h3><p>Du siehst jede Szene und den festen Preis, bevor etwas produziert wird.</p></li>
+        <li data-reveal><span class="steps__num">03</span><i>KI</i><h3>Produktion</h3><p>Werbevideo und Bilder entstehen mit KI. Dazu kommen Schnitt, Ton und Untertitel.</p></li>
+        <li data-reveal><span class="steps__num">04</span><i class="is-live">live</i><h3>Anzeige live</h3><p>Wir schalten auf Meta, TikTok und Google und zeigen dir, was es gebracht hat.</p></li>
+      </ol>
+    </section>
+
     <section class="packages" id="angebote" data-mood="#9b6bff">
-      <div class="section-head">
-        <p class="label" data-reveal>Angebote</p>
-        <h2 data-reveal>Drei Arten, mit uns zu <em>starten</em>.</h2>
+
+      <div class="section-head section-head--split">
+        <div><p class="label" data-reveal>Angebote</p><h2 data-reveal>Drei Arten, mit uns zu <em>starten</em>.</h2></div>
+        <p data-reveal>Du bekommst nach dem ersten Gespräch ein Angebot mit festem Preis. Vorher kostet es dich nichts.</p>
       </div>
       <div class="packages__grid">
         <article class="package" data-reveal>
@@ -189,7 +224,7 @@
           <h3>Sichtbarkeits-Check</h3>
           <p>Wir prüfen, wo dein Unternehmen heute auftaucht, und sagen dir, was als Erstes zu tun ist.</p>
           <ul><li>Analyse von Google, KI-Assistenten und Social Media</li><li>Maßnahmenplan nach Aufwand und Wirkung sortiert</li><li>Gespräch zu den Ergebnissen</li></ul>
-          <p class="package__price">Festpreis nach dem Erstgespräch</p>
+          <p class="package__price">Fester Preis nach dem Erstgespräch</p>
           <a class="btn btn--ghost" href="#kontakt" data-topic="Sichtbarkeits-Check">Check anfragen <span aria-hidden="true">↗</span></a>
         </article>
         <article class="package package--featured" data-reveal>
@@ -197,7 +232,7 @@
           <h3>Content im Takt</h3>
           <p>Dein laufender Auftritt: geplant, produziert und veröffentlicht, mit einem Bericht am Monatsende.</p>
           <ul><li>Redaktionsplan für vier Wochen</li><li>Kurzvideos und Beiträge im Look deiner Marke</li><li>Veröffentlichung und Community</li><li>Monatsbericht mit nächsten Schritten</li></ul>
-          <p class="package__price">Festpreis nach dem Erstgespräch</p>
+          <p class="package__price">Fester Preis nach dem Erstgespräch</p>
           <a class="btn" href="#kontakt" data-topic="Content im Takt">Takt starten <span aria-hidden="true">↗</span></a>
         </article>
         <article class="package" data-reveal>
@@ -205,117 +240,57 @@
           <h3>Kampagne</h3>
           <p>Für ein Produkt, ein Angebot oder einen Start: alles von der Idee bis zur Auswertung.</p>
           <ul><li>Leitidee und Kampagnenvideos</li><li>Landingpage mit einem Ziel</li><li>Anzeigen auf Meta, Google, TikTok</li><li>Auswertung nach der Laufzeit</li></ul>
-          <p class="package__price">Festpreis nach dem Erstgespräch</p>
+          <p class="package__price">Fester Preis nach dem Erstgespräch</p>
           <a class="btn btn--ghost" href="#kontakt" data-topic="Kampagne">Kampagne planen <span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </section>
 
-    <section class="stats" id="zahlen">
-      <div class="section-head">
-        <p class="label" data-reveal>Messbar</p>
-        <h2 data-reveal>Leistung, die man <em>messen</em> kann.</h2>
-        <p data-reveal>Jede Maßnahme bekommt vor dem Start eine Kennzahl. Am Monatsende siehst du, ob sie erreicht wurde.</p>
-      </div>
-      <div class="stats__chart" data-reveal>
-        <svg viewBox="0 0 1200 360" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6ff3d" stop-opacity=".35"/><stop offset="1" stop-color="#c6ff3d" stop-opacity="0"/></linearGradient></defs>
-          <path class="stats__area" fill="url(#fill)" d="M0 330C120 322 180 300 280 292s150 12 250-30 140-34 230-90 150-40 220-96 140-52 220-76V360H0Z"/>
-          <path class="stats__line" pathLength="1" d="M0 330C120 322 180 300 280 292s150 12 250-30 140-34 230-90 150-40 220-96 140-52 220-76"/>
-        </svg>
-        <span class="stats__tag">Reichweite ↗</span>
-      </div>
-      <dl class="stats__grid">
-        <div data-reveal><dd><span data-count="1">1</span></dd><dt>fester Ansprechpartner für alles</dt></div>
-        <div data-reveal><dd><span data-count="3">3</span></dd><dt>Formate aus einer Hand: Werbevideo, Produktbild, Anzeige</dt></div>
-        <div data-reveal><dd><span data-count="24">24</span> h</dd><dt>bis zur Antwort auf deine Anfrage, werktags</dt></div>
-        <div data-reveal><dd><span data-count="0">0</span></dd><dt>Fachchinesisch in unseren Berichten</dt></div>
-      </dl>
-    </section>
-
-    <section class="process" id="prozess">
-
-      <div class="section-head section-head--split">
-        <div><p class="label" data-reveal>Ablauf</p><h2 data-reveal>Klarer Prozess, starke <em>Ergebnisse</em>.</h2></div>
-        <p data-reveal>Vier Schritte, feste Ansprechpartner, keine Überraschungen. Jede Maßnahme bekommt vor dem Start ein Ziel.</p>
-      </div>
-      <ol class="rows">
-        <li data-reveal><span>01</span><h3>Zuhören</h3><p>Angebot, Markt und Zielgruppe verstehen, bevor ein einziger Beitrag entsteht.</p><small>Start</small></li>
-        <li data-reveal><span>02</span><h3>Zuspitzen</h3><p>Markenkern, Leitidee und ein Plan für jeden Kanal, mit Kennzahl.</p><small>Plan</small></li>
-        <li data-reveal><span>03</span><h3>Zünden</h3><p>Gestalten, produzieren, veröffentlichen, Kampagnen starten.</p><small>Umsetzung</small></li>
-        <li data-reveal><span>04</span><h3>Zulegen</h3><p>Messen und nachschärfen. Was wirkt, bekommt mehr Budget.</p><small>laufend</small></li>
-      </ol>
-      <div class="flow" data-reveal aria-label="Vom Briefing zur Anzeige">
-        <div class="flow__card"><b>Briefing</b><span>Produkt, Ziel, Zielgruppe</span><i>du</i></div>
-        <div class="flow__card"><b>Storyboard</b><span>Szenen und Kosten vorab</span><i>Freigabe</i></div>
-        <div class="flow__card"><b>Werbevideo</b><span>KI-Produktion, Schnitt, Ton</span><i>KI</i></div>
-        <div class="flow__card"><b>Anzeige live</b><span>Meta, TikTok, Google</span><i class="is-live">live</i></div>
-        <svg class="flow__line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10H1000"/></svg>
-      </div>
-    </section>
-
-    <section class="services" id="leistungen" data-mood="#ff4d2e">
-
-      <div class="section-head section-head--split">
-        <div><p class="label" data-reveal>Was wir machen</p><h2 data-reveal>Unsere <em>Leistungen</em>.</h2></div>
-        <p data-reveal>Im Mittelpunkt stehen Werbevideos und Produktbilder, die mit KI entstehen. Dazu schalten wir die Anzeigen und bauen auf Wunsch Marke und Website drumherum.</p>
-      </div>
-      <ul class="folders">
-        <li data-reveal><a class="folder" href="content-video.html" style="--g:#ff4d2e" data-cursor="Mehr">
-          <span class="folder__tab">KI-WERBEVIDEOS</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>KI-Werbevideos &amp; Bilder</h3><p>Werbevideos, Produktbilder, Reels</p>
-        </a></li>
-        <li data-reveal><a class="folder" href="kampagnen.html" style="--g:#ffb02e" data-cursor="Mehr">
-          <span class="folder__tab">KAMPAGNEN</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>Kampagnen &amp; Anzeigen</h3><p>Idee bis Auswertung</p>
-        </a></li>
-        <li data-reveal><a class="folder" href="marke-design.html" style="--g:#4a7dff" data-cursor="Mehr">
-          <span class="folder__tab">MARKE</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>Marke &amp; Design</h3><p>Identität &amp; Gestaltung</p>
-        </a></li>
-        <li data-reveal><a class="folder" href="websites.html" style="--g:#9b6bff" data-cursor="Mehr">
-          <span class="folder__tab">WEBSITES</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>Websites</h3><p>Digitale Auftritte</p>
-        </a></li>
-        <li data-reveal><a class="folder" href="social-media.html" style="--g:#ff2e6a" data-cursor="Mehr">
-          <span class="folder__tab">SOCIAL</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>Social Media</h3><p>Plattformen &amp; Community</p>
-        </a></li>
-        <li data-reveal><a class="folder" href="sichtbarkeit-google-ki.html" style="--g:#3fc1a5" data-cursor="Mehr">
-          <span class="folder__tab">GOOGLE</span>
-          <span class="folder__glow" aria-hidden="true"></span>
-          <span class="folder__icon" aria-hidden="true">✳</span>
-          <h3>Google &amp; KI-Sichtbarkeit</h3><p>Google, Maps, KI-Antworten</p>
-        </a></li>
-      </ul>
-    </section>
-
-    <section class="boost" id="boost" data-mood="#ff4d2e">
-      <div class="boost__copy">
+    <section class="planner" id="fahrplan" data-mood="#ff4d2e">
+      <div class="planner__copy">
         <p class="label" data-reveal>Probier's aus</p>
-        <h2 data-reveal>Wie fühlt sich <em>Reichweite</em> an?</h2>
-        <p data-reveal>Drück den Knopf. Jeder Klick ist ein Impuls, und jeder wirkt stärker als der davor.</p>
+        <h2 data-reveal>Dein Fahrplan in <em>drei Klicks</em>.</h2>
+        <p data-reveal>Beantworte drei Fragen. Du siehst sofort, womit wir bei dir anfangen würden. Das ist ein Vorschlag und noch kein Angebot.</p>
+        <form class="planner__form" aria-label="Fahrplan zusammenstellen">
+          <fieldset class="pick"><legend>Was bewirbst du?</legend><div class="pick__opts"><label><input type="radio" name="was" value="produkt" checked><span>Ein Produkt</span></label><label><input type="radio" name="was" value="dienst"><span>Eine Dienstleistung</span></label><label><input type="radio" name="was" value="laden"><span>Laden oder Lokal</span></label><label><input type="radio" name="was" value="jobs"><span>Freie Stellen</span></label></div></fieldset>
+          <fieldset class="pick"><legend>Wo stehst du heute?</legend><div class="pick__opts"><label><input type="radio" name="stand" value="null" checked><span>Ich fange bei null an</span></label><label><input type="radio" name="stand" value="poste"><span>Ich poste, aber es bringt wenig</span></label><label><input type="radio" name="stand" value="ads"><span>Ich schalte schon Anzeigen</span></label></div></fieldset>
+          <fieldset class="pick"><legend>Wie willst du starten?</legend><div class="pick__opts"><label><input type="radio" name="takt" value="test" checked><span>Erst einmal testen</span></label><label><input type="radio" name="takt" value="dauer"><span>Dauerhaft sichtbar sein</span></label></div></fieldset>
+        </form>
       </div>
-      <div class="boost__stage" data-reveal>
-        <div class="boost__meter">
-          <div class="boost__readout">
-            <span class="boost__level" aria-live="polite">Warm-up</span>
-            <output class="boost__value">0</output>
-            <span class="boost__unit">erreichte Menschen</span>
-          </div>
-          <div class="boost__bar"><span></span></div>
-        </div>
-        <button class="boost__btn" type="button"><span>BOOST</span></button>
+      <div class="planner__card" data-reveal aria-live="polite">
+        <p class="planner__kicker">Dein Fahrplan</p>
+        <h3 class="planner__title"></h3>
+        <ol class="planner__list"></ol>
+        <dl class="planner__facts">
+          <div><dt>Erster Schritt</dt><dd data-plan="start"></dd></div>
+          <div><dt>Woran wir es messen</dt><dd data-plan="kpi"></dd></div>
+          <div><dt>Passendes Angebot</dt><dd data-plan="paket"></dd></div>
+        </dl>
+        <a class="btn btn--primary planner__go" href="#kontakt">Mit diesem Plan anfragen <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="about" id="ueber">
+      <div class="about__photo" data-reveal><img src="media/riad-chowdhury.webp" alt="Riad Chowdhury" loading="lazy" width="640" height="800"></div>
+      <div class="about__copy">
+        <p class="label" data-reveal>Dein Ansprechpartner</p>
+        <h2 data-reveal>Eine Person, die <em>dranbleibt</em>.</h2>
+        <p data-reveal>Bei VITAKT sprichst du vom ersten Gespräch bis zum Monatsbericht mit demselben Menschen: dem, der deine Kampagne plant und umsetzt. Rückfragen landen direkt dort, wo die Arbeit entsteht.</p>
+        <p class="about__name" data-reveal>Riad Chowdhury <small>Gründer &amp; dein Ansprechpartner</small></p>
+        <a class="btn btn--ghost" href="#kontakt" data-magnetic data-reveal>Schreib mir <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="guide" id="ratgeber">
+
+      <div class="section-head section-head--split">
+        <div><p class="label" data-reveal>Ratgeber</p><h2 data-reveal>Wissen zum <em>Mitnehmen</em>.</h2></div>
+        <p data-reveal>Kurze Anleitungen, die mit der Antwort beginnen.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="ratgeber-ki-antworten.html" data-reveal data-cursor="Lesen"><p class="label">4 Min. Lesezeit</p><h3>Wie dein Unternehmen in KI-Antworten auftaucht</h3><p>Was ChatGPT, Gemini und Perplexity brauchen, um ein Unternehmen zu nennen, und welche fünf Schritte du selbst gehen kannst.</p><span class="card__arrow" aria-hidden="true">↗</span></a>
+        <a class="card" href="ratgeber-hook.html" data-reveal data-cursor="Lesen"><p class="label">3 Min. Lesezeit</p><h3>Die ersten drei Sekunden: So baust du einen Hook</h3><p>Der Aufbau eines Kurzvideos von der ersten Sekunde bis zum Handlungsaufruf, mit vier Einstiegen zum Ausprobieren.</p><span class="card__arrow" aria-hidden="true">↗</span></a>
+        <a class="card" href="ratgeber-landingpage.html" data-reveal data-cursor="Lesen"><p class="label">3 Min. Lesezeit</p><h3>Eine Kampagne, eine Seite, ein Ziel</h3><p>Warum eine Kampagne ihre eigene Landingpage braucht und was auf dieser Seite stehen muss.</p><span class="card__arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -324,27 +299,6 @@
       <h2 data-reveal>Wie sichtbar bist du <em>heute</em>?</h2>
       <p data-reveal>Zehn Fragen, zwei Minuten: Der Check zeigt dir, wo du bei Google, in KI-Antworten und auf Social Media stehst.</p>
       <a class="btn" href="check.html" data-magnetic data-reveal>Gratis-Check starten <span aria-hidden="true">↗</span></a>
-    </section>
-    <section class="about" id="ueber">
-      <div class="about__photo" data-reveal><img src="media/riad-chowdhury.webp" alt="Riad Chowdhury" loading="lazy"></div>
-      <div class="about__copy">
-        <p class="label" data-reveal>Dein Ansprechpartner</p>
-        <h2 data-reveal>Eine Person, die <em>dranbleibt</em>.</h2>
-        <p data-reveal>Bei VITAKT sprichst du vom ersten Gespräch bis zum Monatsbericht mit demselben Menschen: dem, der deine Kampagne plant und umsetzt. Rückfragen landen direkt dort, wo die Arbeit entsteht.</p>
-        <p class="about__name" data-reveal>Riad Chowdhury <small>Gründer &amp; dein Ansprechpartner</small></p>
-      </div>
-    </section>
-
-    <section class="guide" id="ratgeber">
-      <div class="section-head">
-        <p class="label" data-reveal>Ratgeber</p>
-        <h2 data-reveal>Wissen zum <em>Mitnehmen</em>.</h2>
-      </div>
-      <div class="cards">
-        <a class="card" href="ratgeber-ki-antworten.html" data-reveal data-cursor="Lesen"><p class="label">4 Min. Lesezeit</p><h3>Wie dein Unternehmen in KI-Antworten auftaucht</h3><p>Was ChatGPT, Gemini und Perplexity brauchen, um ein Unternehmen zu nennen, und welche fünf Schritte du selbst gehen kannst.</p><span class="card__arrow" aria-hidden="true">↗</span></a>
-        <a class="card" href="ratgeber-hook.html" data-reveal data-cursor="Lesen"><p class="label">3 Min. Lesezeit</p><h3>Die ersten drei Sekunden: So baust du einen Hook</h3><p>Der Aufbau eines Kurzvideos von der ersten Sekunde bis zum Handlungsaufruf, mit vier Einstiegen zum Ausprobieren.</p><span class="card__arrow" aria-hidden="true">↗</span></a>
-        <a class="card" href="ratgeber-landingpage.html" data-reveal data-cursor="Lesen"><p class="label">3 Min. Lesezeit</p><h3>Eine Kampagne, eine Seite, ein Ziel</h3><p>Warum eine Kampagne ihre eigene Landingpage braucht und was auf dieser Seite stehen muss.</p><span class="card__arrow" aria-hidden="true">↗</span></a>
-      </div>
     </section>
 
     <section class="faq" aria-labelledby="faq-h">
@@ -371,16 +325,16 @@
         <a class="contact__phone" href="tel:+491747619535" data-reveal>0174 761 95 35</a>
       </div>
       <form class="form" data-reveal aria-label="Anfrage" novalidate>
-        <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-company">Unternehmen</label><input id="f-company" name="company" autocomplete="organization"></div>
-        <div class="field"><label for="f-email">E-Mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="f-topic">Worum geht es?</label>
-          <select id="f-topic" name="topic">
-            <option>KI-Werbevideo</option><option>Produktbilder</option><option>Anzeigen schalten</option><option>Marke &amp; Design</option><option>Website</option><option>Social Media</option><option>Google &amp; KI-Sichtbarkeit</option><option>Noch unklar</option>
-          </select></div>
-        <div class="field field--wide"><label for="f-msg">Was willst du bewerben? <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
-        <button class="btn" type="submit" data-magnetic>Anfrage senden <span aria-hidden="true">↗</span></button>
-        <p class="form__status" role="status" aria-live="polite"></p>
+        <fieldset class="pick field--wide"><legend>Worum geht es?</legend>
+          <div class="pick__opts"><label><input type="radio" name="topic" value="Werbevideo" checked><span>Werbevideo</span></label><label><input type="radio" name="topic" value="Produktbilder"><span>Produktbilder</span></label><label><input type="radio" name="topic" value="Anzeigen"><span>Anzeigen</span></label><label><input type="radio" name="topic" value="Website"><span>Website</span></label><label><input type="radio" name="topic" value="Marke &amp; Design"><span>Marke &amp; Design</span></label><label><input type="radio" name="topic" value="Noch unklar"><span>Noch unklar</span></label></div>
+        </fieldset>
+        <div class="field field--wide"><label for="f-msg">Was willst du bewerben? <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required aria-describedby="f-msg-e" placeholder="Zum Beispiel: unser neues Mittagsangebot, ab März, vor allem auf Instagram"></textarea><small class="field__err" id="f-msg-e">Schreib uns kurz, worum es geht.</small></div>
+        <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-e" enterkeyhint="next"><small class="field__err" id="f-name-e">Wie dürfen wir dich ansprechen?</small></div>
+        <div class="field"><label for="f-email">E-Mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="f-email-e" enterkeyhint="next"><small class="field__err" id="f-email-e">Bitte eine gültige E-Mail-Adresse, damit wir antworten können.</small></div>
+        <div class="field field--wide"><label for="f-company">Unternehmen <span class="field__opt">freiwillig</span></label><input id="f-company" name="company" autocomplete="organization" enterkeyhint="send"></div>
+        <button class="btn btn--primary" type="submit" data-magnetic>Anfrage senden <span aria-hidden="true">↗</span></button>
+        <p class="form__note">Antwort innerhalb von 24 Stunden, werktags. Kein Newsletter.</p>
+        <div class="form__status" role="status" aria-live="polite"></div>
       </form>
     </section>
   </main>
@@ -396,7 +350,7 @@
         <p>Marketing &amp; Content, das gefunden wird</p>
       </div>
     </div>
-    <div class="footer__legal"><span>© <span id="year">2026</span> VITAKT · ein Angebot von <a href="https://riadsweb.de" rel="noopener">riadsweb</a></span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <div class="footer__legal"><span>© <span id="year">2026</span> VITAKT · ein Angebot von <a href="https://riadsweb.de" rel="noopener">riadsweb</a></span><button class="motion-toggle" type="button" aria-pressed="true"><span class="motion-toggle__dot"></span>Animationen</button><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
   </footer>
   <dialog class="player" id="player" aria-label="Video" closedby="any">
     <form method="dialog"><button class="player__close" aria-label="Schließen">Schließen ✕</button></form>

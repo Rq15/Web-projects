@@ -18,7 +18,6 @@
   const toggle = $('.motion-toggle');
   if (reduced) root.classList.add('still');
   if (toggle) {
-    toggle.hidden = reduced;
     toggle.addEventListener('click', () => {
       const still = root.classList.toggle('still');
       toggle.setAttribute('aria-pressed', String(!still));
@@ -35,13 +34,16 @@
     setTimeout(() => loader.classList.add('is-done'), 1400);
   };
   // Wer per Anker (#kontakt) oder mit reduzierter Bewegung kommt, sieht keinen Ladebildschirm
-  if (!loader || reduced || location.hash) {
+  let seen = false;
+  try { seen = !!sessionStorage.getItem('vitakt-seen'); sessionStorage.setItem('vitakt-seen', '1'); } catch { /* Speicher gesperrt: Ladebildschirm läuft jedes Mal */ }
+  // Ladebildschirm nur beim ersten Besuch der Sitzung
+  if (!loader || reduced || location.hash || seen) {
     loader?.classList.add('is-opening', 'is-done');
     document.body.classList.add('is-loaded');
   } else {
     const count = $('.loader__count');
     const words = $$('.loader__worlds span');
-    const DURATION = 1700;
+    const DURATION = 1000;
     const start = performance.now();
     let shown = -1;
     const tick = (now) => {
@@ -58,7 +60,7 @@
         setTimeout(() => loader.removeAttribute('data-glitch'), 90);
       }
       if (p < 1) requestAnimationFrame(tick);
-      else setTimeout(finishLoading, 380);
+      else setTimeout(finishLoading, 200);
     };
     requestAnimationFrame(tick);
   }
@@ -191,6 +193,20 @@ void main(){
 
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- Kopfzeile: fester Hintergrund ab dem ersten Scrollen, weg beim Runterscrollen ---------- */
+  const navBar = $('.nav');
+  if (navBar) {
+    let lastY = scrollY;
+    const onScroll = () => {
+      const y = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight));
+      navBar.classList.toggle('is-solid', y > 24);
+      if (y !== lastY) navBar.classList.toggle('is-hidden', y > lastY && y > navBar.offsetHeight * 2 && !$('#menu:popover-open'));
+      lastY = y;
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
 
   /* ---------- Menü schließt nach Auswahl ---------- */
   const menu = $('#menu');
@@ -536,6 +552,8 @@ void main(){
   $$('[data-topic]').forEach((a) => a.addEventListener('click', () => {
     const msg = $('#f-msg');
     if (msg && !msg.value) msg.value = `Interesse an: ${a.dataset.topic}\n\n`;
+    const pick = $$('form.form input[name="topic"]').find((r) => r.value === 'Noch unklar');
+    if (pick && a.closest('.package')) pick.checked = true;
   }));
 
   /* ---------- Kontaktformular ---------- */
@@ -568,7 +586,13 @@ void main(){
       // Ohne Formular-Dienst: fertige E-Mail im Mailprogramm öffnen
       const body = `Name: ${data.name}\nUnternehmen: ${data.company || '–'}\nE-Mail: ${data.email}\nThema: ${data.topic}\n\n${data.message}`;
       location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Anfrage: ' + data.topic)}&body=${encodeURIComponent(body)}`;
-      say(`Dein Mailprogramm öffnet sich mit der fertigen Nachricht. Falls nicht: ${EMAIL}`);
+      say(`Dein Mailprogramm öffnet sich mit der fertigen Nachricht. Falls nicht, kopiere sie und schick sie an ${EMAIL}.`);
+      const copy = Object.assign(document.createElement('button'), { type: 'button', className: 'form__copy', textContent: 'Nachricht kopieren' });
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(body); copy.textContent = 'Kopiert'; }
+        catch { copy.textContent = 'Kopieren hat nicht geklappt'; }
+      });
+      status.append(copy);
     });
     form.addEventListener('input', (e) => {
       if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.setAttribute('aria-invalid', 'false');
@@ -661,19 +685,84 @@ void main(){
   }
 
 
-  // Werbeclips in Projektkarten: laufen nur, solange sie sichtbar sind
-  const clips = document.querySelectorAll('.pcard__clip');
-  if (clips.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const clipIo = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        const v = e.target;
-        if (e.isIntersecting) {
-          if (v.preload === 'none') v.preload = 'auto';
-          v.play().then(() => v.classList.add('is-playing')).catch(() => {});
-        } else { v.pause(); }
-      });
-    }, { threshold: 0.35 });
-    clips.forEach((v) => clipIo.observe(v));
+  /* ---------- Stumme Schleifenvideos: laden und laufen nur, solange sie im Bild sind ---------- */
+  const loops = $$('video.loop');
+  if (loops.length && !(navigator.connection && navigator.connection.saveData)) {
+    const narrow = matchMedia('(max-width: 700px)').matches;
+    const start = (v) => {
+      if (isStill()) return;
+      if (!v.getAttribute('src')) v.src = (narrow && v.dataset.srcSmall) || v.dataset.src;
+      v.play().then(() => v.classList.add('is-playing')).catch(() => {});
+    };
+    const seenNow = new WeakSet();
+    const loopIo = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { seenNow.add(e.target); start(e.target); }
+        else { seenNow.delete(e.target); e.target.pause(); }
+      }
+    }, { threshold: 0.2 });
+    loops.forEach((v) => loopIo.observe(v));
+    motionListeners.push((on) => loops.forEach((v) => { if (on && seenNow.has(v)) start(v); else v.pause(); }));
+  }
+
+  /* ---------- Videoreihe: Pfeile blättern, Wischen und Tastatur bleiben wie gewohnt ---------- */
+  $$('.strip').forEach((strip) => {
+    const track = $('.reels', strip);
+    const btns = $$('.strip__nav button', strip);
+    const step = () => {
+      const first = track.firstElementChild;
+      return first ? (first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || '16')) * 2 : track.clientWidth;
+    };
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      btns[0].setAttribute('aria-disabled', String(track.scrollLeft < 4));
+      btns[1].setAttribute('aria-disabled', String(track.scrollLeft > max - 4));
+      strip.classList.toggle('is-static', max < 4);
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-disabled') === 'true') return;
+      track.scrollBy({ left: step() * Number(b.dataset.dir), behavior: reduced ? 'auto' : 'smooth' });
+    }));
+    track.addEventListener('scroll', sync, { passive: true });
+    new ResizeObserver(sync).observe(track);
+  });
+
+  /* ---------- Fahrplan: drei Antworten ergeben einen Vorschlag ---------- */
+  const planForm = $('.planner__form');
+  if (planForm) {
+    const WAS = {
+      produkt: { title: 'Dein Produkt als Hauptfigur', steps: ['Werbevideo im Hochformat, 15 bis 20 Sekunden', 'Produktbilder für Shop und Feed', 'Anzeigen auf Instagram und TikTok'], kpi: 'Verkäufe und Kosten pro Kauf', topic: 'Werbevideo' },
+      dienst: { title: 'Ein Problem zeigen, das du löst', steps: ['Werbevideo, das ein Problem deiner Kunden zeigt', 'Landingpage mit einem einzigen Ziel', 'Anzeigen auf Instagram und Google'], kpi: 'Anfragen und Kosten pro Anfrage', topic: 'Werbevideo' },
+      laden: { title: 'Die Nachbarschaft neugierig machen', steps: ['Kurzvideo, das Lust auf einen Besuch macht', 'Bilder für Google-Profil und Feed', 'Anzeigen im Umkreis deines Standorts'], kpi: 'Anrufe, Routenanfragen und Reservierungen', topic: 'Anzeigen' },
+      jobs: { title: 'Zeigen, wie es bei euch ist', steps: ['Recruiting-Video im Hochformat', 'Bewerbungsseite, in einer Minute ausgefüllt', 'Anzeigen auf Instagram und TikTok'], kpi: 'Bewerbungen pro Monat', topic: 'Werbevideo' },
+    };
+    const STAND = {
+      null: 'Wir starten mit einem Video und einer Anzeige und sehen, was ankommt.',
+      poste: 'Wir schauen uns deine letzten Beiträge an und bauen daraus ein Video mit stärkerem Einstieg.',
+      ads: 'Wir testen neue Videos gegen deine laufenden Anzeigen. Die bessere Version bekommt das Budget.',
+    };
+    const TAKT = { test: 'Kampagne', dauer: 'Content im Takt' };
+    const card = $('.planner__card');
+    let plan = null;
+    const render = () => {
+      const a = Object.fromEntries(new FormData(planForm));
+      const w = WAS[a.was];
+      plan = { ...w, start: STAND[a.stand], paket: TAKT[a.takt] };
+      $('.planner__title', card).textContent = w.title;
+      $('.planner__list', card).replaceChildren(...w.steps.map((s) => Object.assign(document.createElement('li'), { textContent: s })));
+      $('[data-plan="start"]', card).textContent = plan.start;
+      $('[data-plan="kpi"]', card).textContent = plan.kpi;
+      $('[data-plan="paket"]', card).textContent = plan.paket;
+    };
+    planForm.addEventListener('change', render);
+    planForm.addEventListener('submit', (e) => e.preventDefault());
+    render();
+    $('.planner__go', card).addEventListener('click', () => {
+      const msg = $('#f-msg');
+      if (msg) msg.value = `Mein Fahrplan von der Webseite:\n${plan.steps.map((s) => '· ' + s).join('\n')}\nMessen an: ${plan.kpi}\nAngebot: ${plan.paket}\n\nDazu noch: `;
+      const radio = $$('form.form input[name="topic"]').find((r) => r.value === plan.topic);
+      if (radio) radio.checked = true;
+    });
   }
 
   // Wechselndes Wort im Hero mit Schreibmaschinen-Effekt

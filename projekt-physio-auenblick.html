@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://vitakt.riadsweb.de/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vitakt-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://vitakt.riadsweb.de/"},{"@type":"ListItem","position":2,"name":"Projekte","item":"https://vitakt.riadsweb.de/projekte.html"},{"@type":"ListItem","position":3,"name":"Physio Auenblick","item":"https://vitakt.riadsweb.de/projekt-physio-auenblick.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Website und Sichtbarkeit für Physio Auenblick","description":"Freies Konzeptprojekt: Die Marke ist erfunden. Es zeigt, wie wir an eine solche Aufgabe herangehen.","dateCreated":"2026","creator":{"@type":"Organization","name":"VITAKT"},"keywords":"Websites, Google & KI-Sichtbarkeit"}</script>
@@ -27,6 +27,7 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="progress"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <a class="skip" href="#top">Zum Inhalt</a>
 
   <header class="nav">
     <a class="nav__logo" href="index.html" aria-label="VITAKT – zur Startseite" data-magnetic><svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg>VITAKT</a>
@@ -34,21 +35,22 @@
       <button class="nav__menu-btn" type="button" popovertarget="menu" aria-label="Menü">Menü</button>
       <ul class="nav__links" id="menu" popover>
         <li><a href="index.html#leistungen">Leistungen</a></li>
-        <li><a href="projekte.html">Projekte</a></li>
+        <li><a href="projekte.html" aria-current="page">Projekte</a></li>
         <li><a href="index.html#showreel">Showreel</a></li>
         <li><a href="index.html#angebote">Angebote</a></li>
         <li><a href="ratgeber.html">Ratgeber</a></li>
+        <li class="nav__only-menu"><a href="check.html">Gratis-Check</a></li>
+        <li class="nav__only-menu"><a href="index.html#kontakt">Kontakt</a></li>
       </ul>
     </nav>
     <div class="nav__right">
-      <button class="motion-toggle" type="button" aria-pressed="true" title="Animationen an/aus"><span class="motion-toggle__dot"></span>Motion</button>
       <a class="btn btn--small" href="index.html#kontakt" data-magnetic>Projekt starten</a>
     </div>
   </header>
-  <main id="top">
+  <main id="top" tabindex="-1">
 
     <section class="case-hero" style="--c:#3fc1a5;--ci:#06231d" data-mood="#3fc1a5">
-      <div class="case-hero__media"><img src="media/projekte/physio-key.jpg" alt="" fetchpriority="high"></div>
+      <div class="case-hero__media"><img src="media/projekte/physio-key.jpg" srcset="media/projekte/klein/physio-key.webp 1100w, media/projekte/physio-key.jpg 2400w" sizes="100vw" alt="" width="2400" height="1350" fetchpriority="high"></div>
       <div class="case-hero__copy">
         <nav class="crumbs" aria-label="Brotkrumen"><a href="index.html">Start</a><span aria-hidden="true">/</span><a href="projekte.html">Projekte</a><span aria-hidden="true">/</span><span aria-current="page">Physio Auenblick</span></nav>
         <p class="label">Physio Auenblick</p>
@@ -70,10 +72,10 @@
         <p class="case-side__note">Freies Konzeptprojekt: Die Marke ist erfunden. Es zeigt, wie wir an eine solche Aufgabe herangehen.</p>
       </aside>
       <div class="case-media">
-          <figure class="cmedia" data-reveal><img src="media/projekte/physio-key.jpg" alt="Heller Behandlungsraum mit Petrol-Akzent" loading="lazy"></figure>
-          <figure class="cmedia cmedia--clip" data-reveal><button class="reel cmedia__video" type="button" data-src="media/projekte/physio-clip.mp4" data-title="Physio Auenblick" data-cursor="Play"><video src="media/projekte/physio-clip.mp4" poster="media/projekte/physio-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="reel__play" aria-hidden="true">▶</span><span class="cmedia__tag">Werbeclip · 9:16</span></button></figure>
-          <figure class="cmedia cmedia--half" data-reveal><img src="media/projekte/physio-booking.jpg" alt="Online-Terminbuchung auf dem Smartphone" loading="lazy"></figure>
-          <figure class="cmedia cmedia--half" data-reveal><img src="media/projekte/physio-web.jpg" alt="Neue Website auf dem Tablet: „Wieder schmerzfrei bewegen.“" loading="lazy"></figure>
+          <figure class="cmedia" data-reveal><img src="media/projekte/physio-key.jpg" srcset="media/projekte/klein/physio-key.webp 1100w, media/projekte/physio-key.jpg 2400w" sizes="(max-width: 900px) 92vw, 70vw" alt="Heller Behandlungsraum mit Petrol-Akzent" width="2400" height="1350" loading="lazy" decoding="async"></figure>
+          <figure class="cmedia cmedia--clip" data-reveal><button class="reel cmedia__video" type="button" data-src="media/projekte/physio-clip.mp4" data-title="Physio Auenblick" data-cursor="Play"><img src="media/projekte/physio-clip.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/projekte/physio-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="reel__play" aria-hidden="true">▶</span><span class="cmedia__tag">Werbeclip · 9:16</span></button></figure>
+          <figure class="cmedia cmedia--half" data-reveal><img src="media/projekte/physio-booking.jpg" srcset="media/projekte/klein/physio-booking.webp 1100w, media/projekte/physio-booking.jpg 1817w" sizes="(max-width: 560px) 92vw, 36vw" alt="Online-Terminbuchung auf dem Smartphone" width="1817" height="2272" loading="lazy" decoding="async"></figure>
+          <figure class="cmedia cmedia--half" data-reveal><img src="media/projekte/physio-web.jpg" srcset="media/projekte/klein/physio-web.webp 1100w, media/projekte/physio-web.jpg 1817w" sizes="(max-width: 560px) 92vw, 36vw" alt="Neue Website auf dem Tablet: „Wieder schmerzfrei bewegen.“" width="1817" height="2272" loading="lazy" decoding="async"></figure>
       </div>
     </section>
     <section class="more">
@@ -84,19 +86,19 @@
       </div>
       <div class="more__grid">
         <a class="pcard " href="projekt-alven.html" data-industry="e-commerce" data-areas="kampagnen-und-anzeigen ki-werbevideos-und-bilder websites" data-cursor="Ansehen" data-reveal>
-          <span class="pcard__media"><img src="media/projekte/alven-key.jpg" alt="" loading="lazy"><video class="pcard__clip" src="media/projekte/alven-clip.mp4" poster="media/projekte/alven-clip.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="pcard__media"><img src="media/projekte/alven-key.jpg" srcset="media/projekte/klein/alven-key.webp 1100w, media/projekte/alven-key.jpg 2400w" sizes="(max-width: 900px) 92vw, 32vw" alt="" width="2400" height="1350" loading="lazy" decoding="async"><video class="loop pcard__clip" data-src="media/projekte/alven-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
           <span class="pcard__industry">E-Commerce</span>
           <span class="pcard__go" aria-hidden="true">↗</span>
           <span class="pcard__body"><strong>ALVEN E-Bikes</strong><span class="pcard__title">Kampagne zum Saisonstart für ALVEN E-Bikes</span><span class="chips"><span>Kampagnen &amp; Anzeigen</span><span>KI-Werbevideos &amp; Bilder</span><span>Websites</span></span></span>
         </a>
         <a class="pcard " href="projekt-glutwerk.html" data-industry="food-und-beverage" data-areas="marke-und-design ki-werbevideos-und-bilder" data-cursor="Ansehen" data-reveal>
-          <span class="pcard__media"><img src="media/projekte/glutwerk-key.jpg" alt="" loading="lazy"></span>
+          <span class="pcard__media"><img src="media/projekte/glutwerk-key.jpg" srcset="media/projekte/klein/glutwerk-key.webp 1100w, media/projekte/glutwerk-key.jpg 2400w" sizes="(max-width: 900px) 92vw, 32vw" alt="" width="2400" height="1350" loading="lazy" decoding="async"></span>
           <span class="pcard__industry">Food &amp; Beverage</span>
           <span class="pcard__go" aria-hidden="true">↗</span>
           <span class="pcard__body"><strong>GLUTWERK</strong><span class="pcard__title">Vom Handyfoto zum Kinospot für GLUTWERK</span><span class="chips"><span>Marke &amp; Design</span><span>KI-Werbevideos &amp; Bilder</span></span></span>
         </a>
         <a class="pcard " href="projekt-mavero.html" data-industry="maschinenbau" data-areas="marke-und-design websites" data-cursor="Ansehen" data-reveal>
-          <span class="pcard__media"><img src="media/projekte/mavero-key.jpg" alt="" loading="lazy"><video class="pcard__clip" src="media/projekte/mavero-clip.mp4" poster="media/projekte/mavero-clip.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="pcard__media"><img src="media/projekte/mavero-key.jpg" srcset="media/projekte/klein/mavero-key.webp 1100w, media/projekte/mavero-key.jpg 2400w" sizes="(max-width: 900px) 92vw, 32vw" alt="" width="2400" height="1350" loading="lazy" decoding="async"><video class="loop pcard__clip" data-src="media/projekte/mavero-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
           <span class="pcard__industry">Maschinenbau</span>
           <span class="pcard__go" aria-hidden="true">↗</span>
           <span class="pcard__body"><strong>MAVERO</strong><span class="pcard__title">Rebranding und Website für MAVERO Antriebstechnik</span><span class="chips"><span>Marke &amp; Design</span><span>Websites</span></span></span>
@@ -123,7 +125,7 @@
         <p>Marketing &amp; Content, das gefunden wird</p>
       </div>
     </div>
-    <div class="footer__legal"><span>© <span id="year">2026</span> VITAKT · ein Angebot von <a href="https://riadsweb.de" rel="noopener">riadsweb</a></span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <div class="footer__legal"><span>© <span id="year">2026</span> VITAKT · ein Angebot von <a href="https://riadsweb.de" rel="noopener">riadsweb</a></span><button class="motion-toggle" type="button" aria-pressed="true"><span class="motion-toggle__dot"></span>Animationen</button><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
   </footer>
   <dialog class="player" id="player" aria-label="Video" closedby="any">
     <form method="dialog"><button class="player__close" aria-label="Schließen">Schließen ✕</button></form>

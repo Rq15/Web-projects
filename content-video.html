@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://vitakt.riadsweb.de/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vitakt-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://vitakt.riadsweb.de/"},{"@type":"ListItem","position":2,"name":"KI-Werbevideos & Bilder","item":"https://vitakt.riadsweb.de/content-video.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Echte Aufnahmen oder KI?","acceptedAnswer":{"@type":"Answer","text":"Beides hat seinen Platz. Menschen und echte Orte drehen wir, Produktwelten und Szenen, die ein Dreh nicht hergibt, entstehen mit KI."}},{"@type":"Question","name":"Wie lang sollte ein Video sein?","acceptedAnswer":{"@type":"Answer","text":"Kurzvideos bleiben meist unter einer Minute. Auswertungen des Videoanbieters Wistia zeigen, dass viele Zuschauer um die 60-Sekunden-Marke abspringen."}},{"@type":"Question","name":"Kann ich die Videos auch für Anzeigen nutzen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Wir liefern die Dateien so, dass sie organisch und als Anzeige laufen können."}}]}</script>
@@ -28,6 +28,7 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="progress"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <a class="skip" href="#top">Zum Inhalt</a>
 
   <header class="nav">
     <a class="nav__logo" href="index.html" aria-label="VITAKT – zur Startseite" data-magnetic><svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg>VITAKT</a>
@@ -39,20 +40,22 @@
         <li><a href="index.html#showreel">Showreel</a></li>
         <li><a href="index.html#angebote">Angebote</a></li>
         <li><a href="ratgeber.html">Ratgeber</a></li>
+        <li class="nav__only-menu"><a href="check.html">Gratis-Check</a></li>
+        <li class="nav__only-menu"><a href="index.html#kontakt">Kontakt</a></li>
       </ul>
     </nav>
     <div class="nav__right">
-      <button class="motion-toggle" type="button" aria-pressed="true" title="Animationen an/aus"><span class="motion-toggle__dot"></span>Motion</button>
       <a class="btn btn--small" href="index.html#kontakt" data-magnetic>Projekt starten</a>
     </div>
   </header>
-  <main id="top">
+  <main id="top" tabindex="-1">
 
     <section class="page-hero">
       <nav class="crumbs" aria-label="Brotkrumen"><a href="index.html">Start</a><span aria-hidden="true">/</span><span aria-current="page">KI-Werbevideos &amp; Bilder</span></nav>
       <p class="label">Leistung 02</p>
       <h1>Videos, die in den ersten <em>Sekunden</em> überzeugen</h1>
       <p class="page-hero__lead">Wir entwickeln Idee, Skript und Schnitt für Reels, TikToks und Shorts. Gedreht wird mit Kamera oder mit KI, je nachdem, was dein Produkt am besten zeigt.</p>
+      <div class="hero__cta"><a class="btn btn--primary" href="#kontakt" data-magnetic>Jetzt anfragen <span aria-hidden="true">↗</span></a><a class="btn btn--ghost" href="projekte.html">Projekte ansehen</a></div>
       <svg class="ecg" viewBox="0 0 1600 120" preserveAspectRatio="none" fill="none" aria-hidden="true"><path pathLength="1" d="M0 80h420l18-12 16 12h60l14-60 22 96 18-66 12 30h150l18-12 16 12h70l14-64 22 100 18-70 12 34h170l40-20 60 6 70-34 60 8 99-52"/></svg>
     </section>
     <section class="included">
@@ -79,37 +82,35 @@
     </section>
     <section class="showreel">
       <div class="section-head"><p class="label" data-reveal>Showreel</p><h2 data-reveal>Beispiele zum <em>Ansehen</em>.</h2></div>
-      <div class="reels" tabindex="0" role="group" aria-label="Videos">
-        <button class="reel" type="button" data-src="media/projekte/soela-clip.mp4" data-title="SOELA: Serum im Morgenlicht" data-cursor="Play">
-          <video src="media/projekte/soela-clip.mp4" poster="media/projekte/soela-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">01</span>
+      <div class="strip">
+        <div class="strip__nav"><button type="button" data-dir="-1" aria-label="Vorherige Videos">←</button><button type="button" data-dir="1" aria-label="Nächste Videos">→</button></div>
+        <div class="reels" tabindex="0" role="group" aria-label="Videos">
+        <button class="reel" type="button" data-src="media/projekte/soela-clip.mp4" data-title="SOELA: Serum im Morgenlicht" data-cursor="Play" aria-label="SOELA: Serum im Morgenlicht abspielen">
+          <img src="media/projekte/soela-clip.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/projekte/soela-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Produktclip · 9:16</small><strong>SOELA: Serum im Morgenlicht</strong></span>
         </button>
-        <button class="reel" type="button" data-src="media/fahrtakt-fahrer.mp4" data-title="Fahrtakt: Telefon und Zettel waren gestern" data-cursor="Play">
-          <video src="media/fahrtakt-fahrer-preview.mp4" poster="media/fahrtakt-fahrer.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">02</span>
+        <button class="reel" type="button" data-src="media/fahrtakt-fahrer.mp4" data-title="Fahrtakt: Telefon und Zettel waren gestern" data-cursor="Play" aria-label="Fahrtakt: Telefon und Zettel waren gestern abspielen">
+          <img src="media/fahrtakt-fahrer.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/fahrtakt-fahrer-preview.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Echtes Projekt · 9:16</small><strong>Fahrtakt: Telefon und Zettel waren gestern</strong></span>
         </button>
-        <button class="reel" type="button" data-src="media/projekte/alven-clip.mp4" data-title="ALVEN: E-Bike durch den Frühling" data-cursor="Play">
-          <video src="media/projekte/alven-clip.mp4" poster="media/projekte/alven-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">03</span>
+        <button class="reel" type="button" data-src="media/projekte/alven-clip.mp4" data-title="ALVEN: E-Bike durch den Frühling" data-cursor="Play" aria-label="ALVEN: E-Bike durch den Frühling abspielen">
+          <img src="media/projekte/alven-clip.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/projekte/alven-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Anzeige · 9:16</small><strong>ALVEN: E-Bike durch den Frühling</strong></span>
         </button>
-        <button class="reel" type="button" data-src="media/glutwerk-kinospot.mp4" data-title="GLUTWERK: Chili-Soße im Kinolook" data-cursor="Play">
-          <video src="media/glutwerk-reel.mp4" poster="media/glutwerk-kampagne-hoch.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">04</span>
+        <button class="reel" type="button" data-src="media/glutwerk-kinospot.mp4" data-title="GLUTWERK: Chili-Soße im Kinolook" data-cursor="Play" aria-label="GLUTWERK: Chili-Soße im Kinolook abspielen">
+          <img src="media/glutwerk-kampagne-hoch.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/glutwerk-reel.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Produktspot · Demo-Marke</small><strong>GLUTWERK: Chili-Soße im Kinolook</strong></span>
         </button>
-        <button class="reel" type="button" data-src="media/projekte/mavero-clip.mp4" data-title="MAVERO: Technik, die man sieht" data-cursor="Play">
-          <video src="media/projekte/mavero-clip.mp4" poster="media/projekte/mavero-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">05</span>
+        <button class="reel" type="button" data-src="media/projekte/mavero-clip.mp4" data-title="MAVERO: Technik, die man sieht" data-cursor="Play" aria-label="MAVERO: Technik, die man sieht abspielen">
+          <img src="media/projekte/mavero-clip.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/projekte/mavero-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Produktclip · 9:16</small><strong>MAVERO: Technik, die man sieht</strong></span>
         </button>
+        </div>
       </div>
     </section>
 
@@ -121,19 +122,19 @@
       </div>
       <div class="more__grid">
         <a class="pcard " href="projekt-holzbau-lindtal.html" data-industry="handwerk-und-bau" data-areas="social-media ki-werbevideos-und-bilder" data-cursor="Ansehen" data-reveal>
-          <span class="pcard__media"><img src="media/projekte/lindtal-key.jpg" alt="" loading="lazy"><video class="pcard__clip" src="media/projekte/lindtal-clip.mp4" poster="media/projekte/lindtal-clip.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="pcard__media"><img src="media/projekte/lindtal-key.jpg" srcset="media/projekte/klein/lindtal-key.webp 1100w, media/projekte/lindtal-key.jpg 2400w" sizes="(max-width: 900px) 92vw, 32vw" alt="" width="2400" height="1350" loading="lazy" decoding="async"><video class="loop pcard__clip" data-src="media/projekte/lindtal-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
           <span class="pcard__industry">Handwerk &amp; Bau</span>
           <span class="pcard__go" aria-hidden="true">↗</span>
           <span class="pcard__body"><strong>Holzbau Lindtal</strong><span class="pcard__title">Recruiting über Social Media für Holzbau Lindtal</span><span class="chips"><span>Social Media</span><span>KI-Werbevideos &amp; Bilder</span></span></span>
         </a>
         <a class="pcard " href="projekt-soela.html" data-industry="beauty-und-kosmetik" data-areas="ki-werbevideos-und-bilder kampagnen-und-anzeigen" data-cursor="Ansehen" data-reveal>
-          <span class="pcard__media"><img src="media/projekte/soela-key.jpg" alt="" loading="lazy"><video class="pcard__clip" src="media/projekte/soela-clip.mp4" poster="media/projekte/soela-clip.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="pcard__media"><img src="media/projekte/soela-key.jpg" srcset="media/projekte/klein/soela-key.webp 1100w, media/projekte/soela-key.jpg 2400w" sizes="(max-width: 900px) 92vw, 32vw" alt="" width="2400" height="1350" loading="lazy" decoding="async"><video class="loop pcard__clip" data-src="media/projekte/soela-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
           <span class="pcard__industry">Beauty &amp; Kosmetik</span>
           <span class="pcard__go" aria-hidden="true">↗</span>
           <span class="pcard__body"><strong>SOELA Skin</strong><span class="pcard__title">Produktlaunch für SOELA Skin</span><span class="chips"><span>KI-Werbevideos &amp; Bilder</span><span>Kampagnen &amp; Anzeigen</span></span></span>
         </a>
         <a class="pcard " href="projekt-alven.html" data-industry="e-commerce" data-areas="kampagnen-und-anzeigen ki-werbevideos-und-bilder websites" data-cursor="Ansehen" data-reveal>
-          <span class="pcard__media"><img src="media/projekte/alven-key.jpg" alt="" loading="lazy"><video class="pcard__clip" src="media/projekte/alven-clip.mp4" poster="media/projekte/alven-clip.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="pcard__media"><img src="media/projekte/alven-key.jpg" srcset="media/projekte/klein/alven-key.webp 1100w, media/projekte/alven-key.jpg 2400w" sizes="(max-width: 900px) 92vw, 32vw" alt="" width="2400" height="1350" loading="lazy" decoding="async"><video class="loop pcard__clip" data-src="media/projekte/alven-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
           <span class="pcard__industry">E-Commerce</span>
           <span class="pcard__go" aria-hidden="true">↗</span>
           <span class="pcard__body"><strong>ALVEN E-Bikes</strong><span class="pcard__title">Kampagne zum Saisonstart für ALVEN E-Bikes</span><span class="chips"><span>Kampagnen &amp; Anzeigen</span><span>KI-Werbevideos &amp; Bilder</span><span>Websites</span></span></span>
@@ -166,16 +167,16 @@
         <a class="contact__phone" href="tel:+491747619535" data-reveal>0174 761 95 35</a>
       </div>
       <form class="form" data-reveal aria-label="Anfrage" novalidate>
-        <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-company">Unternehmen</label><input id="f-company" name="company" autocomplete="organization"></div>
-        <div class="field"><label for="f-email">E-Mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="f-topic">Worum geht es?</label>
-          <select id="f-topic" name="topic">
-            <option>KI-Werbevideo</option><option>Produktbilder</option><option>Anzeigen schalten</option><option>Marke &amp; Design</option><option>Website</option><option>Social Media</option><option>Google &amp; KI-Sichtbarkeit</option><option>Noch unklar</option>
-          </select></div>
-        <div class="field field--wide"><label for="f-msg">Was willst du bewerben? <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
-        <button class="btn" type="submit" data-magnetic>Anfrage senden <span aria-hidden="true">↗</span></button>
-        <p class="form__status" role="status" aria-live="polite"></p>
+        <fieldset class="pick field--wide"><legend>Worum geht es?</legend>
+          <div class="pick__opts"><label><input type="radio" name="topic" value="Werbevideo" checked><span>Werbevideo</span></label><label><input type="radio" name="topic" value="Produktbilder"><span>Produktbilder</span></label><label><input type="radio" name="topic" value="Anzeigen"><span>Anzeigen</span></label><label><input type="radio" name="topic" value="Website"><span>Website</span></label><label><input type="radio" name="topic" value="Marke &amp; Design"><span>Marke &amp; Design</span></label><label><input type="radio" name="topic" value="Noch unklar"><span>Noch unklar</span></label></div>
+        </fieldset>
+        <div class="field field--wide"><label for="f-msg">Was willst du bewerben? <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required aria-describedby="f-msg-e" placeholder="Zum Beispiel: unser neues Mittagsangebot, ab März, vor allem auf Instagram"></textarea><small class="field__err" id="f-msg-e">Schreib uns kurz, worum es geht.</small></div>
+        <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-e" enterkeyhint="next"><small class="field__err" id="f-name-e">Wie dürfen wir dich ansprechen?</small></div>
+        <div class="field"><label for="f-email">E-Mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="f-email-e" enterkeyhint="next"><small class="field__err" id="f-email-e">Bitte eine gültige E-Mail-Adresse, damit wir antworten können.</small></div>
+        <div class="field field--wide"><label for="f-company">Unternehmen <span class="field__opt">freiwillig</span></label><input id="f-company" name="company" autocomplete="organization" enterkeyhint="send"></div>
+        <button class="btn btn--primary" type="submit" data-magnetic>Anfrage senden <span aria-hidden="true">↗</span></button>
+        <p class="form__note">Antwort innerhalb von 24 Stunden, werktags. Kein Newsletter.</p>
+        <div class="form__status" role="status" aria-live="polite"></div>
       </form>
     </section>
   </main>
@@ -191,7 +192,7 @@
         <p>Marketing &amp; Content, das gefunden wird</p>
       </div>
     </div>
-    <div class="footer__legal"><span>© <span id="year">2026</span> VITAKT · ein Angebot von <a href="https://riadsweb.de" rel="noopener">riadsweb</a></span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <div class="footer__legal"><span>© <span id="year">2026</span> VITAKT · ein Angebot von <a href="https://riadsweb.de" rel="noopener">riadsweb</a></span><button class="motion-toggle" type="button" aria-pressed="true"><span class="motion-toggle__dot"></span>Animationen</button><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
   </footer>
   <dialog class="player" id="player" aria-label="Video" closedby="any">
     <form method="dialog"><button class="player__close" aria-label="Schließen">Schließen ✕</button></form>

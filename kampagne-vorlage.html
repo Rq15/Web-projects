@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://vitakt.riadsweb.de/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vitakt-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
   
 </head>
@@ -26,8 +26,9 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="progress"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <a class="skip" href="#top">Zum Inhalt</a>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
 
     <!-- VORLAGE: Datei kopieren, umbenennen (z. B. sommeraktion.html) und alle Platzhalter ersetzen.
          Video nach media/ legen und unten bei data-src eintragen. Eine Seite, ein Ziel: kein Menü. -->
@@ -56,37 +57,35 @@
     </section>
     <section class="showreel">
       <div class="section-head"><p class="label">Mehr sehen</p><h2>Die Kampagne in <em>Kurzvideos</em>.</h2></div>
-      <div class="reels" tabindex="0" role="group" aria-label="Videos">
-        <button class="reel" type="button" data-src="media/projekte/soela-clip.mp4" data-title="SOELA: Serum im Morgenlicht" data-cursor="Play">
-          <video src="media/projekte/soela-clip.mp4" poster="media/projekte/soela-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">01</span>
+      <div class="strip">
+        <div class="strip__nav"><button type="button" data-dir="-1" aria-label="Vorherige Videos">←</button><button type="button" data-dir="1" aria-label="Nächste Videos">→</button></div>
+        <div class="reels" tabindex="0" role="group" aria-label="Videos">
+        <button class="reel" type="button" data-src="media/projekte/soela-clip.mp4" data-title="SOELA: Serum im Morgenlicht" data-cursor="Play" aria-label="SOELA: Serum im Morgenlicht abspielen">
+          <img src="media/projekte/soela-clip.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/projekte/soela-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Produktclip · 9:16</small><strong>SOELA: Serum im Morgenlicht</strong></span>
         </button>
-        <button class="reel" type="button" data-src="media/fahrtakt-fahrer.mp4" data-title="Fahrtakt: Telefon und Zettel waren gestern" data-cursor="Play">
-          <video src="media/fahrtakt-fahrer-preview.mp4" poster="media/fahrtakt-fahrer.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">02</span>
+        <button class="reel" type="button" data-src="media/fahrtakt-fahrer.mp4" data-title="Fahrtakt: Telefon und Zettel waren gestern" data-cursor="Play" aria-label="Fahrtakt: Telefon und Zettel waren gestern abspielen">
+          <img src="media/fahrtakt-fahrer.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/fahrtakt-fahrer-preview.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Echtes Projekt · 9:16</small><strong>Fahrtakt: Telefon und Zettel waren gestern</strong></span>
         </button>
-        <button class="reel" type="button" data-src="media/projekte/alven-clip.mp4" data-title="ALVEN: E-Bike durch den Frühling" data-cursor="Play">
-          <video src="media/projekte/alven-clip.mp4" poster="media/projekte/alven-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">03</span>
+        <button class="reel" type="button" data-src="media/projekte/alven-clip.mp4" data-title="ALVEN: E-Bike durch den Frühling" data-cursor="Play" aria-label="ALVEN: E-Bike durch den Frühling abspielen">
+          <img src="media/projekte/alven-clip.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/projekte/alven-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Anzeige · 9:16</small><strong>ALVEN: E-Bike durch den Frühling</strong></span>
         </button>
-        <button class="reel" type="button" data-src="media/glutwerk-kinospot.mp4" data-title="GLUTWERK: Chili-Soße im Kinolook" data-cursor="Play">
-          <video src="media/glutwerk-reel.mp4" poster="media/glutwerk-kampagne-hoch.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">04</span>
+        <button class="reel" type="button" data-src="media/glutwerk-kinospot.mp4" data-title="GLUTWERK: Chili-Soße im Kinolook" data-cursor="Play" aria-label="GLUTWERK: Chili-Soße im Kinolook abspielen">
+          <img src="media/glutwerk-kampagne-hoch.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/glutwerk-reel.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Produktspot · Demo-Marke</small><strong>GLUTWERK: Chili-Soße im Kinolook</strong></span>
         </button>
-        <button class="reel" type="button" data-src="media/projekte/mavero-clip.mp4" data-title="MAVERO: Technik, die man sieht" data-cursor="Play">
-          <video src="media/projekte/mavero-clip.mp4" poster="media/projekte/mavero-clip.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="reel__num">05</span>
+        <button class="reel" type="button" data-src="media/projekte/mavero-clip.mp4" data-title="MAVERO: Technik, die man sieht" data-cursor="Play" aria-label="MAVERO: Technik, die man sieht abspielen">
+          <img src="media/projekte/mavero-clip.jpg" alt="" loading="lazy" decoding="async"><video class="loop" data-src="media/projekte/mavero-clip.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="reel__play" aria-hidden="true">▶</span>
           <span class="reel__meta"><small>Produktclip · 9:16</small><strong>MAVERO: Technik, die man sieht</strong></span>
         </button>
+        </div>
       </div>
     </section>
     <section class="quotes quotes--solo"><figure class="quote"><blockquote><span class="ph" title="Platzhalter">Kundenstimme oder Beleg: Zahl, Auszeichnung, Bewertung</span></blockquote><figcaption><span class="ph" title="Platzhalter">Quelle</span></figcaption></figure></section>
@@ -100,16 +99,16 @@
         <a class="contact__phone" href="tel:+491747619535" data-reveal>0174 761 95 35</a>
       </div>
       <form class="form" data-reveal aria-label="Anfrage" novalidate>
-        <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-company">Unternehmen</label><input id="f-company" name="company" autocomplete="organization"></div>
-        <div class="field"><label for="f-email">E-Mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="f-topic">Worum geht es?</label>
-          <select id="f-topic" name="topic">
-            <option>KI-Werbevideo</option><option>Produktbilder</option><option>Anzeigen schalten</option><option>Marke &amp; Design</option><option>Website</option><option>Social Media</option><option>Google &amp; KI-Sichtbarkeit</option><option>Noch unklar</option>
-          </select></div>
-        <div class="field field--wide"><label for="f-msg">Was willst du bewerben? <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
-        <button class="btn" type="submit" data-magnetic>Anfrage senden <span aria-hidden="true">↗</span></button>
-        <p class="form__status" role="status" aria-live="polite"></p>
+        <fieldset class="pick field--wide"><legend>Worum geht es?</legend>
+          <div class="pick__opts"><label><input type="radio" name="topic" value="Werbevideo" checked><span>Werbevideo</span></label><label><input type="radio" name="topic" value="Produktbilder"><span>Produktbilder</span></label><label><input type="radio" name="topic" value="Anzeigen"><span>Anzeigen</span></label><label><input type="radio" name="topic" value="Website"><span>Website</span></label><label><input type="radio" name="topic" value="Marke &amp; Design"><span>Marke &amp; Design</span></label><label><input type="radio" name="topic" value="Noch unklar"><span>Noch unklar</span></label></div>
+        </fieldset>
+        <div class="field field--wide"><label for="f-msg">Was willst du bewerben? <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required aria-describedby="f-msg-e" placeholder="Zum Beispiel: unser neues Mittagsangebot, ab März, vor allem auf Instagram"></textarea><small class="field__err" id="f-msg-e">Schreib uns kurz, worum es geht.</small></div>
+        <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-e" enterkeyhint="next"><small class="field__err" id="f-name-e">Wie dürfen wir dich ansprechen?</small></div>
+        <div class="field"><label for="f-email">E-Mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="f-email-e" enterkeyhint="next"><small class="field__err" id="f-email-e">Bitte eine gültige E-Mail-Adresse, damit wir antworten können.</small></div>
+        <div class="field field--wide"><label for="f-company">Unternehmen <span class="field__opt">freiwillig</span></label><input id="f-company" name="company" autocomplete="organization" enterkeyhint="send"></div>
+        <button class="btn btn--primary" type="submit" data-magnetic>Anfrage senden <span aria-hidden="true">↗</span></button>
+        <p class="form__note">Antwort innerhalb von 24 Stunden, werktags. Kein Newsletter.</p>
+        <div class="form__status" role="status" aria-live="polite"></div>
       </form>
     </section>
     <section class="share">
