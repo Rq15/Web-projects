@@ -10,8 +10,9 @@ export const SITE = {
   phone: '0174 761 95 35',
   // Anbieter laut Impressum
   legal: { name: 'Riad Chowdhury', street: 'Rüsselsheimer Allee 40', city: '55130 Mainz', parent: 'riadsweb', parentUrl: 'https://riadsweb.de' },
-  // Optional: Adresse eines Formular-Dienstes. Leer = Formular öffnet das Mailprogramm.
-  formEndpoint: '',
+  // Adresse, an die das Formular sendet. '/api/anfrage' = eigene Funktion in functions/api/anfrage.js.
+  // Leer = Formular öffnet das Mailprogramm.
+  formEndpoint: '/api/anfrage',
   owner: { name: 'Riad Chowdhury', role: 'Gründer & dein Ansprechpartner', photo: 'media/riad-chowdhury.webp' },
   // Profil-Adressen, leere Einträge werden ausgeblendet
   social: { LinkedIn: 'https://www.linkedin.com/in/riad-chow', Instagram: '', TikTok: '', YouTube: '' },

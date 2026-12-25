@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="css/style.css">
   
 </head>
-<body class="campaign" data-page data-email="info@riadsweb.de" data-endpoint="">
+<body class="campaign" data-page data-email="info@riadsweb.de" data-endpoint="/api/anfrage">
 
   <canvas class="atmos" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
@@ -106,6 +106,7 @@
         <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-e" enterkeyhint="next"><small class="field__err" id="f-name-e">Wie dürfen wir dich ansprechen?</small></div>
         <div class="field"><label for="f-email">E-Mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="f-email-e" enterkeyhint="next"><small class="field__err" id="f-email-e">Bitte eine gültige E-Mail-Adresse, damit wir antworten können.</small></div>
         <div class="field field--wide"><label for="f-company">Unternehmen <span class="field__opt">freiwillig</span></label><input id="f-company" name="company" autocomplete="organization" enterkeyhint="send"></div>
+        <div class="form__trap" aria-hidden="true"><label for="f-web">Webseite (bitte leer lassen)</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
         <button class="btn btn--primary" type="submit" data-magnetic>Anfrage senden <span aria-hidden="true">↗</span></button>
         <p class="form__note">Antwort innerhalb von 24 Stunden, werktags. Kein Newsletter.</p>
         <div class="form__status" role="status" aria-live="polite"></div>

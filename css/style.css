@@ -1179,3 +1179,6 @@ video.loop.is-playing { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .steps i.is-live::before { animation: none; } }
 @media (max-width: 900px) { .manifest { grid-template-columns: 1fr; } .manifest__text { max-width: none; } }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form__copy { display: inline-flex; align-items: center; }
+.form button[type="submit"]:disabled { opacity: .6; cursor: progress; }

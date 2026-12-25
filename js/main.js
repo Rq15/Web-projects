@@ -571,28 +571,45 @@ void main(){
       if (bad) { say('Bitte fülle die markierten Felder aus.', true); bad.focus(); return; }
 
       const data = Object.fromEntries(new FormData(form));
+      const body = `Name: ${data.name}\nUnternehmen: ${data.company || '–'}\nE-Mail: ${data.email}\nThema: ${data.topic}\n\n${data.message}`;
+      // Ausweg, falls der Versand nicht klappt: Nachricht kopieren oder im Mailprogramm öffnen
+      const fallback = () => {
+        const copy = Object.assign(document.createElement('button'), { type: 'button', className: 'form__copy', textContent: 'Nachricht kopieren' });
+        copy.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(body); copy.textContent = 'Kopiert'; }
+          catch { copy.textContent = 'Kopieren hat nicht geklappt'; }
+        });
+        const mail = Object.assign(document.createElement('a'), { className: 'form__copy', textContent: 'Im Mailprogramm öffnen', href: `mailto:${EMAIL}?subject=${encodeURIComponent('Anfrage: ' + data.topic)}&body=${encodeURIComponent(body)}` });
+        status.append(copy, mail);
+      };
       if (ENDPOINT) {
+        const btn = $('button[type="submit"]', form);
+        btn.disabled = true;
         say('Wird gesendet …');
         try {
           const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-          if (!res.ok) throw new Error(res.status);
+          const out = await res.json().catch(() => ({}));
+          if (res.status === 422 && Array.isArray(out.fields)) {
+            out.fields.forEach((n) => form.elements[n]?.setAttribute('aria-invalid', 'true'));
+            say('Bitte prüfe die markierten Felder.', true);
+            form.elements[out.fields[0]]?.focus();
+            return;
+          }
+          if (!res.ok || !out.ok) throw new Error(res.status);
           form.reset();
-          say('Danke! Deine Anfrage ist angekommen.');
+          say('Danke! Deine Anfrage ist angekommen. Du bekommst innerhalb von 24 Stunden eine Antwort, werktags.');
         } catch {
-          say(`Das Senden hat nicht geklappt. Schreib bitte direkt an ${EMAIL}.`, true);
+          say(`Das Senden hat gerade nicht geklappt. Deine Nachricht ist nicht verloren: Schick sie bitte direkt an ${EMAIL}.`, true);
+          fallback();
+        } finally {
+          btn.disabled = false;
         }
         return;
       }
       // Ohne Formular-Dienst: fertige E-Mail im Mailprogramm öffnen
-      const body = `Name: ${data.name}\nUnternehmen: ${data.company || '–'}\nE-Mail: ${data.email}\nThema: ${data.topic}\n\n${data.message}`;
       location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Anfrage: ' + data.topic)}&body=${encodeURIComponent(body)}`;
       say(`Dein Mailprogramm öffnet sich mit der fertigen Nachricht. Falls nicht, kopiere sie und schick sie an ${EMAIL}.`);
-      const copy = Object.assign(document.createElement('button'), { type: 'button', className: 'form__copy', textContent: 'Nachricht kopieren' });
-      copy.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(body); copy.textContent = 'Kopiert'; }
-        catch { copy.textContent = 'Kopieren hat nicht geklappt'; }
-      });
-      status.append(copy);
+      fallback();
     });
     form.addEventListener('input', (e) => {
       if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.setAttribute('aria-invalid', 'false');
