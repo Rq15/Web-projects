@@ -147,22 +147,23 @@ export const SERVICES = [
 export const PACKAGES = [
   {
     // price: optional, z. B. 'ab 390 €'. Leer = "Fester Preis nach dem Erstgespräch"
-    name: 'Sichtbarkeits-Check', kind: 'Einmalig', price: '',
-    text: 'Wir prüfen, wo dein Unternehmen heute auftaucht, und sagen dir, was als Erstes zu tun ist.',
-    points: ['Analyse von Google, KI-Assistenten und Social Media', 'Maßnahmenplan nach Aufwand und Wirkung sortiert', 'Gespräch zu den Ergebnissen'],
-    cta: 'Check anfragen',
+    // Inhalte wie im Angebot (Bilder-Set, Start-Set, Werbespot). Preise vorerst nicht auf der Seite.
+    name: 'Bilder-Set', kind: 'Produktbilder', price: '',
+    text: 'Werbebilder für dein Produkt, aus deinem eigenen Foto entwickelt.',
+    points: ['25 Bilder in 5 Formaten', 'Fertig für Webseite, Beitrag und Story', '2 Korrekturrunden'],
+    cta: 'Bilder-Set anfragen',
   },
   {
-    name: 'Content im Takt', kind: 'Monatlich', featured: true,
-    text: 'Dein laufender Auftritt: geplant, produziert und veröffentlicht, mit einem Bericht am Monatsende.',
-    points: ['Redaktionsplan für vier Wochen', 'Kurzvideos und Beiträge im Look deiner Marke', 'Veröffentlichung und Community', 'Monatsbericht mit nächsten Schritten'],
-    cta: 'Takt starten',
+    name: 'Start-Set', kind: 'Bilder und Video', featured: true,
+    text: 'Bilder und ein kurzes Werbevideo, mit dem du sofort Anzeigen testen kannst.',
+    points: ['25 Bilder in 5 Formaten', '1 Video bis 20 Sekunden mit Musik', '3 verschiedene Anfänge zum Testen', '2 Korrekturrunden'],
+    cta: 'Start-Set anfragen',
   },
   {
-    name: 'Kampagne', kind: 'Projekt',
-    text: 'Für ein Produkt, ein Angebot oder einen Start: alles von der Idee bis zur Auswertung.',
-    points: ['Leitidee und Kampagnenvideos', 'Landingpage mit einem Ziel', 'Anzeigen auf Meta, Google, TikTok', 'Auswertung nach der Laufzeit'],
-    cta: 'Kampagne planen',
+    name: 'Werbespot', kind: 'Werbevideo',
+    text: 'Ein Spot, der eine Geschichte erzählt und am Ende dein Produkt zeigt.',
+    points: ['Spot bis 45 Sekunden mit Geschichte und Sprecher', 'Kurzfassung mit 15 Sekunden', '10 Bilder', '2 Korrekturrunden'],
+    cta: 'Werbespot anfragen',
   },
 ];
 

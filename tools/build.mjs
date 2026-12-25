@@ -331,10 +331,10 @@ ${sectionHead('Ablauf', 'Vom Briefing zur <em>Anzeige</em>.', 'Vier Schritte. Du
     </section>
 
     <section class="packages" id="angebote" data-mood="#9b6bff">
-${sectionHead('Angebote', 'Drei Arten, mit uns zu <em>starten</em>.', 'Du bekommst nach dem ersten Gespräch ein Angebot mit festem Preis. Vorher kostet es dich nichts.')}
+${sectionHead('Angebote', 'Drei Pakete für dein <em>Produkt</em>.', 'Du bekommst nach dem ersten Gespräch ein Angebot mit festem Preis. Vorher kostet es dich nichts.')}
       <div class="packages__grid">
         ${PACKAGES.map((p) => `<article class="package${p.featured ? ' package--featured' : ''}" data-reveal>
-          <p class="package__kind">${p.kind}${p.featured ? ' · Am häufigsten gewählt' : ''}</p>
+          <p class="package__kind">${p.kind}${p.featured ? ' · Unsere Empfehlung' : ''}</p>
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.text)}</p>
           <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
