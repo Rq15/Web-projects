@@ -1,10 +1,7 @@
 // Nimmt die Anfrage aus dem Kontaktformular an und schickt sie als E-Mail an das Postfach.
-// Läuft als Cloudflare Pages Function unter /api/anfrage. Versand über Cloudflare Email Sending.
-// Nötige Einstellungen im Pages-Projekt (Settings > Variables and Secrets):
-//   CF_ACCOUNT_ID  Konto-ID
-//   MAIL_TOKEN     API-Token mit der Berechtigung "Email Sending Write" (als Secret)
-//   MAIL_FROM      Absender auf der freigeschalteten Versand-Domain
-//   MAIL_TO        Postfach, in dem die Anfragen landen (in Cloudflare als Zieladresse bestätigt)
+// Läuft als Cloudflare Pages Function unter /api/anfrage.
+// Den Versand macht der Worker "vitakt-mail" (Ordner mail-worker/). Im Pages-Projekt muss er
+// unter Settings > Bindings als Service Binding mit dem Namen MAIL eingetragen sein.
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, max);
@@ -33,19 +30,23 @@ export async function onRequestPost({ request, env }) {
   if (message.length < 3) fields.push('message');
   if (fields.length) return json({ ok: false, error: 'fields', fields }, 422);
 
-  if (!env.CF_ACCOUNT_ID || !env.MAIL_TOKEN || !env.MAIL_FROM || !env.MAIL_TO) return json({ ok: false, error: 'setup' }, 503);
+  if (!env.MAIL) return json({ ok: false, error: 'setup' }, 503);
 
   const text = `Neue Anfrage über die VITAKT-Webseite\n\nName: ${name}\nUnternehmen: ${company || '–'}\nE-Mail: ${email}\nThema: ${topic}\n\n${message}\n`;
-  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
-    method: 'POST',
-    headers: { authorization: `Bearer ${env.MAIL_TOKEN}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: env.MAIL_FROM, to: [env.MAIL_TO], reply_to: email, subject: `Anfrage: ${topic} (${name})`, text }),
-  });
-  const out = await res.json().catch(() => null);
-  if (!res.ok || !out || !out.success) {
-    console.error('Mailversand fehlgeschlagen', res.status, JSON.stringify(out && out.errors));
-    return json({ ok: false, error: 'send' }, 502);
+  let ok = false;
+  try {
+    const res = await env.MAIL.fetch('https://vitakt-mail/send', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ replyTo: email, subject: `Anfrage: ${topic} (${name})`, text }),
+    });
+    const out = await res.json().catch(() => null);
+    ok = res.ok && !!out && out.ok === true;
+    if (!ok) console.error('Mailversand fehlgeschlagen', res.status, JSON.stringify(out));
+  } catch (err) {
+    console.error('Mailversand fehlgeschlagen', err && err.message);
   }
+  if (!ok) return json({ ok: false, error: 'send' }, 502);
   return json({ ok: true });
 }
 
