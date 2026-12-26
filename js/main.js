@@ -552,7 +552,9 @@ void main(){
   $$('[data-topic]').forEach((a) => a.addEventListener('click', () => {
     const msg = $('#f-msg');
     if (msg && !msg.value) msg.value = `Interesse an: ${a.dataset.topic}\n\n`;
-    const pick = $$('form.form input[name="topic"]').find((r) => r.value === 'Noch unklar');
+    // Paket auf das passende Thema im Formular legen
+    const want = /bild/i.test(a.dataset.topic) ? 'Produktbilder' : /spot|start|video/i.test(a.dataset.topic) ? 'Werbevideo' : 'Noch unklar';
+    const pick = $$('form.form input[name="topic"]').find((r) => r.value === want);
     if (pick && a.closest('.package')) pick.checked = true;
   }));
 

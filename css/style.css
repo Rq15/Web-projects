@@ -1183,3 +1183,18 @@ video.loop.is-playing { opacity: 1; }
 .form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form__copy { display: inline-flex; align-items: center; }
 .form button[type="submit"]:disabled { opacity: .6; cursor: progress; }
+
+/* ---------- Lesbarkeit und Bedienung (Feinschliff 26.12.) ---------- */
+/* Kleinste Schrift auf der Seite: 12 px */
+.chips > span, .pcard__industry, .cmedia__tag, .steps i, .flow__card i, .rows small, .planner__facts dt, .reel__meta small { font-size: .75rem; }
+.case-art__note, .feature-case__media span, .cmedia--palette b { font-size: .75rem; }
+/* Auf dem Handy sind Textlinks groß genug zum Tippen (mindestens 44 px hoch) */
+@media (pointer: coarse) {
+  .footer__cols nav a, .footer__legal a, .footer__legal .motion-toggle, .contact__phone, .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__cols nav { gap: 0; }
+  .footer__legal { gap: 0 1.6rem; align-items: center; }
+  .crumbs { align-items: center; }
+  .footer__cols nav a { padding-block: .35em; line-height: 1.3; }
+  .contact__mail, .link-arrow { padding-top: .6em; padding-bottom: .5em; }
+  .also a { min-height: 44px; display: inline-flex; align-items: center; }
+}

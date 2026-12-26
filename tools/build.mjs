@@ -457,7 +457,7 @@ const areasAll = SERVICES_ORDERED().map((s) => s.name).filter((n) => CASES.some(
 const industries = [...new Set(CASES.map((c) => c.industry))];
 const nextStep = (title = 'Dein Projekt als <em>nächstes</em>?') => `
     <section class="next">
-      <p class="label" data-reveal>Next Step</p>
+      <p class="label" data-reveal>Nächster Schritt</p>
       <h2 data-reveal>${title}</h2>
       <a class="btn" href="index.html#kontakt" data-magnetic data-reveal>Erstgespräch vereinbaren <span aria-hidden="true">↗</span></a>
     </section>`;
