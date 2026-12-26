@@ -9,7 +9,7 @@ export const SITE = {
   email: 'info@riadsweb.de',
   phone: '0174 761 95 35',
   // Anbieter laut Impressum
-  legal: { name: 'Riad Chowdhury', street: 'Rüsselsheimer Allee 40', city: '55130 Mainz', parent: 'riadsweb', parentUrl: 'https://riadsweb.de' },
+  legal: { name: 'Riad Chowdhury', street: 'Egerstraße 11', city: '65205 Wiesbaden', parent: 'riadsweb', parentUrl: 'https://riadsweb.de' },
   // Adresse, an die das Formular sendet. '/api/anfrage' = eigene Funktion in functions/api/anfrage.js.
   // Leer = Formular öffnet das Mailprogramm.
   formEndpoint: '/api/anfrage',
