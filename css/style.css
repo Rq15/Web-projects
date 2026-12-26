@@ -90,7 +90,7 @@ section { padding: clamp(4.5rem, 10vw, 9rem) var(--pad); position: relative; }
 .loader__panel {
   position: absolute; left: 0; right: 0; height: 50.5%;
   background: var(--accent);
-  transition: translate 1s cubic-bezier(.76, 0, .24, 1);
+  transition: translate .7s cubic-bezier(.76, 0, .24, 1);
 }
 .loader__panel--top { top: 0; }
 .loader__panel--bottom { bottom: 0; }
@@ -117,8 +117,8 @@ section { padding: clamp(4.5rem, 10vw, 9rem) var(--pad); position: relative; }
 .js .loader.is-opening .loader__core { opacity: 0; scale: .9; }
 .js .loader.is-opening .loader__worlds { opacity: 0; transition: opacity .2s; }
 .js .loader.is-opening .loader__seam { scale: 1 1; opacity: 0; }
-.js .loader.is-opening .loader__panel--top { translate: 0 -101%; transition-delay: .25s; }
-.js .loader.is-opening .loader__panel--bottom { translate: 0 101%; transition-delay: .25s; }
+.js .loader.is-opening .loader__panel--top { translate: 0 -101%; transition-delay: .1s; }
+.js .loader.is-opening .loader__panel--bottom { translate: 0 101%; transition-delay: .1s; }
 .js .loader.is-done { visibility: hidden; }
 .loader__pulse { width: min(60vw, 22rem); stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .loader__pulse path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.1s ease-out forwards; }
@@ -1015,6 +1015,7 @@ section { padding-block: clamp(4.5rem, 9vw, 8rem); }
 section { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
 .section-head { margin-bottom: clamp(1.75rem, 3.5vw, 3rem); }
 section[id], :target { scroll-margin-top: 4.5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip { position: fixed; left: 1rem; top: -4rem; z-index: 200; padding: .7em 1.1em; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; transition: top .2s; }
 .skip:focus-visible { top: 1rem; }
 main:focus { outline: none; }

@@ -2,8 +2,8 @@
 
 export const SITE = {
   name: 'VITAKT',
-  claim: 'Marketing & Content, das gefunden wird',
-  description: 'VITAKT ist eine KI-Werbeagentur: Wir erstellen Werbevideos und Produktbilder, die modern wirken und auffallen, und schalten die Anzeigen gleich mit.',
+  claim: 'Werbung, die keiner überspringt',
+  description: 'VITAKT ist eine KI-Werbeagentur aus Rhein-Main: Ich mache Werbevideos und Produktbilder für dein Produkt und schalte auf Wunsch die Anzeigen dazu.',
   // VITAKT läuft unter dem Dach von riadsweb
   domain: 'https://vitakt.riadsweb.de',
   email: 'info@riadsweb.de',
@@ -21,7 +21,7 @@ export const SITE = {
 };
 
 // Der Agentur-Trailer oben im Showreel (Querformat 16:9)
-export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Unser Werbefilm · 16:9 · 60 Sekunden', src: 'media/vitakt-trailer.mp4', preview: 'media/vitakt-trailer-preview.mp4', previewSmall: 'media/vitakt-trailer-preview-mobil.mp4', poster: 'media/vitakt-trailer-poster.jpg' };
+export const TRAILER = { title: 'VITAKT – Der Trailer', tag: 'Der VITAKT-Werbefilm · 16:9 · 60 Sekunden', src: 'media/vitakt-trailer.mp4', preview: 'media/vitakt-trailer-preview.mp4', previewSmall: 'media/vitakt-trailer-preview-mobil.mp4', poster: 'media/vitakt-trailer-poster.jpg' };
 
 // Videos: Datei nach media/ legen und hier bei src eintragen, z. B. 'media/reel-01.mp4'
 export const REELS = [
@@ -37,27 +37,27 @@ export const SERVICES = [
     slug: 'social-media', glow: '#ff2e6a', short: 'Plattformen & Community', num: '01', name: 'Social Media',
     teaser: 'Planung, Produktion und Veröffentlichung für Instagram, TikTok, LinkedIn und YouTube, jeden Monat im selben Rhythmus.',
     h1: 'Social Media, das <em>im Takt</em> bleibt',
-    lead: 'Wir planen, produzieren und veröffentlichen deine Inhalte für Instagram, TikTok, LinkedIn und YouTube. Du gibst frei, wir halten den Rhythmus.',
+    lead: 'Ich plane, produziere und veröffentliche deine Inhalte für Instagram, TikTok, LinkedIn und YouTube. Du gibst frei, ich halte den Rhythmus.',
     items: [
       ['Kanal- und Themenplan', 'Welche Plattform zu deinem Angebot passt und worüber du dort sprichst.'],
       ['Redaktionskalender', 'Vier Wochen im Voraus geplant, damit kein Beitrag in letzter Minute entsteht.'],
       ['Posts, Karussells, Kurzvideos', 'Fertig produziert, im Look deiner Marke, mit Text und Untertiteln.'],
-      ['Veröffentlichung und Community', 'Wir stellen ein und beantworten Kommentare und Nachrichten nach deinen Vorgaben.'],
+      ['Veröffentlichung und Community', 'Ich stelle ein und beantworte Kommentare und Nachrichten nach deinen Vorgaben.'],
       ['Monatsbericht', 'Reichweite, Interaktionen und Anfragen auf einer Seite, dazu der Plan für den nächsten Monat.'],
     ],
     faq: [
-      ['Welche Kanäle brauche ich?', 'Meist reichen zwei. Wir wählen danach aus, wo deine Kunden ohnehin unterwegs sind und welches Format dein Angebot am besten zeigt.'],
+      ['Welche Kanäle brauche ich?', 'Meist reichen zwei. Ich wähle danach aus, wo deine Kunden ohnehin unterwegs sind und welches Format dein Angebot am besten zeigt.'],
       ['Wie viel Zeit kostet mich das?', 'Ein Gespräch zum Start und danach eine Freigaberunde pro Monat. Wer selbst vor die Kamera möchte, plant zusätzlich einen Drehtermin ein.'],
-      ['Ab wann sehe ich Ergebnisse?', 'Organische Reichweite baut sich über mehrere Monate auf. Schneller geht es mit bezahlten Anzeigen, die wir auf Wunsch parallel schalten.'],
+      ['Ab wann sehe ich Ergebnisse?', 'Organische Reichweite baut sich über mehrere Monate auf. Schneller geht es mit bezahlten Anzeigen, die ich auf Wunsch parallel schalte.'],
     ],
   },
   {
     slug: 'content-video', glow: '#ff4d2e', short: 'Werbevideos, Produktbilder, Reels', num: '02', name: 'KI-Werbevideos & Bilder',
     teaser: 'Werbefilme im Kino-Look, die Welt und Stil wechseln, bis dein Produkt auftaucht. Mit KI oder echter Kamera produziert.',
     h1: 'Videos, die in den ersten <em>Sekunden</em> überzeugen',
-    lead: 'Wir entwickeln Idee, Skript und Schnitt für Reels, TikToks und Shorts. Gedreht wird mit Kamera oder mit KI, je nachdem, was dein Produkt am besten zeigt.',
+    lead: 'Ich entwickle Idee, Skript und Schnitt für Reels, TikToks und Shorts. Gedreht wird mit Kamera oder mit KI, je nachdem, was dein Produkt am besten zeigt.',
     items: [
-      ['Idee und Hook-Varianten', 'Zu jedem Video mehrere Einstiege, damit wir testen können, welcher die Zuschauer hält.'],
+      ['Idee und Hook-Varianten', 'Zu jedem Video mehrere Einstiege, damit sich testen lässt, welcher die Zuschauer hält.'],
       ['Skript mit festem Aufbau', 'Hook, Versprechen, Inhalt, Handlungsaufruf. Jede Sekunde hat eine Aufgabe.'],
       ['Dreh oder KI-Produktion', 'Aufnahmen vor Ort, Bildschirmaufnahmen oder KI-generierte Szenen.'],
       ['Schnitt mit Untertiteln', 'Hochformat 9:16 für Social Media, auf Wunsch zusätzlich 16:9 für Webseite und YouTube.'],
@@ -65,16 +65,16 @@ export const SERVICES = [
     ],
     builder: true,
     faq: [
-      ['Echte Aufnahmen oder KI?', 'Beides hat seinen Platz. Menschen und echte Orte drehen wir, Produktwelten und Szenen, die ein Dreh nicht hergibt, entstehen mit KI.'],
+      ['Echte Aufnahmen oder KI?', 'Beides hat seinen Platz. Menschen und echte Orte werden gedreht, Produktwelten und Szenen, die ein Dreh nicht hergibt, entstehen mit KI.'],
       ['Wie lang sollte ein Video sein?', 'Kurzvideos bleiben meist unter einer Minute. Auswertungen des Videoanbieters Wistia zeigen, dass viele Zuschauer um die 60-Sekunden-Marke abspringen.'],
-      ['Kann ich die Videos auch für Anzeigen nutzen?', 'Ja. Wir liefern die Dateien so, dass sie organisch und als Anzeige laufen können.'],
+      ['Kann ich die Videos auch für Anzeigen nutzen?', 'Ja. Ich liefere die Dateien so, dass sie organisch und als Anzeige laufen können.'],
     ],
   },
   {
     slug: 'sichtbarkeit-google-ki', glow: '#3fc1a5', short: 'Google, Maps, KI-Antworten', num: '03', name: 'Google & KI-Sichtbarkeit',
     teaser: 'Damit dein Unternehmen auftaucht, wenn jemand googelt oder ChatGPT, Gemini und Perplexity nach einer Empfehlung fragt.',
     h1: 'Gefunden werden: bei Google und in <em>KI-Antworten</em>',
-    lead: 'Immer mehr Menschen fragen einen KI-Assistenten statt eine Suchmaschine. Wir sorgen dafür, dass dein Unternehmen an beiden Stellen genannt wird.',
+    lead: 'Immer mehr Menschen fragen einen KI-Assistenten statt eine Suchmaschine. Ich sorge dafür, dass dein Unternehmen an beiden Stellen genannt wird.',
     items: [
       ['Bestandsaufnahme', 'Wo du heute auftauchst: Google-Suche, Google Maps, ChatGPT, Gemini, Perplexity.'],
       ['Eine Seite je Leistung', 'Jedes Angebot bekommt eine eigene Seite mit genug Text, um dafür gefunden zu werden.'],
@@ -85,23 +85,23 @@ export const SERVICES = [
     faq: [
       ['Ist KI-Optimierung etwas anderes als Suchmaschinenoptimierung?', 'Im Kern nicht. Laut Google muss eine Seite indexiert und in der normalen Suche auffindbar sein, damit sie in den KI-Antworten verlinkt werden kann.'],
       ['Brauche ich eine llms.txt-Datei?', 'Bisher spricht wenig dafür. Eine Ahrefs-Auswertung von 137.000 Webseiten fand bei 97 Prozent dieser Dateien keinen einzigen Zugriff.'],
-      ['Wie messt ihr, ob es wirkt?', 'Über die Suchanfragen in der Google Search Console und über feste Testfragen an die KI-Assistenten, die wir jeden Monat stellen und dokumentieren.'],
+      ['Wie misst du, ob es wirkt?', 'Über die Suchanfragen in der Google Search Console und über feste Testfragen an die KI-Assistenten, die ich jeden Monat stelle und dokumentiere.'],
     ],
   },
   {
     slug: 'kampagnen', glow: '#ffb02e', short: 'Idee bis Auswertung', num: '04', name: 'Kampagnen & Anzeigen',
     teaser: 'Von der Idee über Video und Landingpage bis zur Auswertung: eine Kampagne für ein Produkt, ein Angebot oder einen Start.',
     h1: 'Kampagnen von der Idee bis zur <em>Auswertung</em>',
-    lead: 'Für ein Produkt, ein Angebot oder eine Eröffnung bauen wir alles aus einer Hand: Leitidee, Videos, Landingpage und Anzeigen auf Meta, Google und TikTok.',
+    lead: 'Für ein Produkt, ein Angebot oder eine Eröffnung baue ich alles aus einer Hand: Leitidee, Videos, Landingpage und Anzeigen auf Meta, Google und TikTok.',
     items: [
       ['Kampagnenidee und Leitvideo', 'Ein Gedanke, der sich durch alle Formate zieht.'],
       ['Landingpage mit einem Ziel', 'Eine Seite, eine Handlung. Der Text passt zur Anzeige, über die der Besucher kommt.'],
       ['Anzeigen', 'Aufgesetzt und betreut auf Meta, Google und TikTok.'],
       ['Messung', 'Jeder Link ist markiert, damit klar ist, welches Video welche Anfrage gebracht hat.'],
-      ['Auswertung', 'Nach der Laufzeit ein Bericht mit dem, was wir in der nächsten Runde ändern.'],
+      ['Auswertung', 'Nach der Laufzeit ein Bericht mit dem, was sich in der nächsten Runde ändert.'],
     ],
     faq: [
-      ['Wie viel Budget brauche ich?', 'Das hängt vom Ziel ab. Vor dem Start legen wir gemeinsam ein Tagesbudget fest und einen Punkt, an dem wir eine Anzeige abschalten.'],
+      ['Wie viel Budget brauche ich?', 'Das hängt vom Ziel ab. Vor dem Start legen wir beide ein Tagesbudget fest und einen Punkt, an dem eine Anzeige abgeschaltet wird.'],
       ['Brauche ich eine eigene Landingpage?', 'Ja. Besucher aus einer Anzeige sollen genau das wiederfinden, was die Anzeige versprochen hat, und nur eine Sache tun können.'],
       ['Kann ich nur ein einzelnes Video buchen?', 'Ja. Viele starten mit einem Video und einer Anzeige und bauen aus, wenn die Zahlen stimmen.'],
     ],
@@ -110,7 +110,7 @@ export const SERVICES = [
     slug: 'marke-design', num: '05', name: 'Marke & Design', glow: '#4a7dff', short: 'Identität & Gestaltung',
     teaser: 'Wofür du stehst, wie du klingst und wie du aussiehst: Positionierung, Logo, Farben, Schrift und alles, was gedruckt oder gezeigt wird.',
     h1: 'Eine Marke, die man <em>wiedererkennt</em>',
-    lead: 'Wir schärfen, wofür dein Unternehmen steht, und übersetzen das in ein Erscheinungsbild, das auf dem Etikett genauso funktioniert wie im Reel.',
+    lead: 'Ich schärfe, wofür dein Unternehmen steht, und übersetze das in ein Erscheinungsbild, das auf dem Etikett genauso funktioniert wie im Reel.',
     items: [
       ['Markenkern in einem Satz', 'Was dich von anderen unterscheidet, so formuliert, dass es jeder im Team sagen kann.'],
       ['Logo und Wortmarke', 'Neu entwickelt oder behutsam modernisiert, für klein und groß, hell und dunkel.'],
@@ -120,7 +120,7 @@ export const SERVICES = [
     ],
     faq: [
       ['Brauche ich gleich ein komplettes Rebranding?', 'Nicht unbedingt. Oft reicht es, Logo und Farben zu schärfen und alles Weitere daran auszurichten.'],
-      ['Wie läuft die Entwicklung ab?', 'Ein Gespräch zum Markenkern, danach zwei bis drei Richtungen zur Auswahl. Die gewählte arbeiten wir bis ins Detail aus.'],
+      ['Wie läuft die Entwicklung ab?', 'Ein Gespräch zum Markenkern, danach zwei bis drei Richtungen zur Auswahl. Die gewählte arbeite ich bis ins Detail aus.'],
       ['Bekomme ich die Dateien?', 'Ja. Du bekommst alle Logos und Vorlagen in den gängigen Formaten und die Rechte daran.'],
     ],
   },
@@ -128,18 +128,18 @@ export const SERVICES = [
     slug: 'websites', num: '06', name: 'Websites', glow: '#9b6bff', short: 'Digitale Auftritte',
     teaser: 'Schnelle, klare Websites und Landingpages, die deine Marke zeigen, Fragen beantworten und aus Besuchern Anfragen machen.',
     h1: 'Websites, die <em>Anfragen</em> bringen',
-    lead: 'Wir planen, gestalten und bauen deine Website: mit einer Seite je Leistung, Texten, die Fragen beantworten, und einem klaren Weg zur Anfrage.',
+    lead: 'Ich plane, gestalte und baue deine Website: mit einer Seite je Leistung, Texten, die Fragen beantworten, und einem klaren Weg zur Anfrage.',
     items: [
       ['Aufbau und Inhalte', 'Welche Seiten es braucht und was auf jeder stehen muss, bevor ein Pixel gestaltet wird.'],
       ['Design im Look deiner Marke', 'Ruhig, klar und für das Handy zuerst gedacht.'],
       ['Schnell und sauber gebaut', 'Kurze Ladezeiten, strukturierte Daten und alles, was Google und KI-Assistenten lesen können.'],
       ['Landingpages für Kampagnen', 'Eine Seite, ein Ziel, passend zur Anzeige, über die der Besucher kommt.'],
-      ['Pflege und Auswertung', 'Auf Wunsch kümmern wir uns um Änderungen und zeigen dir jeden Monat, woher die Anfragen kommen.'],
+      ['Pflege und Auswertung', 'Auf Wunsch kümmere ich mich um Änderungen und zeige dir jeden Monat, woher die Anfragen kommen.'],
     ],
     faq: [
       ['Wie lange dauert eine neue Website?', 'Das hängt vom Umfang ab. Nach dem ersten Gespräch bekommst du einen Zeitplan mit festen Terminen.'],
-      ['Kann ich Inhalte selbst ändern?', 'Ja. Wir richten es so ein, dass du Texte und Bilder ohne Programmierkenntnisse anpassen kannst.'],
-      ['Ist meine Website danach bei Google zu finden?', 'Wir bauen sie so, dass Suchmaschinen sie gut lesen können. Für bessere Plätze kombinierst du sie mit unserer Leistung Google- und KI-Sichtbarkeit.'],
+      ['Kann ich Inhalte selbst ändern?', 'Ja. Ich richte es so ein, dass du Texte und Bilder ohne Programmierkenntnisse anpassen kannst.'],
+      ['Ist meine Website danach bei Google zu finden?', 'Ich baue sie so, dass Suchmaschinen sie gut lesen können. Für bessere Plätze kombinierst du sie mit der Leistung Google- und KI-Sichtbarkeit.'],
     ],
   },
 ];
@@ -168,12 +168,12 @@ export const PACKAGES = [
 ];
 
 export const FAQ = [
-  ['Für welche Unternehmen arbeitet VITAKT?', 'Für alle, die ein Produkt, eine Dienstleistung oder sich selbst als Arbeitgeber bekannt machen wollen. Die Branche ist zweitrangig; wichtig ist, dass es ein klares Angebot gibt.'],
+  ['Für wen ist VITAKT gedacht?', 'Für Betriebe, die ein Produkt oder ein Angebot zeigen wollen: vom Hofladen über das Café bis zum Onlineshop. Die Branche ist zweitrangig. Wichtig ist, dass es etwas gibt, das man zeigen kann.'],
+  ['Was brauchst du von mir?', 'Ein Foto deines Produkts, ein Handyfoto reicht, und ein kurzes Gespräch über Ziel und Zielgruppe. Den Rest übernehme ich.'],
   ['Was kostet die Zusammenarbeit?', 'Das hängt vom Umfang ab. Nach dem ersten Gespräch bekommst du ein Angebot mit festem Preis, bevor irgendetwas startet.'],
-  ['Wie läuft der Start ab?', 'Ein Gespräch, danach ein Plan mit Themen, Formaten und Kennzahlen. Wenn du zustimmst, beginnt die Produktion.'],
-  ['Arbeitet ihr mit KI?', 'Ja, bei Recherche, Bild und Video. Jede Veröffentlichung wird vorher von einem Menschen geprüft und von dir freigegeben.'],
-  ['Was bedeutet „gefunden werden in KI-Antworten“?', 'Assistenten wie ChatGPT, Gemini oder Perplexity nennen bei Empfehlungen Unternehmen, über die sie im Netz klare, übereinstimmende Informationen finden. Wir bauen diese Informationen auf.'],
-  ['Wie sehe ich, ob es wirkt?', 'Jeden Monat bekommst du einen Bericht mit Reichweite, Anfragen und Fundstellen in Suche und KI-Antworten.'],
+  ['Wie läuft der Start ab?', 'Ein Gespräch, danach bekommst du ein Storyboard und den festen Preis. Erst wenn du beides freigibst, beginnt die Produktion.'],
+  ['Arbeitest du mit KI?', 'Ja. Bilder und Videos entstehen mit KI, ausgehend von einem echten Foto deines Produkts. Ich prüfe jedes Ergebnis von Hand, und nichts wird veröffentlicht, bevor du es freigegeben hast.'],
+  ['Wie sehe ich, ob es wirkt?', 'Wenn ich die Anzeigen für dich schalte, bekommst du eine Auswertung: was es gekostet hat, wie viele Menschen es gesehen haben und was daraus geworden ist. Ohne Anzeigen bekommst du die fertigen Dateien und entscheidest selbst.'],
 ];
 
 export const ARTICLES = [
@@ -248,7 +248,7 @@ export const ARTICLES = [
 <p>Ein Video im Kopf der Seite zieht Aufmerksamkeit, doch längst nicht jeder drückt auf Abspielen, und viele schauen ohne Ton. Die Überschrift muss das Angebot deshalb auch ohne Video erklären. Für die Länge gilt: Auswertungen von Wistia zeigen, dass viele Zuschauer um die 60-Sekunden-Marke abspringen.</p>
 <h2>Der Aufruf gehört auch ins Video</h2>
 <p>Der Handlungsaufruf steht auf der Seite und kommt im Video selbst vor, entweder dauerhaft eingeblendet oder am Ende.</p>
-<p>Genau so bauen wir Kampagnenseiten für unsere Kunden: ein Video, ein Angebot, eine Handlung. <a href="kampagnen.html">Mehr zu Kampagnen &amp; Anzeigen</a>.</p>`,
+<p>Genau so baue ich Kampagnenseiten: ein Video, ein Angebot, eine Handlung. <a href="kampagnen.html">Mehr zu Kampagnen &amp; Anzeigen</a>.</p>`,
     sources: [
       ['HubSpot: Landing page best practices', 'https://blog.hubspot.com/marketing/landing-page-best-practices'],
       ['Unbounce: The benefits of using video on landing pages', 'https://unbounce.com/landing-page-articles/the-benefits-of-using-video-on-landing-pages/'],
@@ -271,7 +271,7 @@ export const CHECK = [
   ['Content', 'Prüfst du jeden Monat, welche Inhalte Anfragen gebracht haben?', 'Notiere monatlich Reichweite, Anfragen und die drei besten Beiträge.'],
 ];
 
-// Projekte: freie Konzeptprojekte mit erfundenen Marken. Sie zeigen, wie wir arbeiten,
+// Projekte: freie Konzeptprojekte mit erfundenen Marken. Sie zeigen die Arbeitsweise,
 // und sind auf der Seite als Konzeptprojekt gekennzeichnet. Echte Kundenprojekte kommen dazu,
 // sobald sie freigegeben sind (dann concept: false).
 // img: Bilder in media/projekte/. Leere Einträge zeigen eine Grafik in der Markenfarbe.
@@ -291,7 +291,7 @@ export const CASES = [
     ],
     steps: [
       ['Ausgangslage', 'Ein Mittelständler baut Antriebe, die in halb Europa laufen. Logo, Prospekte und Website stammen aus drei Jahrzehnten, und Bewerber wie Einkäufer sehen das.'],
-      ['Strategie', 'Ein Satz als Fundament: „Bewegung, auf die man sich verlässt.“ Daraus leiten wir Bildsprache, Ton und den Aufbau der Website ab.'],
+      ['Strategie', 'Ein Satz als Fundament: „Bewegung, auf die man sich verlässt.“ Daraus entstehen Bildsprache, Ton und der Aufbau der Website.'],
       ['Identität', 'Eine Wortmarke mit klarer Kante, Signalblau als Leitfarbe und technische Zeichnungen als grafisches Element statt Stockfotos.'],
       ['Umsetzung', 'Geschäftsausstattung, Produktdatenblätter, Messewand und eine Website mit einer eigenen Seite je Produktlinie.'],
       ['Ziel', 'Mehr qualifizierte Anfragen über die Website und ein Auftritt, der zur Qualität der Produkte passt.'],
@@ -313,7 +313,7 @@ export const CASES = [
     ],
     steps: [
       ['Ausgangslage', 'Volle Auftragsbücher, aber zu wenige Hände. Anzeigen in Jobportalen bringen kaum Bewerbungen von jungen Fachkräften.'],
-      ['Strategie', 'Dorthin gehen, wo Azubis und Gesellen ohnehin sind. Statt Anzeigentext zeigen wir echte Baustellen, echte Leute und das Gefühl, abends ein Haus stehen zu sehen.'],
+      ['Strategie', 'Dorthin gehen, wo Azubis und Gesellen ohnehin sind. Statt Anzeigentext gibt es echte Baustellen, echte Leute und das Gefühl, abends ein Haus stehen zu sehen.'],
       ['Identität', 'Ein wiedererkennbarer Look für alle Videos: Holz, Morgenlicht, kurze Sätze in großen Untertiteln.'],
       ['Umsetzung', 'Monatlicher Redaktionsplan, Kurzvideos von der Baustelle und eine Bewerbungsseite, die in einer Minute ausgefüllt ist.'],
       ['Ziel', 'Mehr Bewerbungen über Social Media, gezählt über die Bewerbungsseite Monat für Monat.'],
@@ -403,7 +403,7 @@ export const CASES = [
       ['Strategie', 'Die Flasche wird zur Hauptfigur: dunkle Bühne, Glut, fliegende Chilis. Ein Look, der im Feed sofort auffällt und sich durch alle Formate zieht.'],
       ['Identität', 'Ein neues Etikett auf Kraftpapier mit handgeschriebenem Schriftzug und gezeichneter Chili. Die Marke soll nach Manufaktur aussehen, nicht nach Konzern.'],
       ['Umsetzung', 'Aus dem Handyfoto entstehen ein Kampagnenbild in 4K, ein Produktspot in 16:9 und eine Hochformat-Fassung für Reels und Stories.'],
-      ['Ziel', 'Mehr Besuche im Shop über Social Media. Jedes Format bekommt einen eigenen markierten Link, damit wir sehen, was wirkt.'],
+      ['Ziel', 'Mehr Besuche im Shop über Social Media. Jedes Format bekommt einen eigenen markierten Link, damit sichtbar wird, was wirkt.'],
     ],
     deliverables: ['Etikett', 'Key Visual 4K', 'Produktspot 16:9', 'Reel 9:16'],
   },

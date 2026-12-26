@@ -31,7 +31,7 @@
     document.body.classList.add('is-loaded');
     if (!loader) return;
     loader.classList.add('is-opening');
-    setTimeout(() => loader.classList.add('is-done'), 1400);
+    setTimeout(() => loader.classList.add('is-done'), 850);
   };
   // Wer per Anker (#kontakt) oder mit reduzierter Bewegung kommt, sieht keinen Ladebildschirm
   let seen = false;
@@ -43,7 +43,7 @@
   } else {
     const count = $('.loader__count');
     const words = $$('.loader__worlds span');
-    const DURATION = 1000;
+    const DURATION = 650;
     const start = performance.now();
     let shown = -1;
     const tick = (now) => {
@@ -60,7 +60,7 @@
         setTimeout(() => loader.removeAttribute('data-glitch'), 90);
       }
       if (p < 1) requestAnimationFrame(tick);
-      else setTimeout(finishLoading, 200);
+      else finishLoading();
     };
     requestAnimationFrame(tick);
   }
@@ -228,8 +228,8 @@ void main(){
   /* ---------- Text in Wörter zerlegen ---------- */
   $$('[data-split]').forEach((el) => {
     const words = el.textContent.trim().split(/\s+/);
-    el.setAttribute('aria-label', words.join(' '));
-    el.innerHTML = words.map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+    // Vorleseprogramme bekommen den ganzen Satz, die einzelnen Wörter sind nur Schmuck
+    el.innerHTML = `<span class="sr-only">${words.join(' ')}</span>` + words.map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
   });
 
   /* ---------- Einblenden + Zähler ---------- */
@@ -597,7 +597,7 @@ void main(){
           }
           if (!res.ok || !out.ok) throw new Error(res.status);
           form.reset();
-          say('Danke! Deine Anfrage ist angekommen. Du bekommst innerhalb von 24 Stunden eine Antwort, werktags.');
+          say('Danke! Deine Anfrage ist angekommen. Du bekommst am nächsten Werktag eine Antwort.');
         } catch {
           say(`Das Senden hat gerade nicht geklappt. Deine Nachricht ist nicht verloren: Schick sie bitte direkt an ${EMAIL}.`, true);
           fallback();
@@ -754,9 +754,9 @@ void main(){
       jobs: { title: 'Zeigen, wie es bei euch ist', steps: ['Recruiting-Video im Hochformat', 'Bewerbungsseite, in einer Minute ausgefüllt', 'Anzeigen auf Instagram und TikTok'], kpi: 'Bewerbungen pro Monat', topic: 'Werbevideo' },
     };
     const STAND = {
-      null: 'Wir starten mit einem Video und einer Anzeige und sehen, was ankommt.',
-      poste: 'Wir schauen uns deine letzten Beiträge an und bauen daraus ein Video mit stärkerem Einstieg.',
-      ads: 'Wir testen neue Videos gegen deine laufenden Anzeigen. Die bessere Version bekommt das Budget.',
+      null: 'Start mit einem Video und einer Anzeige, dann zeigt sich, was ankommt.',
+      poste: 'Ich schaue mir deine letzten Beiträge an und baue daraus ein Video mit stärkerem Einstieg.',
+      ads: 'Neue Videos laufen im Test gegen deine bisherigen Anzeigen. Die bessere Version bekommt das Budget.',
     };
     const TAKT = { test: 'Kampagne', dauer: 'Content im Takt' };
     const card = $('.planner__card');
