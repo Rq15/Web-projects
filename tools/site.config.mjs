@@ -413,7 +413,7 @@ export const CASES = [
 // Englische Seite (en.html) für Betriebe in Großbritannien. Keine Preise, Beispiele sind Konzeptmarken.
 export const EN = {
   title: 'VITAKT – AI ads made from a photo of your product',
-  desc: 'I turn one photo of your product into ad pictures and short videos for small businesses in the UK. Storyboard and fixed price first, then production.',
+  desc: 'I turn one photo of your product into ad pictures and short videos for small businesses in the UK. For your first video you watch a preview and only pay if you like it.',
   work: [
     { img: 'media/projekte/soela-desert.jpg', video: '', name: 'Ad pictures', text: 'Your product in a scene that suits it, for your website, posts and stories.', alt: 'Hand holding a serum bottle against desert sand and blue sky' },
     { img: 'media/projekte/alven-clip.jpg', video: 'media/projekte/alven-clip.mp4', name: 'Short videos', text: 'Vertical clips for Reels, TikTok and Shorts. The first three seconds do the work.', alt: 'E-bike rider in spring, still from an ad clip' },
@@ -421,9 +421,9 @@ export const EN = {
   ],
   steps: [
     ['Photo', 'You send a photo of your product. One from your phone is fine.', 'you'],
-    ['Storyboard', 'You see every scene and a fixed price before anything is made.', 'your OK'],
+    ['Storyboard', 'You see every scene before anything is made, and you know what it will cost.', 'your OK'],
     ['Production', 'I make the pictures and the video with AI and check shape, label and size against your photo.', 'AI'],
-    ['Files', 'You get finished files. Nothing goes public until you say so.', 'yours'],
+    ['Files', 'You watch a preview first. If you like it, you get the finished files. Nothing goes public until you say so.', 'yours'],
   ],
   packages: [
     { name: 'Picture set', kind: 'Ad pictures', text: 'Ad pictures of your product, built from your own photo.', points: ['25 pictures in 5 formats', 'Ready for website, posts and stories', '2 rounds of changes'] },
@@ -436,7 +436,7 @@ export const EN = {
     ['Are the pictures real photos?', 'No. They are made with AI, starting from a real photo of your product. The scene is invented, your product should not be. I check every picture by hand, and you check it before it is published.'],
     ['Do I have to say that they are made with AI?', 'Instagram, Facebook and TikTok have a switch for it when you upload. I send a short note on how to use it with every set.'],
     ['Why not use a free AI tool myself?', 'For a single picture a free tool is often enough. I do what comes next: the idea, a set that looks like one campaign, the video with editing and sound, and the check that label, shape and size of your product are right.'],
-    ['What does it cost?', 'It depends on what you need. You get a fixed price together with the storyboard, before anything starts.'],
+    ['What does it cost?', 'For your first video you pay what it is worth to you, and only if you like the preview. I tell you my guide price and the minimum before I start. For everything after that you get a fixed price together with the storyboard.'],
     ['You are in Germany. Is that a problem?', 'No. Everything happens by email or video call, in English, and you receive digital files.'],
   ],
 };

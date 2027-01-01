@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 node tools/build.mjs
 rm -rf dist
 mkdir -p dist
-cp ./*.html robots.txt sitemap.xml dist/
+cp ./*.html robots.txt sitemap.xml _headers dist/
 cp -R assets css js media dist/
 rm -f dist/kampagne-vorlage.html
 # Cloudflare Pages nimmt keine Datei über 25 MiB an

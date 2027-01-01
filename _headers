@@ -1,0 +1,3 @@
+# Nur eigene Skripte: Cloudflare hängt sonst sein Statistik-Skript an, und der Datenschutz verspricht keine Statistik.
+/*
+  Content-Security-Policy: script-src 'self' 'unsafe-inline'

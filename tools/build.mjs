@@ -725,7 +725,7 @@ add({ file: 'en.html', lang: 'en', alt: 'index.html', title: EN.title, desc: EN.
     <section class="page-hero">
       <p class="label">AI ads for small businesses in the UK</p>
       <h1>One photo of your product. Ads <em>nobody skips</em>.</h1>
-      <p class="page-hero__lead">I turn it into ad pictures and short videos that look like cinema and still show your real product. You see the storyboard and a fixed price first.</p>
+      <p class="page-hero__lead">I turn it into ad pictures and short videos that look like cinema and still show your real product. For your first video you watch a preview and only pay if you like it.</p>
       <div class="hero__cta"><a class="btn btn--primary" href="#kontakt" data-magnetic>Show me your product <span aria-hidden="true">↗</span></a><a class="btn btn--ghost" href="#work">See examples</a></div>
       ${ECG}
     </section>
@@ -745,7 +745,7 @@ ${sectionHead('How it works', 'From photo to <em>ad</em>.', 'Four steps. You app
       </ol>
     </section>
     <section class="packages" id="packages">
-${sectionHead('Packages', 'Three ways to <em>start</em>.', 'You get a fixed price with the storyboard. Until then it costs you nothing.')}
+${sectionHead('Packages', 'Three ways to <em>start</em>.', 'Your first video: watch a preview and only pay if you like it. For everything else you get a fixed price with the storyboard.')}
       <div class="packages__grid">
         ${EN.packages.map((p) => `<article class="package${p.featured ? ' package--featured' : ''}" data-reveal>
           <p class="package__kind">${p.kind}${p.featured ? ' · My suggestion' : ''}</p><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>
