@@ -771,7 +771,7 @@ add({ file: 'privacy.html', lang: 'en', noindex: true, title: `Privacy – ${SIT
       <h2>4. If you write to me</h2>
       <p>I use what you send me (name, email address, business, message) to answer you. The form sends it encrypted through Cloudflare to my mailbox, and the website does not store it. If no contract follows, I usually delete enquiries after 12 months at the latest. For contracts, the statutory retention periods apply.</p>
       <h2>5. Your rights</h2>
-      <p>You have the right of access, correction, deletion, restriction, data portability and objection. Write to the address above. You can also complain to a data protection authority, for example the Hessian Commissioner for Data Protection and Freedom of Information in Germany or the Information Commissioner’s Office in the UK.</p>
+      <p>You have the right of access, correction, deletion, restriction, data portability and objection. Write to the address above. You can also complain to a data protection authority, for example the Data Protection Commissioner of Rhineland-Palatinate in Germany or the Information Commissioner’s Office in the UK.</p>
       <p>The German version is at <a href="datenschutz.html" hreflang="de">Datenschutz</a>.</p>
     </article>` });
 
@@ -817,7 +817,7 @@ const LEGAL = {
       <h2>9. Verschlüsselung</h2>
       <p>Diese Seite nutzt aus Sicherheitsgründen eine TLS-Verschlüsselung. Du erkennst sie am „https://“ in der Adresszeile.</p>
       <h2>10. Deine Rechte</h2>
-      <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Schreib dazu einfach an die oben genannte E-Mail-Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.</p>
+      <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Schreib dazu einfach an die oben genannte E-Mail-Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz.</p>
       <h2>11. Änderungen</h2>
       <p>Ich passe diese Erklärung an, wenn sich die Seite oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>`],
 };
