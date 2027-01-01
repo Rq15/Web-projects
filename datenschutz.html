@@ -16,16 +16,17 @@
   <meta property="og:image" content="https://vitakt.riadsweb.de/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('vitakt-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
   
 </head>
-<body class="" data-page data-email="info@riadsweb.de" data-endpoint="">
+<body class="" data-page data-email="info@riadsweb.de" data-endpoint="/api/anfrage">
 
   <canvas class="atmos" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <div class="progress"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <a class="skip" href="#top">Zum Inhalt</a>
 
   <header class="nav">
     <a class="nav__logo" href="index.html" aria-label="VITAKT – zur Startseite" data-magnetic><svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg>VITAKT</a>
@@ -36,21 +37,25 @@
         <li><a href="projekte.html">Projekte</a></li>
         <li><a href="index.html#showreel">Showreel</a></li>
         <li><a href="index.html#angebote">Angebote</a></li>
-        <li><a href="ratgeber.html">Ratgeber</a></li>
+        <li><a href="index.html#prozess">Ablauf</a></li>
+        <li class="nav__only-menu"><a href="index.html#kontakt">Kontakt</a></li>
+        <li class="nav__only-menu"><a href="ratgeber.html">Ratgeber</a></li>
+        <li class="nav__only-menu"><a href="check.html">Gratis-Check</a></li>
+        <li class="nav__only-menu"><a href="en.html" lang="en" hreflang="en">English</a></li>
       </ul>
     </nav>
     <div class="nav__right">
-      <button class="motion-toggle" type="button" aria-pressed="true" title="Animationen an/aus"><span class="motion-toggle__dot"></span>Motion</button>
       <a class="btn btn--small" href="index.html#kontakt" data-magnetic>Projekt starten</a>
     </div>
   </header>
-  <main id="top">
+  <main id="top" tabindex="-1">
 
     <section class="page-hero">
       <nav class="crumbs" aria-label="Brotkrumen"><a href="index.html">Start</a><span aria-hidden="true">/</span><span aria-current="page">Datenschutz</span></nav>
       <p class="label">Rechtliches</p>
       <h1>Datenschutz</h1>
-      <p class="page-hero__lead"></p>
+      
+      
       <svg class="ecg" viewBox="0 0 1600 120" preserveAspectRatio="none" fill="none" aria-hidden="true"><path pathLength="1" d="M0 80h420l18-12 16 12h60l14-60 22 96 18-66 12 30h150l18-12 16 12h70l14-64 22 100 18-70 12 34h170l40-20 60 6 70-34 60 8 99-52"/></svg>
     </section>
     <article class="prose">
@@ -61,18 +66,22 @@
       <h2>3. Hosting und Server-Logfiles</h2>
       <p>Diese Webseite wird bei Cloudflare gehostet. Anbieter ist die Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (für die EU: Cloudflare Germany GmbH, München). Beim Aufruf werden technisch notwendige Daten (zum Beispiel IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp) in Server-Logfiles verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb). Dabei können Daten in die USA übertragen werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert; für die Übermittlung besteht damit ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).</p>
       <h2>4. Kontaktaufnahme</h2>
-      <p>Wenn du mir per E-Mail, Telefon oder über das Anfrageformular schreibst, verarbeite ich deine Angaben (Name, E-Mail-Adresse, falls angegeben Unternehmen und Nachricht) zur Bearbeitung deiner Anfrage. Das Formular öffnet dein eigenes E-Mail-Programm; die Daten werden nicht auf dieser Webseite gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).</p>
-      <h2>5. Sichtbarkeits-Check</h2>
+      <p>Wenn du mir per E-Mail, Telefon oder über das Anfrageformular schreibst, verarbeite ich deine Angaben (Name, E-Mail-Adresse, falls angegeben Unternehmen und Nachricht) zur Bearbeitung deiner Anfrage. Das Anfrageformular überträgt deine Angaben verschlüsselt an eine Funktion dieser Webseite bei Cloudflare, die sie mir über den E-Mail-Dienst von Cloudflare als E-Mail zustellt. Auf der Webseite selbst werden die Angaben nicht gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).</p>
+      <h2>5. Wenn ich dich angeschrieben habe</h2>
+      <p>Ich suche Betriebe, für die ich Werbebilder machen könnte, und schreibe manche davon an. Dafür verarbeite ich öffentlich zugängliche Angaben: Name des Betriebs, Anschrift, Kontaktadresse, Rechtsform, Bewertungen und, wenn genannt, den Namen der Ansprechperson. Die Angaben stammen von deiner Webseite, aus dem Handelsregister (in Großbritannien Companies House) und aus deinem Google-Eintrag. Für die Beispielbilder nutze ich Fotos deiner Produkte von deiner Webseite als Vorlage.</p>
+      <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist es, mein Angebot passenden Betrieben vorzustellen. Ich versende und ordne die Nachrichten mit Diensten von Google (Gmail) und Anthropic (Claude), die Bilder entstehen mit dem Dienst Higgsfield. Dabei können Daten in den USA verarbeitet werden. Kommt kein Kontakt zustande, lösche ich die Angaben spätestens 12 Monate nach der letzten Nachricht.</p>
+      <p><strong>Du kannst jederzeit widersprechen.</strong> Antworte mit „Nein“ oder „No“, dann schreibe ich nicht mehr. Ich merke mir dann nur noch deine Adresse, damit ich dich nicht versehentlich erneut anschreibe.</p>
+      <h2>6. Sichtbarkeits-Check</h2>
       <p>Der Sichtbarkeits-Check läuft vollständig in deinem Browser. Deine Antworten werden nicht an mich übertragen, solange du sie mir nicht selbst schickst.</p>
-      <h2>6. Links zu anderen Seiten</h2>
+      <h2>7. Links zu anderen Seiten</h2>
       <p>Diese Webseite verlinkt auf andere Seiten, zum Beispiel auf LinkedIn. Erst wenn du einen solchen Link anklickst, werden Daten an den jeweiligen Anbieter übertragen.</p>
-      <h2>7. Speicherdauer</h2>
+      <h2>8. Speicherdauer</h2>
       <p>Anfragen speichere ich, solange es zur Bearbeitung erforderlich ist. Kommt kein Vertrag zustande, lösche ich sie in der Regel spätestens nach 12 Monaten. Bei einem Vertrag gelten die gesetzlichen Aufbewahrungsfristen (zum Beispiel für Rechnungen).</p>
-      <h2>8. Verschlüsselung</h2>
+      <h2>9. Verschlüsselung</h2>
       <p>Diese Seite nutzt aus Sicherheitsgründen eine TLS-Verschlüsselung. Du erkennst sie am „https://“ in der Adresszeile.</p>
-      <h2>9. Deine Rechte</h2>
+      <h2>10. Deine Rechte</h2>
       <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Schreib dazu einfach an die oben genannte E-Mail-Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz.</p>
-      <h2>10. Änderungen</h2>
+      <h2>11. Änderungen</h2>
       <p>Ich passe diese Erklärung an, wenn sich die Seite oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>
     </article>
   </main>
@@ -82,13 +91,13 @@
     <div class="footer__cols">
       <nav aria-label="Agentur"><a href="projekte.html">Projekte</a><a href="index.html#angebote">Angebote</a><a href="index.html#prozess">Ablauf</a><a href="ratgeber.html">Ratgeber</a><a href="check.html">Gratis-Check</a><a href="index.html#kontakt">Kontakt</a></nav>
       <nav aria-label="Leistungen"><a href="content-video.html">KI-Werbevideos &amp; Bilder</a><a href="kampagnen.html">Kampagnen &amp; Anzeigen</a><a href="marke-design.html">Marke &amp; Design</a><a href="websites.html">Websites</a><a href="social-media.html">Social Media</a><a href="sichtbarkeit-google-ki.html">Google &amp; KI-Sichtbarkeit</a></nav>
-      <nav aria-label="Social Media"><a href="https://www.linkedin.com/in/riad-chow" rel="me">LinkedIn</a><a href="links.html">Alle Links</a></nav>
+      <nav aria-label="Social Media"><a href="https://www.linkedin.com/in/riad-chow" rel="me">LinkedIn</a><a href="links.html">Alle Links</a><a href="en.html" lang="en" hreflang="en">English</a></nav>
       <div class="footer__brand">
         <a class="nav__logo" href="index.html"><svg viewBox="0 0 64 28" fill="none" aria-hidden="true"><path d="M2 15h14l5-11 8 21 6-14 4 4h23"/></svg>VITAKT</a>
-        <p>Marketing &amp; Content, das gefunden wird</p>
+        <p>Werbung, die keiner überspringt</p>
       </div>
     </div>
-    <div class="footer__legal"><span>© <span id="year">2026</span> VITAKT · ein Angebot von <a href="https://riadsweb.de" rel="noopener">riadsweb</a></span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <div class="footer__legal"><span>© <span id="year">2026</span> VITAKT · ein Angebot von <a href="https://riadsweb.de" rel="noopener">riadsweb</a></span><button class="motion-toggle" type="button" aria-pressed="true"><span class="motion-toggle__dot"></span>Animationen</button><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
   </footer>
   <dialog class="player" id="player" aria-label="Video" closedby="any">
     <form method="dialog"><button class="player__close" aria-label="Schließen">Schließen ✕</button></form>

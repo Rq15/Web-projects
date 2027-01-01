@@ -42,7 +42,7 @@ Vorschaubild bei `poster`, dann neu bauen.
 ## Vor dem Livegang
 
 Erledigt (21.12.2026): Domain `vitakt.riadsweb.de`, E-Mail und Telefon von
-riadsweb, Ansprechpartner mit Foto, LinkedIn, Showreel mit fünf Clips,
+riadsweb, LinkedIn, Showreel mit fünf Clips,
 Impressum und Datenschutz (Angaben wie riadsweb.de), keine sichtbaren
 Platzhalter mehr außer in der internen `kampagne-vorlage.html` (nicht verlinkt).
 

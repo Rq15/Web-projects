@@ -1,8 +1,11 @@
 # VITAKT – Projektkontext
 
-Webseite der Werbeagentur VITAKT („Marketing & Content, das gefunden wird“).
-Sprache der Seite und der Zusammenarbeit: Deutsch, Du-Ansprache, die Agentur
-spricht als „wir“.
+Webseite der KI-Werbeagentur VITAKT („Werbung, die keiner überspringt“).
+Sprache der Seite und der Zusammenarbeit: Deutsch, Du-Ansprache. Die Seite
+spricht in der Ich-Form, nicht als „wir“. Kein Foto von Riad auf der
+Seite und kein Hinweis auf „nur ein Ansprechpartner“ (Riad, 01.01.2027).
+Hauptangebot: Werbevideos, Produktbilder, Anzeigen schalten. Alles andere
+steht eine Ebene tiefer. Keine Preise auf der Seite (Stand 25.12.2026).
 
 ## Arbeitsweise
 
