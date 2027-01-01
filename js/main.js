@@ -559,6 +559,7 @@ void main(){
   }));
 
   /* ---------- Kontaktformular ---------- */
+  const t = (de, en) => (document.documentElement.lang === 'en' ? en : de);
   $$('form.form').forEach((form) => {
     const status = $('.form__status', form);
     const say = (text, error) => {
@@ -570,38 +571,38 @@ void main(){
       const fields = $$('[required]', form);
       fields.forEach((f) => f.setAttribute('aria-invalid', String(!f.checkValidity())));
       const bad = fields.find((f) => !f.checkValidity());
-      if (bad) { say('Bitte fülle die markierten Felder aus.', true); bad.focus(); return; }
+      if (bad) { say(t('Bitte fülle die markierten Felder aus.', 'Please fill in the marked fields.'), true); bad.focus(); return; }
 
       const data = Object.fromEntries(new FormData(form));
       const body = `Name: ${data.name}\nUnternehmen: ${data.company || '–'}\nE-Mail: ${data.email}\nThema: ${data.topic}\n\n${data.message}`;
       // Ausweg, falls der Versand nicht klappt: Nachricht kopieren oder im Mailprogramm öffnen
       const fallback = () => {
-        const copy = Object.assign(document.createElement('button'), { type: 'button', className: 'form__copy', textContent: 'Nachricht kopieren' });
+        const copy = Object.assign(document.createElement('button'), { type: 'button', className: 'form__copy', textContent: t('Nachricht kopieren', 'Copy message') });
         copy.addEventListener('click', async () => {
-          try { await navigator.clipboard.writeText(body); copy.textContent = 'Kopiert'; }
-          catch { copy.textContent = 'Kopieren hat nicht geklappt'; }
+          try { await navigator.clipboard.writeText(body); copy.textContent = t('Kopiert', 'Copied'); }
+          catch { copy.textContent = t('Kopieren hat nicht geklappt', 'Copying did not work'); }
         });
-        const mail = Object.assign(document.createElement('a'), { className: 'form__copy', textContent: 'Im Mailprogramm öffnen', href: `mailto:${EMAIL}?subject=${encodeURIComponent('Anfrage: ' + data.topic)}&body=${encodeURIComponent(body)}` });
+        const mail = Object.assign(document.createElement('a'), { className: 'form__copy', textContent: t('Im Mailprogramm öffnen', 'Open in email app'), href: `mailto:${EMAIL}?subject=${encodeURIComponent('Anfrage: ' + data.topic)}&body=${encodeURIComponent(body)}` });
         status.append(copy, mail);
       };
       if (ENDPOINT) {
         const btn = $('button[type="submit"]', form);
         btn.disabled = true;
-        say('Wird gesendet …');
+        say(t('Wird gesendet …', 'Sending …'));
         try {
           const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
           const out = await res.json().catch(() => ({}));
           if (res.status === 422 && Array.isArray(out.fields)) {
             out.fields.forEach((n) => form.elements[n]?.setAttribute('aria-invalid', 'true'));
-            say('Bitte prüfe die markierten Felder.', true);
+            say(t('Bitte prüfe die markierten Felder.', 'Please check the marked fields.'), true);
             form.elements[out.fields[0]]?.focus();
             return;
           }
           if (!res.ok || !out.ok) throw new Error(res.status);
           form.reset();
-          say('Danke! Deine Anfrage ist angekommen. Du bekommst am nächsten Werktag eine Antwort.');
+          say(t('Danke! Deine Anfrage ist angekommen. Du bekommst am nächsten Werktag eine Antwort.', 'Thank you! Your message has arrived. You will get an answer on the next working day.'));
         } catch {
-          say(`Das Senden hat gerade nicht geklappt. Deine Nachricht ist nicht verloren: Schick sie bitte direkt an ${EMAIL}.`, true);
+          say(t(`Das Senden hat gerade nicht geklappt. Deine Nachricht ist nicht verloren: Schick sie bitte direkt an ${EMAIL}.`, `Sending did not work just now. Your message is not lost: please send it directly to ${EMAIL}.`), true);
           fallback();
         } finally {
           btn.disabled = false;

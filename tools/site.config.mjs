@@ -47,15 +47,15 @@ export const SERVICES = [
     ],
     faq: [
       ['Welche Kanäle brauche ich?', 'Meist reichen zwei. Ich wähle danach aus, wo deine Kunden ohnehin unterwegs sind und welches Format dein Angebot am besten zeigt.'],
-      ['Wie viel Zeit kostet mich das?', 'Ein Gespräch zum Start und danach eine Freigaberunde pro Monat. Wer selbst vor die Kamera möchte, plant zusätzlich einen Drehtermin ein.'],
+      ['Wie viel Zeit kostet mich das?', 'Ein Gespräch zum Start und danach eine Freigaberunde pro Monat.'],
       ['Ab wann sehe ich Ergebnisse?', 'Organische Reichweite baut sich über mehrere Monate auf. Schneller geht es mit bezahlten Anzeigen, die ich auf Wunsch parallel schalte.'],
     ],
   },
   {
     slug: 'content-video', glow: '#ff4d2e', short: 'Werbevideos, Produktbilder, Reels', num: '02', name: 'KI-Werbevideos & Bilder',
-    teaser: 'Werbefilme im Kino-Look, die Welt und Stil wechseln, bis dein Produkt auftaucht. Mit KI oder echter Kamera produziert.',
+    teaser: 'Werbefilme im Kino-Look, die Welt und Stil wechseln, bis dein Produkt auftaucht. Mit KI produziert, ausgehend von einem echten Foto.',
     h1: 'Videos, die in den ersten <em>Sekunden</em> überzeugen',
-    lead: 'Ich entwickle Idee, Skript und Schnitt für Reels, TikToks und Shorts. Gedreht wird mit Kamera oder mit KI, je nachdem, was dein Produkt am besten zeigt.',
+    lead: 'Ich entwickle Idee, Skript und Schnitt für Reels, TikToks und Shorts. Produziert wird mit KI, ausgehend von einem echten Foto deines Produkts.',
     items: [
       ['Idee und Hook-Varianten', 'Zu jedem Video mehrere Einstiege, damit sich testen lässt, welcher die Zuschauer hält.'],
       ['Skript mit festem Aufbau', 'Hook, Versprechen, Inhalt, Handlungsaufruf. Jede Sekunde hat eine Aufgabe.'],
@@ -173,6 +173,7 @@ export const FAQ = [
   ['Was kostet die Zusammenarbeit?', 'Das hängt vom Umfang ab. Nach dem ersten Gespräch bekommst du ein Angebot mit festem Preis, bevor irgendetwas startet.'],
   ['Wie läuft der Start ab?', 'Ein Gespräch, danach bekommst du ein Storyboard und den festen Preis. Erst wenn du beides freigibst, beginnt die Produktion.'],
   ['Arbeitest du mit KI?', 'Ja. Bilder und Videos entstehen mit KI, ausgehend von einem echten Foto deines Produkts. Ich prüfe jedes Ergebnis von Hand, und nichts wird veröffentlicht, bevor du es freigegeben hast.'],
+  ['Warum nicht selbst mit einem KI-Tool?', 'Für ein einzelnes Bild reicht ein kostenloses Tool oft aus. Ich übernehme, was danach kommt: die Idee, eine Bildreihe aus einem Guss, das Video mit Schnitt und Ton, die Prüfung, ob Etikett, Form und Größe deines Produkts stimmen, und auf Wunsch die Anzeigen.'],
   ['Wie sehe ich, ob es wirkt?', 'Wenn ich die Anzeigen für dich schalte, bekommst du eine Auswertung: was es gekostet hat, wie viele Menschen es gesehen haben und was daraus geworden ist. Ohne Anzeigen bekommst du die fertigen Dateien und entscheidest selbst.'],
 ];
 
@@ -408,3 +409,34 @@ export const CASES = [
     deliverables: ['Etikett', 'Key Visual 4K', 'Produktspot 16:9', 'Reel 9:16'],
   },
 ];
+
+// Englische Seite (en.html) für Betriebe in Großbritannien. Keine Preise, Beispiele sind Konzeptmarken.
+export const EN = {
+  title: 'VITAKT – AI ads made from a photo of your product',
+  desc: 'I turn one photo of your product into ad pictures and short videos for small businesses in the UK. Storyboard and fixed price first, then production.',
+  work: [
+    { img: 'media/projekte/soela-desert.jpg', video: '', name: 'Ad pictures', text: 'Your product in a scene that suits it, for your website, posts and stories.', alt: 'Hand holding a serum bottle against desert sand and blue sky' },
+    { img: 'media/projekte/alven-clip.jpg', video: 'media/projekte/alven-clip.mp4', name: 'Short videos', text: 'Vertical clips for Reels, TikTok and Shorts. The first three seconds do the work.', alt: 'E-bike rider in spring, still from an ad clip' },
+    { img: 'media/projekte/mavero-key.jpg', video: '', name: 'Running the ads', text: 'If you like, I set up the ads on Meta, TikTok or Google and show you what came of them.', alt: 'Industrial gearbox in studio light, key picture for a concept brand' },
+  ],
+  steps: [
+    ['Photo', 'You send a photo of your product. One from your phone is fine.', 'you'],
+    ['Storyboard', 'You see every scene and a fixed price before anything is made.', 'your OK'],
+    ['Production', 'I make the pictures and the video with AI and check shape, label and size against your photo.', 'AI'],
+    ['Files', 'You get finished files. Nothing goes public until you say so.', 'yours'],
+  ],
+  packages: [
+    { name: 'Picture set', kind: 'Ad pictures', text: 'Ad pictures of your product, built from your own photo.', points: ['25 pictures in 5 formats', 'Ready for website, posts and stories', '2 rounds of changes'] },
+    { name: 'Starter set', kind: 'Pictures and video', featured: true, text: 'Pictures and a short video, so you can test ads straight away.', points: ['25 pictures in 5 formats', '1 video of up to 20 seconds with music', '3 different openings to test', '2 rounds of changes'] },
+    { name: 'Ad film', kind: 'Video', text: 'A film that tells a story and ends on your product.', points: ['Up to 45 seconds with story and voice-over', 'Short version of 15 seconds', '10 pictures', '2 rounds of changes'] },
+  ],
+  topics: ['Ad pictures', 'Short video', 'Running ads', 'Not sure yet'],
+  faq: [
+    ['You emailed me. Why?', 'I found your business online and made a few ad pictures for it, to show you what is possible. They are yours to use in your own ads, for free. If you would rather not hear from me, reply “no” and I will not write again.'],
+    ['Are the pictures real photos?', 'No. They are made with AI, starting from a real photo of your product. The scene is invented, your product should not be. I check every picture by hand, and you check it before it is published.'],
+    ['Do I have to say that they are made with AI?', 'Instagram, Facebook and TikTok have a switch for it when you upload. I send a short note on how to use it with every set.'],
+    ['Why not use a free AI tool myself?', 'For a single picture a free tool is often enough. I do what comes next: the idea, a set that looks like one campaign, the video with editing and sound, and the check that label, shape and size of your product are right.'],
+    ['What does it cost?', 'It depends on what you need. You get a fixed price together with the storyboard, before anything starts.'],
+    ['You are in Germany. Is that a problem?', 'No. Everything happens by email or video call, in English, and you receive digital files.'],
+  ],
+};

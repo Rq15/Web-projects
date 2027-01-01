@@ -2,7 +2,7 @@
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, TRAILER, REELS, SERVICES, PACKAGES, FAQ, ARTICLES, CHECK, CASES } from './site.config.mjs';
+import { SITE, TRAILER, REELS, SERVICES, PACKAGES, FAQ, ARTICLES, CHECK, CASES, EN } from './site.config.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -77,6 +77,7 @@ const nav = (home, file = '') => {
         <li class="nav__only-menu"><a href="${p}#kontakt">Kontakt</a></li>
         <li class="nav__only-menu"><a href="ratgeber.html"${cur('ratgeber.html')}>Ratgeber</a></li>
         <li class="nav__only-menu"><a href="check.html"${cur('check.html')}>Gratis-Check</a></li>
+        <li class="nav__only-menu"><a href="en.html" lang="en" hreflang="en">English</a></li>
       </ul>
     </nav>
     <div class="nav__right">
@@ -91,7 +92,7 @@ const footer = () => `
     <div class="footer__cols">
       <nav aria-label="Agentur"><a href="projekte.html">Projekte</a><a href="index.html#angebote">Angebote</a><a href="index.html#prozess">Ablauf</a><a href="ratgeber.html">Ratgeber</a><a href="check.html">Gratis-Check</a><a href="index.html#kontakt">Kontakt</a></nav>
       <nav aria-label="Leistungen">${SERVICES_ORDERED().map((s) => `<a href="${s.slug}.html">${esc(s.name)}</a>`).join('')}</nav>
-      <nav aria-label="Social Media">${Object.entries(SITE.social).filter(([, v]) => v).map(([k, v]) => `<a href="${v}" rel="me">${k}</a>`).join('')}<a href="links.html">Alle Links</a></nav>
+      <nav aria-label="Social Media">${Object.entries(SITE.social).filter(([, v]) => v).map(([k, v]) => `<a href="${v}" rel="me">${k}</a>`).join('')}<a href="links.html">Alle Links</a><a href="en.html" lang="en" hreflang="en">English</a></nav>
       <div class="footer__brand">
         <a class="nav__logo" href="index.html">${PULSE}${SITE.name}</a>
         <p>${esc(SITE.claim)}</p>
@@ -100,15 +101,45 @@ const footer = () => `
     <div class="footer__legal"><span>© <span id="year">2026</span> ${SITE.name} · ein Angebot von <a href="${SITE.legal.parentUrl}" rel="noopener">${SITE.legal.parent}</a></span><button class="motion-toggle" type="button" aria-pressed="true"><span class="motion-toggle__dot"></span>Animationen</button><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
   </footer>`;
 
-const layout = ({ file, title, desc, body, home = false, noindex = false, ld = [], bare = false, cls = '' }) => `<!DOCTYPE html>
-<html lang="de">
+const navEn = (file) => {
+  const p = file === 'en.html' ? '' : 'en.html';
+  return `
+  <header class="nav">
+    <a class="nav__logo" href="${p || '#top'}" aria-label="${SITE.name}, home" data-magnetic>${PULSE}${SITE.name}</a>
+    <nav aria-label="Main">
+      <button class="nav__menu-btn" type="button" popovertarget="menu">Menu</button>
+      <ul class="nav__links" id="menu" popover>
+        <li><a href="${p}#work">What you get</a></li>
+        <li><a href="${p}#how">How it works</a></li>
+        <li><a href="${p}#faq">Questions</a></li>
+        <li><a href="index.html" lang="de" hreflang="de">Deutsch</a></li>
+      </ul>
+    </nav>
+    <div class="nav__right"><a class="btn btn--small" href="${p}#kontakt" data-magnetic>Write to me</a></div>
+  </header>`;
+};
+const footerEn = () => `
+  <footer class="footer">
+    <div class="footer__glow" aria-hidden="true"></div>
+    <div class="footer__cols">
+      <nav aria-label="Site"><a href="en.html#work">What you get</a><a href="en.html#how">How it works</a><a href="en.html#faq">Questions</a><a href="en.html#kontakt">Contact</a></nav>
+      <nav aria-label="More"><a href="index.html" lang="de" hreflang="de">Deutsche Seite</a>${SITE.social.LinkedIn ? `<a href="${SITE.social.LinkedIn}" rel="me">LinkedIn</a>` : ''}</nav>
+      <div class="footer__brand"><a class="nav__logo" href="en.html">${PULSE}${SITE.name}</a><p>Ads nobody skips</p></div>
+    </div>
+    <div class="footer__legal"><span>© <span id="year">2026</span> ${SITE.name} · a service of <a href="${SITE.legal.parentUrl}" rel="noopener">${SITE.legal.parent}</a></span><button class="motion-toggle" type="button" aria-pressed="true"><span class="motion-toggle__dot"></span>Animations</button><a href="impressum.html" hreflang="de">Legal notice (German)</a><a href="privacy.html">Privacy</a></div>
+  </footer>`;
+
+const layout = ({ file, title, desc, body, home = false, noindex = false, ld = [], bare = false, cls = '', lang = 'de', alt = '' }) => `<!DOCTYPE html>
+<html lang="${lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="claude:search" content="${esc(`${title}. ${desc} Dunkle, animierte Agentur-Webseite in Schwarz und Neon-Lime mit Herzschlag-Linie.`)}">
   <meta name="description" content="${esc(desc)}">
-  ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url(file)}">`}
+  ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url(file)}">${alt ? `
+  <link rel="alternate" hreflang="${lang}" href="${url(file)}">
+  <link rel="alternate" hreflang="${lang === 'de' ? 'en' : 'de'}" href="${url(alt)}">` : ''}`}
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${SITE.name}">
@@ -139,14 +170,14 @@ ${home ? `  <div class="loader" aria-hidden="true">
   <div class="grain" aria-hidden="true"></div>
   <div class="progress"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
-  <a class="skip" href="#top">Zum Inhalt</a>
-${bare ? '' : nav(home, file)}
+  <a class="skip" href="#top">${lang === 'en' ? 'Skip to content' : 'Zum Inhalt'}</a>
+${bare ? '' : lang === 'en' ? navEn(file) : nav(home, file)}
   <main id="top" tabindex="-1">
 ${body}
   </main>
-${bare ? '' : footer()}
+${bare ? '' : lang === 'en' ? footerEn() : footer()}
   <dialog class="player" id="player" aria-label="Video" closedby="any">
-    <form method="dialog"><button class="player__close" aria-label="Schließen">Schließen ✕</button></form>
+    <form method="dialog"><button class="player__close" aria-label="${lang === 'en' ? 'Close' : 'Schließen'}">${lang === 'en' ? 'Close' : 'Schließen'} ✕</button></form>
     <div class="player__stage"></div>
   </dialog>
   <script src="js/main.js" defer></script>
@@ -402,7 +433,7 @@ ${sectionHead('Angebote', 'Drei Pakete für dein <em>Produkt</em>.', 'Du bekomms
 ${faqBlock(FAQ)}
 ${contactForm()}`;
 
-add({ file: 'index.html', home: true, title: `${SITE.name} – KI-Werbeagentur für Werbevideos und Produktbilder`, desc: SITE.description, body: home, ld: [orgLd, faqLd(FAQ)] });
+add({ file: 'index.html', alt: 'en.html', home: true, title: `${SITE.name} – KI-Werbeagentur für Werbevideos und Produktbilder`, desc: SITE.description, body: home, ld: [orgLd, faqLd(FAQ)] });
 
 /* ---------- Leistungsseiten ---------- */
 const builder = `
@@ -669,6 +700,100 @@ add({
     </section>`,
 });
 
+/* ---------- Englische Seite ---------- */
+const faqEn = `
+    <section class="faq" id="faq" aria-labelledby="faq-h">
+      <div class="section-head"><p class="label" data-reveal>Questions</p><h2 id="faq-h" data-reveal>Fair <em>questions</em>.</h2></div>
+      <div class="faq__list">
+        ${EN.faq.map(([q, a]) => `<details data-reveal><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+      </div>
+    </section>`;
+const formEn = `
+    <section class="contact" id="kontakt" data-mood="#ff4d2e">
+      <div class="contact__intro">
+        <p class="label" data-reveal>Contact</p>
+        <h2 class="contact__title" data-reveal>Show me your <em>product</em>.</h2>
+        <p data-reveal>Tell me what you want to advertise. You get a personal answer with a suggestion for a first step.</p>
+        <a class="contact__mail" href="mailto:${SITE.email}" data-cursor="Write" data-reveal>${SITE.email} <span aria-hidden="true">↗</span></a>
+        <a class="contact__phone" href="tel:+49${SITE.phone.replace(/^0/, '').replace(/\s/g, '')}" data-reveal>+49 ${SITE.phone.replace(/^0/, '')}</a>
+      </div>
+      <form class="form" data-reveal aria-label="Enquiry" novalidate>
+        <fieldset class="pick field--wide"><legend>What is it about?</legend>
+          <div class="pick__opts">${EN.topics.map((t, i) => `<label><input type="radio" name="topic" value="${esc(t)}"${i === 0 ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>
+        </fieldset>
+        <div class="field field--wide"><label for="f-msg">What do you want to advertise? <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required aria-describedby="f-msg-e" placeholder="For example: our new hampers, from March, mainly on Instagram"></textarea><small class="field__err" id="f-msg-e">A short line about it is enough.</small></div>
+        <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-e" enterkeyhint="next"><small class="field__err" id="f-name-e">What should I call you?</small></div>
+        <div class="field"><label for="f-email">Email <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="f-email-e" enterkeyhint="next"><small class="field__err" id="f-email-e">A valid email address, so that I can answer.</small></div>
+        <div class="field field--wide"><label for="f-company">Business <span class="field__opt">optional</span></label><input id="f-company" name="company" autocomplete="organization" enterkeyhint="send"></div>
+        <div class="form__trap" aria-hidden="true"><label for="f-web">Website (please leave empty)</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn--primary" type="submit" data-magnetic>Send <span aria-hidden="true">↗</span></button>
+        <p class="form__note">Answer on the next working day. No newsletter.</p>
+        <div class="form__status" role="status" aria-live="polite"></div>
+      </form>
+    </section>`;
+add({ file: 'en.html', lang: 'en', alt: 'index.html', title: EN.title, desc: EN.desc, body: `
+    <section class="page-hero">
+      <p class="label">AI ads for small businesses in the UK</p>
+      <h1>One photo of your product. Ads <em>nobody skips</em>.</h1>
+      <p class="page-hero__lead">I turn it into ad pictures and short videos that look like cinema and still show your real product. You see the storyboard and a fixed price first.</p>
+      <div class="hero__cta"><a class="btn btn--primary" href="#kontakt" data-magnetic>Show me your product <span aria-hidden="true">↗</span></a><a class="btn btn--ghost" href="#work">See examples</a></div>
+      ${ECG}
+    </section>
+    <section class="services" id="work">
+${sectionHead('What you get', 'Pictures, video, <em>ads</em>.', 'All three from one person. The brands shown here are invented, they are concept projects of mine.')}
+      <ul class="core">
+        ${EN.work.map((c) => `<li data-reveal><div class="core__card">
+          <span class="core__media">${pic(c.img, c.alt, { sizes: '(max-width: 900px) 92vw, 30vw' })}${c.video ? loopVideo(c.video) : ''}</span>
+          <span class="core__body"><h3>${esc(c.name)}</h3><p>${esc(c.text)}</p></span>
+        </div></li>`).join('\n        ')}
+      </ul>
+    </section>
+    <section class="process" id="how">
+${sectionHead('How it works', 'From photo to <em>ad</em>.', 'Four steps. You approve the storyboard and the result.')}
+      <ol class="steps">
+        ${EN.steps.map(([t, d, tag], i) => `<li data-reveal><span class="steps__num">${String(i + 1).padStart(2, '0')}</span><i>${tag}</i><h3>${t}</h3><p>${d}</p></li>`).join('\n        ')}
+      </ol>
+    </section>
+    <section class="packages" id="packages">
+${sectionHead('Packages', 'Three ways to <em>start</em>.', 'You get a fixed price with the storyboard. Until then it costs you nothing.')}
+      <div class="packages__grid">
+        ${EN.packages.map((p) => `<article class="package${p.featured ? ' package--featured' : ''}" data-reveal>
+          <p class="package__kind">${p.kind}${p.featured ? ' · My suggestion' : ''}</p><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>
+          <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+          <p class="package__price">Fixed price with your storyboard</p>
+          <a class="btn${p.featured ? '' : ' btn--ghost'}" href="#kontakt">Ask about it <span aria-hidden="true">↗</span></a>
+        </article>`).join('\n        ')}
+      </div>
+    </section>
+    <section class="about">
+      <div class="about__photo" data-reveal><img src="${esc(SITE.owner.photo)}" alt="${esc(SITE.owner.name)}" loading="lazy" width="640" height="800"></div>
+      <div class="about__copy">
+        <p class="label" data-reveal>Who you deal with</p>
+        <h2 data-reveal>One person, <em>start to finish</em>.</h2>
+        <p data-reveal>I plan your ad, I make it, and I answer your emails. ${SITE.name} is based in Wiesbaden, Germany, and everything runs by email and video call, in English.</p>
+        <p class="about__name" data-reveal>${esc(SITE.owner.name)} <small>Founder</small></p>
+      </div>
+    </section>
+${faqEn}
+${formEn}` });
+add({ file: 'privacy.html', lang: 'en', noindex: true, title: `Privacy – ${SITE.name}`, desc: `Privacy notice of ${SITE.name}`, body: `
+    <section class="page-hero"><nav class="crumbs" aria-label="Breadcrumb"><a href="en.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Privacy</span></nav><p class="label">Legal</p><h1>Privacy</h1>${ECG}</section>
+    <article class="prose">
+      <h2>1. Who is responsible</h2>
+      <p>${SITE.legal.name}<br>${SITE.legal.street}<br>${SITE.legal.city}, Germany<br>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></p>
+      <h2>2. If I wrote to you</h2>
+      <p>I look for businesses I could make ad pictures for, and I write to some of them. For this I use public information: the name of the business, its address, contact address, legal form, reviews and, where it is named, the contact person. It comes from your website, from Companies House and from your Google listing. For the sample pictures I use product photos from your website as a reference.</p>
+      <p>The legal basis is my legitimate interest in presenting my service to businesses it suits (Art. 6(1)(f) GDPR and UK GDPR). I send and organise messages with services of Google (Gmail) and Anthropic (Claude), and the pictures are made with the service Higgsfield. Data may be processed in the USA. If we do not get in touch, I delete the information no later than 12 months after the last message.</p>
+      <p><strong>You can object at any time.</strong> Reply “no” and I will not write again. I then keep only your address, so that I do not write to you by mistake.</p>
+      <h2>3. This website</h2>
+      <p>No cookies, no analytics, no tracking, no content loaded from third parties. The site is hosted by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. When you open it, technically necessary data such as your IP address, the time and the page are processed in server logs (Art. 6(1)(f) GDPR).</p>
+      <h2>4. If you write to me</h2>
+      <p>I use what you send me (name, email address, business, message) to answer you. The form sends it encrypted through Cloudflare to my mailbox, and the website does not store it. If no contract follows, I usually delete enquiries after 12 months at the latest. For contracts, the statutory retention periods apply.</p>
+      <h2>5. Your rights</h2>
+      <p>You have the right of access, correction, deletion, restriction, data portability and objection. Write to the address above. You can also complain to a data protection authority, for example the Hessian Commissioner for Data Protection and Freedom of Information in Germany or the Information Commissioner’s Office in the UK.</p>
+      <p>The German version is at <a href="datenschutz.html" hreflang="de">Datenschutz</a>.</p>
+    </article>` });
+
 /* ---------- Pflichtseiten ---------- */
 const LEGAL = {
   'impressum.html': ['Impressum', `
@@ -698,17 +823,21 @@ const LEGAL = {
       <p>Diese Webseite wird bei Cloudflare gehostet. Anbieter ist die Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (für die EU: Cloudflare Germany GmbH, München). Beim Aufruf werden technisch notwendige Daten (zum Beispiel IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp) in Server-Logfiles verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb). Dabei können Daten in die USA übertragen werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert; für die Übermittlung besteht damit ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).</p>
       <h2>4. Kontaktaufnahme</h2>
       <p>Wenn du mir per E-Mail, Telefon oder über das Anfrageformular schreibst, verarbeite ich deine Angaben (Name, E-Mail-Adresse, falls angegeben Unternehmen und Nachricht) zur Bearbeitung deiner Anfrage. Das Anfrageformular überträgt deine Angaben verschlüsselt an eine Funktion dieser Webseite bei Cloudflare, die sie mir über den E-Mail-Dienst von Cloudflare als E-Mail zustellt. Auf der Webseite selbst werden die Angaben nicht gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).</p>
-      <h2>5. Sichtbarkeits-Check</h2>
+      <h2>5. Wenn ich dich angeschrieben habe</h2>
+      <p>Ich suche Betriebe, für die ich Werbebilder machen könnte, und schreibe manche davon an. Dafür verarbeite ich öffentlich zugängliche Angaben: Name des Betriebs, Anschrift, Kontaktadresse, Rechtsform, Bewertungen und, wenn genannt, den Namen der Ansprechperson. Die Angaben stammen von deiner Webseite, aus dem Handelsregister (in Großbritannien Companies House) und aus deinem Google-Eintrag. Für die Beispielbilder nutze ich Fotos deiner Produkte von deiner Webseite als Vorlage.</p>
+      <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist es, mein Angebot passenden Betrieben vorzustellen. Ich versende und ordne die Nachrichten mit Diensten von Google (Gmail) und Anthropic (Claude), die Bilder entstehen mit dem Dienst Higgsfield. Dabei können Daten in den USA verarbeitet werden. Kommt kein Kontakt zustande, lösche ich die Angaben spätestens 12 Monate nach der letzten Nachricht.</p>
+      <p><strong>Du kannst jederzeit widersprechen.</strong> Antworte mit „Nein“ oder „No“, dann schreibe ich nicht mehr. Ich merke mir dann nur noch deine Adresse, damit ich dich nicht versehentlich erneut anschreibe.</p>
+      <h2>6. Sichtbarkeits-Check</h2>
       <p>Der Sichtbarkeits-Check läuft vollständig in deinem Browser. Deine Antworten werden nicht an mich übertragen, solange du sie mir nicht selbst schickst.</p>
-      <h2>6. Links zu anderen Seiten</h2>
+      <h2>7. Links zu anderen Seiten</h2>
       <p>Diese Webseite verlinkt auf andere Seiten, zum Beispiel auf LinkedIn. Erst wenn du einen solchen Link anklickst, werden Daten an den jeweiligen Anbieter übertragen.</p>
-      <h2>7. Speicherdauer</h2>
+      <h2>8. Speicherdauer</h2>
       <p>Anfragen speichere ich, solange es zur Bearbeitung erforderlich ist. Kommt kein Vertrag zustande, lösche ich sie in der Regel spätestens nach 12 Monaten. Bei einem Vertrag gelten die gesetzlichen Aufbewahrungsfristen (zum Beispiel für Rechnungen).</p>
-      <h2>8. Verschlüsselung</h2>
+      <h2>9. Verschlüsselung</h2>
       <p>Diese Seite nutzt aus Sicherheitsgründen eine TLS-Verschlüsselung. Du erkennst sie am „https://“ in der Adresszeile.</p>
-      <h2>9. Deine Rechte</h2>
-      <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Schreib dazu einfach an die oben genannte E-Mail-Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz.</p>
-      <h2>10. Änderungen</h2>
+      <h2>10. Deine Rechte</h2>
+      <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Schreib dazu einfach an die oben genannte E-Mail-Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.</p>
+      <h2>11. Änderungen</h2>
       <p>Ich passe diese Erklärung an, wenn sich die Seite oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>`],
 };
 for (const [file, [title, html]] of Object.entries(LEGAL)) {
