@@ -12,7 +12,7 @@ export const SITE = {
   legal: { name: 'Riad Chowdhury', street: 'Egerstraße 11', city: '65205 Wiesbaden', parent: 'riadsweb', parentUrl: 'https://riadsweb.de' },
   // Optional: Adresse eines Formular-Dienstes. Leer = Formular öffnet das Mailprogramm.
   formEndpoint: '',
-  owner: { name: 'Riad Chowdhury', role: 'Gründer & dein Ansprechpartner', photo: 'media/riad-chowdhury.webp' },
+  owner: { name: 'Riad Chowdhury', role: 'Gründer', photo: '' },
   // Profil-Adressen, leere Einträge werden ausgeblendet
   social: { LinkedIn: 'https://www.linkedin.com/in/riad-chow', Instagram: '', TikTok: '', YouTube: '' },
   // false = alle als Platzhalter markierten Blöcke (Arbeiten, Kundenstimmen) verschwinden

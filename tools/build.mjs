@@ -299,7 +299,6 @@ ${sectionHead('Ausgewählte Projekte', 'Marken im <em>Mittelpunkt</em>.', 'Sechs
         <span class="stats__tag">Reichweite ↗</span>
       </div>
       <dl class="stats__grid">
-        <div data-reveal><dd><span data-count="1">1</span></dd><dt>fester Ansprechpartner für alles</dt></div>
         <div data-reveal><dd><span data-count="3">3</span></dd><dt>Formate aus einer Hand: Werbevideo, Produktbild, Anzeige</dt></div>
         <div data-reveal><dd><span data-count="24">24</span> h</dd><dt>bis zur Antwort auf deine Anfrage, werktags</dt></div>
         <div data-reveal><dd><span data-count="0">0</span></dd><dt>Fachchinesisch in unseren Berichten</dt></div>
@@ -307,7 +306,7 @@ ${sectionHead('Ausgewählte Projekte', 'Marken im <em>Mittelpunkt</em>.', 'Sechs
     </section>
 
     <section class="process" id="prozess">
-${sectionHead('Ablauf', 'Klarer Prozess, starke <em>Ergebnisse</em>.', 'Vier Schritte, feste Ansprechpartner, keine Überraschungen. Jede Maßnahme bekommt vor dem Start ein Ziel.')}
+${sectionHead('Ablauf', 'Klarer Prozess, starke <em>Ergebnisse</em>.', 'Vier Schritte, keine Überraschungen. Jede Maßnahme bekommt vor dem Start ein Ziel.')}
       <ol class="rows">
         <li data-reveal><span>01</span><h3>Zuhören</h3><p>Angebot, Markt und Zielgruppe verstehen, bevor ein einziger Beitrag entsteht.</p><small>Start</small></li>
         <li data-reveal><span>02</span><h3>Zuspitzen</h3><p>Markenkern, Leitidee und ein Plan für jeden Kanal, mit Kennzahl.</p><small>Plan</small></li>
@@ -354,15 +353,6 @@ ${sectionHead('Was wir machen', 'Unsere <em>Leistungen</em>.', 'Im Mittelpunkt s
       </div>
     </section>
 ${ctaBand('Wie sichtbar bist du <em>heute</em>?', 'Zehn Fragen, zwei Minuten: Der Check zeigt dir, wo du bei Google, in KI-Antworten und auf Social Media stehst.', 'check.html', 'Gratis-Check starten')}
-    <section class="about" id="ueber">
-      <div class="about__photo" data-reveal>${SITE.owner.photo ? `<img src="${esc(SITE.owner.photo)}" alt="${esc(SITE.owner.name)}" loading="lazy">` : `${PULSE}<span>${ph('Porträtfoto')}</span>`}</div>
-      <div class="about__copy">
-        <p class="label" data-reveal>Dein Ansprechpartner</p>
-        <h2 data-reveal>Eine Person, die <em>dranbleibt</em>.</h2>
-        <p data-reveal>Bei ${SITE.name} sprichst du vom ersten Gespräch bis zum Monatsbericht mit demselben Menschen: dem, der deine Kampagne plant und umsetzt. Rückfragen landen direkt dort, wo die Arbeit entsteht.</p>
-        <p class="about__name" data-reveal>${SITE.owner.name ? esc(SITE.owner.name) : ph('Vorname Nachname')} <small>${esc(SITE.owner.role)}</small></p>
-      </div>
-    </section>
 
     <section class="guide" id="ratgeber">
       <div class="section-head">
