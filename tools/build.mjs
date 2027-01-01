@@ -335,12 +335,12 @@ const home = `
         <li><strong>1 Werktag</strong><span>bis zur Antwort auf deine Anfrage</span></li>
         <li><strong>Fester Preis</strong><span>steht fest, bevor irgendetwas startet</span></li>
         <li><strong>Storyboard</strong><span>du gibst jede Szene vorher frei</span></li>
-        <li><strong>1 Person</strong><span>von der Idee bis zur Anzeige</span></li>
+        <li><strong>2 Korrekturrunden</strong><span>sind in jedem Paket enthalten</span></li>
       </ul>
     </section>
 
     <section class="services" id="leistungen" data-mood="#ff4d2e">
-${sectionHead('Was ich mache', 'Werbung aus <em>einer Hand</em>.', 'Video, Bild und Anzeige gehören zusammen. Deshalb bekommst du alle drei von mir, abgestimmt aufeinander.')}
+${sectionHead('Was ich mache', 'Werbung aus <em>einer Hand</em>.', 'Video, Bild und Anzeige gehören zusammen. Deshalb plane ich alle drei zusammen, abgestimmt aufeinander.')}
       <ul class="core">
         ${CORE.map((c) => `<li data-reveal><a class="core__card" href="${c.href}" data-cursor="Mehr">
           <span class="core__media">${pic(c.img, c.alt, { sizes: '(max-width: 900px) 92vw, 30vw' })}${c.video ? loopVideo(c.video) : ''}</span>
@@ -420,16 +420,6 @@ ${sectionHead('Angebote', 'Drei Pakete für dein <em>Produkt</em>.', 'Du bekomms
       </div>
     </section>
 
-    <section class="about" id="ueber">
-      <div class="about__photo" data-reveal>${SITE.owner.photo ? `<img src="${esc(SITE.owner.photo)}" alt="${esc(SITE.owner.name)}" loading="lazy" width="640" height="800">` : `${PULSE}<span>${ph('Porträtfoto')}</span>`}</div>
-      <div class="about__copy">
-        <p class="label" data-reveal>Dein Ansprechpartner</p>
-        <h2 data-reveal>Eine Person, die <em>dranbleibt</em>.</h2>
-        <p data-reveal>Bei ${SITE.name} sprichst du vom ersten Gespräch bis zur fertigen Anzeige mit demselben Menschen: mit mir. Ich plane deine Werbung und setze sie um. Rückfragen landen direkt dort, wo die Arbeit entsteht.</p>
-        <p class="about__name" data-reveal>${SITE.owner.name ? esc(SITE.owner.name) : ph('Vorname Nachname')} <small>${esc(SITE.owner.role)}</small></p>
-        <a class="btn btn--ghost" href="#kontakt" data-magnetic data-reveal>Schreib mir <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
 ${faqBlock(FAQ)}
 ${contactForm()}`;
 
@@ -740,7 +730,7 @@ add({ file: 'en.html', lang: 'en', alt: 'index.html', title: EN.title, desc: EN.
       ${ECG}
     </section>
     <section class="services" id="work">
-${sectionHead('What you get', 'Pictures, video, <em>ads</em>.', 'All three from one person. The brands shown here are invented, they are concept projects of mine.')}
+${sectionHead('What you get', 'Pictures, video, <em>ads</em>.', 'Planned together, so that they match. The brands shown here are invented, they are concept projects of mine.')}
       <ul class="core">
         ${EN.work.map((c) => `<li data-reveal><div class="core__card">
           <span class="core__media">${pic(c.img, c.alt, { sizes: '(max-width: 900px) 92vw, 30vw' })}${c.video ? loopVideo(c.video) : ''}</span>
@@ -763,15 +753,6 @@ ${sectionHead('Packages', 'Three ways to <em>start</em>.', 'You get a fixed pric
           <p class="package__price">Fixed price with your storyboard</p>
           <a class="btn${p.featured ? '' : ' btn--ghost'}" href="#kontakt">Ask about it <span aria-hidden="true">↗</span></a>
         </article>`).join('\n        ')}
-      </div>
-    </section>
-    <section class="about">
-      <div class="about__photo" data-reveal><img src="${esc(SITE.owner.photo)}" alt="${esc(SITE.owner.name)}" loading="lazy" width="640" height="800"></div>
-      <div class="about__copy">
-        <p class="label" data-reveal>Who you deal with</p>
-        <h2 data-reveal>One person, <em>start to finish</em>.</h2>
-        <p data-reveal>I plan your ad, I make it, and I answer your emails. ${SITE.name} is based in Wiesbaden, Germany, and everything runs by email and video call, in English.</p>
-        <p class="about__name" data-reveal>${esc(SITE.owner.name)} <small>Founder</small></p>
       </div>
     </section>
 ${faqEn}

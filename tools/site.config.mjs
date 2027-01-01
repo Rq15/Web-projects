@@ -13,7 +13,7 @@ export const SITE = {
   // Adresse, an die das Formular sendet. '/api/anfrage' = eigene Funktion in functions/api/anfrage.js.
   // Leer = Formular öffnet das Mailprogramm.
   formEndpoint: '/api/anfrage',
-  owner: { name: 'Riad Chowdhury', role: 'Gründer & dein Ansprechpartner', photo: 'media/riad-chowdhury.webp' },
+  owner: { name: 'Riad Chowdhury', role: 'Gründer', photo: '' },
   // Profil-Adressen, leere Einträge werden ausgeblendet
   social: { LinkedIn: 'https://www.linkedin.com/in/riad-chow', Instagram: '', TikTok: '', YouTube: '' },
   // false = alle als Platzhalter markierten Blöcke (Arbeiten, Kundenstimmen) verschwinden
